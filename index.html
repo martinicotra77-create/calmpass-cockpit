@@ -194,6 +194,7 @@ tr.me td{font-weight:700}
         <li><b>Annahmen statt Interviews:</b> Cluster, Personas und Zahlungsbereitschaft beruhen bewusst auf Recherche, nicht auf Interviews (Capstone-Rahmen). Sie sind als Annahmen markiert.</li>
         <li><b>Marktgröße:</b> Der Anteil der 25–35-Jährigen (20 %) bleibt eine Annahme, dazu gibt es keine frei verfügbare Zahl. Individualanteil und Provisionssätze sind belegt.</li>
         <li><b>Wettbewerb:</b> Die Preise von Wanderlog und Polarsteps stammen aus Drittquellen, die offiziellen Seiten ließen sich nicht abrufen.</li>
+        <li><b>Recht:</b> Hinweistexte und Leitplanken sind vorbereitet, aber nicht von einer Fachperson geprüft (keine Rechtsberatung).</li>
         <li><b>Prompts:</b> kommen später dazu.</li>
       </ol>
       <p><a href="#todos">Alle To-dos zum Abhaken öffnen</a></p>
@@ -460,7 +461,8 @@ const MODULES = [
   <li><b>Gratis-Check, immer gratis:</b> die Liste „Das brauchst du“ für Reiseziel und Datum.</li>
   <li><b>7 Tage alles gratis testen:</b> Die Testwoche endet nach 7 Tagen, spätestens aber 14 Tage vor Abflug. Wer später einsteigt, hat keine Testwoche, der Gratis-Check bleibt.</li>
   <li><b>Reise-Pass ca. 10 € pro Reise, kein Abo:</b> Erinnerungen, Fristen, Änderungs-Alarm, Dokumenten-Tresor, KI-Agenten (Recherche, Fristen, Dokumente, Reise-Assistent). Gruppen-Pass für D.</li>
-  <li><b>Partner-Links</b> (Versicherung, eSIM, Unterkunft, Mietwagen, Aktivitäten), gekennzeichnet. Pflicht-Infos bleiben unabhängig von Provisionen.</li>
+  <li><b>Partner-Links</b> (Versicherung, eSIM, Unterkunft, Mietwagen, Aktivitäten), direkt mit „Werbung“ gekennzeichnet. Pflicht-Infos bleiben unabhängig von Provisionen. Versicherungen nur neutral verlinkt (kein Vergleich, kein „empfohlen“).</li>
+  <li><b>Start mit 15 Fernreisezielen:</b> Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania, Südafrika, Australien, Indien, Peru.</li>
   <li><b>Später:</b> eigenes Calmpass-Kit.</li>
  </ul>
  <p><b>Umsatz pro Reise (Rechengrundlage):</b> 10 € Pass + ≈ 8 € Provisionen = <b>≈ 18 €</b>. Die 8 € sind der Basiswert einer Spanne von 5–12 € (Provisionssätze: Booking.com 4 %, CHECK24 Mietwagen 5,5 %, GetYourGuide 8 %, Airalo 10 %, HanseMerkur 12 %; Airbnb ohne Partnerprogramm). Das Kit kommt als Bonus obendrauf (39 € × 35 % Kaufquote ≈ +14 €, also bis ≈ 32 €), wird in der Marktgröße aber bewusst nicht mitgerechnet, weil es erst später kommt. Wie viele Nutzer:innen über die Links buchen und die Kit-Kaufquote sind Annahmen. Details in Part 2.</p>`,
@@ -552,8 +554,7 @@ function show(){
 /* ---------- To-dos ---------- */
 const TODOS = [
  ["Später (nicht vorarbeiten)", [
-  ["Die 15 Fernreiseziele für den Start (MVP) festlegen","Länderliste für Phase 1","Konzept"],
-  ["Haftungs- und Medizin-Hinweise mit einer Fachperson klären","Rechtlich saubere Formulierungen","Risiken"],
+  ["Vor dem echten Start: Fragen an Fachleute (Anwalt, Reisemedizin, Datenschutz) klären, Liste im Gesamtdokument Anhang C","Rechtlich geprüfte Formulierungen","Risiken"],
   ["Pro Modul die 1–2 besten Prompts wörtlich eintragen (später, auf Ansage)","Feld „Prompts“ gefüllt","Alle Module"],
   ["C Erst-Fernreisende und D Organisator:innen ausbauen","Eigene Persona und Value Proposition","Cluster, Persona, Value Prop."],
   ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
@@ -567,6 +568,8 @@ const TODOS = [
   ["Notion-Seite „Capstone · Cockpit“ angelegt (Advanced/Pro-Weg)","Notion ist die Ablage, das Cockpit die Ansicht","Cockpit",true],
   ["1.2 Target &amp; Demand ausgearbeitet: A und B als Kern, C und D kurz","Alle Module von 1.2 „Ausgearbeitet“","1.2",true],
   ["1.3 Value &amp; Message ausgearbeitet: Positionierung nach Kursformel, Testwoche, 18 € pro Reise","Alle Module von 1.3 „Ausgearbeitet“","1.3",true],
+  ["15 Startländer für das MVP festgelegt: Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania, Südafrika, Australien, Indien, Peru","Länderliste mit Einreise- und Gesundheitsangaben (Gesamtdokument, Konzept)","Konzept",true],
+  ["Haftungs- und Medizin-Hinweise vorbereitet: Hinweistexte, Leitplanken, Fragen an Fachleute (keine Rechtsberatung)","Gesamtdokument Anhang C","Risiken",true],
   ["Daten und Quellen nachgeschärft: Individualanteil belegt (gut 50 %, SAM/SOM gesenkt), Quellen Skyscanner und Last-Minute ersetzt, Preise Wanderlog/Polarsteps/Reiseführer, App-Bewertungen, Partnerprogramme","Belege sicher, 8 € Provision als Basiswert (5–12 €)","Markt, Wettbewerb, Value Prop.",true]
  ]]
 ];
