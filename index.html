@@ -165,7 +165,7 @@ tr.me td{font-weight:700}
   <p class="lead">Calmpass ist der persönliche Reisebegleiter für Fernreisen, als App und Website, der jungen Berufstätigen mit eigenen KI-Agenten vor, während und nach der Reise Stress, Angst und Zeitaufwand abnimmt, egal ob sie 9 Monate oder 9 Tage vorher anfangen.</p>
   <div class="pitch">
     <p><b>Elevator Pitch</b></p>
-    <p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, vor, während und nach der Reise, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Ein Pass pro Reise kostet ca. 10 €, ohne Abo, dazu kommen Partner-Angebote und später ein eigenes Calmpass-Kit. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>
+    <p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass ca. 10 € pro Reise, ohne Abo. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>
   </div>
 
   <h2>Status aller Module</h2>
@@ -191,11 +191,10 @@ tr.me td{font-weight:700}
     <div>
       <h3>Was noch dünn ist</h3>
       <ol style="margin-top:10px">
-        <li><b>Validierung mit echten Menschen:</b> Persona, Cluster und Zahlungsbereitschaft beruhen noch auf Annahmen. Es fehlen 5–10 Interviews und eine kurze Umfrage.</li>
-        <li><b>Positioning Formula:</b> Abgleich mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) steht aus.</li>
-        <li><b>Marktgröße:</b> Der Anteil der 25–35-Jährigen und der Anteil von Individualreisen sind Annahmen.</li>
+        <li><b>Annahmen statt Interviews:</b> Cluster, Personas und Zahlungsbereitschaft beruhen bewusst auf Recherche, nicht auf Interviews (Capstone-Rahmen). Sie sind als Annahmen markiert.</li>
+        <li><b>Marktgröße:</b> Der Anteil der 25–35-Jährigen, der Anteil von Individualreisen und die Provisionen pro Reise sind Annahmen.</li>
         <li><b>Wettbewerb:</b> Einzelne Preise (Wanderlog, Polarsteps-Reisebuch, Reiseführer) sind noch nicht geprüft.</li>
-<li><b>Prompts:</b> In keinem Modul sind die besten Prompts wörtlich eingetragen.</li>
+        <li><b>Prompts:</b> kommen später dazu.</li>
       </ol>
       <p><a href="#todos">Alle To-dos zum Abhaken öffnen</a></p>
     </div>
@@ -310,7 +309,7 @@ const MODULES = [
  guide:"Wie groß ist der Markt, wie entwickelt er sich, was verändert sich gerade?",
  ergebnis:`<ul>
   <li><b>Marktgröße:</b> rund 5,8 Mio. Fernreisen der Deutschen pro Jahr (67,7 Mio. Urlaubsreisen × 8,6 % Fernreiseanteil, Reiseanalyse 2026 / DRV). Der Anteil steigt: 6,9 % → 8,6 %.</li>
-  <li><b>In Euro:</b> TAM ≈ 186 Mio. €, SAM ≈ 22 Mio. € (25–35-Jährige, überwiegend berufstätig, individuell organisiert), SOM Jahr 3 ≈ 0,67 Mio. €, bei ≈ 32 € Umsatz pro Reise (ohne das spätere Kit: ≈ 18 €). SAM und SOM beruhen auf markierten Annahmen.</li>
+  <li><b>In Euro:</b> TAM ≈ 104 Mio. €, SAM ≈ 12 Mio. € (25–35-Jährige, überwiegend berufstätig, individuell organisiert), SOM Jahr 3 ≈ 0,38 Mio. € (rund 21.000 Reisen), bei ≈ 18 € Umsatz pro Reise (10 € Pass + ≈ 8 € Provisionen). Das spätere Kit (+≈ 14 €, bis ≈ 32 € pro Reise) ist bewusst nicht eingerechnet. SAM und SOM beruhen auf markierten Annahmen.</li>
   <li><b>Trends:</b> (1) Einreise wird digitaler und komplizierter, z. B. UK-ETA-Pflicht seit 2.4.2025. (2) Frühbucher-Trend, gleichzeitig weiter Last-Minute-Reisen (rund jede zwölfte Fernreise). (3) Vorbereitung als Stress: 57 % der Gen Z finden Visa-Anforderungen stressig. (4) KI-Agenten werden alltagstauglich: Calmpass baut eigene Agenten ein, die auf geprüften Quellen arbeiten und von selbst erinnern.</li>
   <li><b>Warum jetzt:</b> mehr Fernreisen und mehr Pflicht-Formulare treffen auf eine Zielgruppe mit wenig Zeit. Dazu zeigt die Forschung: Nur eine sehr entspannte Reise macht nach der Rückkehr glücklicher (Nawijn et al., 2010).</li>
  </ul>`,
@@ -318,7 +317,7 @@ const MODULES = [
  quellen:`<ul>${src("Reiseanalyse 2026 via Tageskarte","https://www.tageskarte.io/tourismus/detail/reiseanalyse-2026-rekordausgaben-bei-sinkendem-inlandsanteil.html")}${src("DRV Zahlen & Fakten 2026","https://www.drv.de/public/Downloads_2026/Zahlen_und_Fakten_2026_Update_April.pdf")}${src("DRV: Frühbucher sind die neuen Last-Minute-Reisenden","https://www.aerointernational.de/?p=340248")}${src("Skyscanner: Gen Z Travel Statistics","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("YouGov: Jüngere planen mehr, buchen seltener","https://yougov.com/de-de/artikel/55943-reiselust-trifft-realitat-jungere-planen-mehr-reisen-buchen-aber-seltener")}${src("TK: UK-ETA seit April 2025","https://www.tk.de/firmenkunden/service/fachthemen/ausland/elektronische-einreisegenehmigung-fuer-uk-ab-2025-2156016")}${src("Nawijn et al. (2010)","https://repub.eur.nl/pub/19281/")}${src("Ärzte Zeitung: Last-Minute-Reisen und Impfungen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}</ul>`,
  tools:TOOLS_BASE+", Skill: Brainstorming",
  wo:WO+", Abschnitt 00",
- next:"Anteil der 25–35-Jährigen an Fernreisen und Anteil individuell organisierter Reisen belegen: Reiseanalyse-Sonderauswertung anfragen oder eigene Umfrage (n ≥ 100)."},
+ next:"Anteil der 25–35-Jährigen an Fernreisen und Anteil individuell organisierter Reisen belegen: über eine Reiseanalyse-Sonderauswertung, sonst als markierte Annahme stehen lassen."},
 
 {b:"b11",id:"m-wettbewerb",name:"Wettbewerbsanalyse",status:"fertig",
  guide:"Wer löst das Problem heute, und wie gut?",
@@ -353,100 +352,146 @@ const MODULES = [
  quellen:`<ul><li>Kursvorlage „Pre-Step: Sweet Spot / White Spot Analyse“</li><li>Ergebnisse aus Marktrecherche und Wettbewerbsanalyse (siehe dort)</li></ul>`,
  tools:"Claude Code, Skill: Brainstorming, Skill: Frontend Design (Map)",
  wo:WO+", Abschnitt 01",
- next:"In 5 Interviews testen, ob „Ruhe + Fristen“ als Unterschied verstanden wird oder ob Calmpass als „noch eine Reise-App“ wahrgenommen wird."},
+ next:"Den Unterschied „Ruhe + Fristen“ auf der Website sichtbar machen (Homepage-Storyline), damit Calmpass nicht als „noch eine Reise-App“ wirkt."},
 
 {b:"b11",id:"m-kategorie",name:"Category & Market Role",status:"fertig",
  guide:"In welchem „Regal“ steht ihr, und welche Rolle spielt ihr dort?",
  ergebnis:`<ul>
   <li><b>Kategorie:</b> Persönlicher Reisebegleiter für stressfreie Fernreisen, mit eigenen KI-Agenten.</li>
-  <li><b>Warum diese:</b> passt zum Pitch („Dein Reisebegleiter für Fernreisen“), deckt vorher, unterwegs und danach ab. Das Wort „stressfrei“ grenzt von Planern (TripIt) und Reiseführern ab. Verworfen: „Reise-App“ (zu breit), „Reise-Vorbereiter“ (zu eng), „Visa-Service“ (viel zu eng).</li>
+  <li><b>Warum diese:</b> eigener, leicht verständlicher Begriff „Reisebegleiter“, deckt vorher, unterwegs und danach ab. Das Wort „stressfrei“ grenzt von Planern (TripIt) und Reiseführern ab. Verworfen: „Reise-App“ (zu breit), „Reise-Vorbereiter“ (zu eng), „Visa-Service“ (viel zu eng).</li>
   <li><b>Marktrolle:</b> Kategorie-Gestalter mit Nischen-Fokus. Calmpass etabliert „stressfrei reisen, egal wann du anfängst“ als eigene Erwartung.</li>
   <li><b>Gegenüber anderen:</b> Übersetzer für Behörden-Infos, Ergänzung zu Planern, eigene KI-Agenten statt allgemeiner KI-Chats beim Pflichtteil, Vertriebspartner für Buchungsplattformen, eSIM und Versicherung.</li>
  </ul>`,
- vorgehen:`<ol><li>Kategorie-Optionen gesammelt und geprüft, womit der Markt jeweils vergleicht.</li><li>Mit dem Pitch-Begriff „Reisebegleiter“ abgeglichen.</li><li>Vier Marktrollen bewertet (Marktführer, Herausforderer, Nischen-Spezialist, Kategorie-Gestalter).</li><li>Rolle gegenüber jedem Wettbewerber festgelegt.</li></ol>`,
- quellen:`<ul><li>Kursvorlage „Category &amp; Market Role“</li><li>Pitch „Calmpass Pitch.pdf“</li></ul>`,
- tools:"Claude Code, Windows-PDF-Renderer (Pitch lesen)",
+ vorgehen:`<ol><li>Kategorie-Optionen gesammelt und geprüft, womit der Markt jeweils vergleicht.</li><li>Den Begriff „Reisebegleiter“ gegen „Reise-App“ und „Planer“ abgewogen.</li><li>Vier Marktrollen bewertet (Marktführer, Herausforderer, Nischen-Spezialist, Kategorie-Gestalter).</li><li>Rolle gegenüber jedem Wettbewerber festgelegt.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Category &amp; Market Role“</li><li>Ergebnisse aus Marktrecherche und Wettbewerbsanalyse</li></ul>`,
+ tools:"Claude Code",
  wo:WO+", Abschnitt 02",
- next:"Kategorie-Begriff 5 Personen zeigen: Verstehen sie in 5 Sekunden, was Calmpass ist?"},
+ next:"Kategorie in allen Website-Texten (Homepage, Landingpages) einheitlich verwenden."},
 
 /* ===== 1.2 ===== */
-{b:"b12",id:"m-cluster",name:"Target Cluster + JTBD",status:"erste",
+{b:"b12",id:"m-cluster",name:"Target Cluster + JTBD",status:"fertig",
  guide:"Welche Gruppen haben das Problem, und welchen Job wollen sie erledigt haben?",
- ergebnis:`<p>Zielgruppe: junge Berufstätige (25–35), die Fernreisen individuell organisieren. Vier Cluster nach Planungstyp und Erfahrung. Kern sind A und B.</p>
+ ergebnis:`<p><b>Zielgruppe:</b> junge Berufstätige (25–35), die ihre Fernreise selbst organisieren, 1–2 Fernreisen pro Jahr machen und selbst nutzen und zahlen. Die Cluster unterscheiden sich vor allem darin, <b>wie viel Zeit bis zum Abflug bleibt, wenn sie anfangen</b>.</p>
+ <p><b>Hauptzielgruppe: A und B.</b> Trennlinie: Start mehr als 6 Wochen vor Abflug = A, 6 Wochen oder weniger = B. C und D sind Zusatz-Cluster und bewusst nur kurz beschrieben (später ausbauen).</p>
  <div class="clusters">
-  <div class="cluster"><h5>A · Die Frühplaner:innen</h5><p><b>Situation:</b> Reise 6–12 Monate im Voraus geplant, viele offene Tabs.</p><p><b>Funktional:</b> Aufgaben rechtzeitig und verteilt erledigen, Änderungen mitbekommen.</p><p><b>Emotional:</b> Vorfreude genießen, Kontrolle behalten.</p><p><b>Sozial:</b> als organisiert gelten.</p></div>
-  <div class="cluster"><h5>B · Die Last-Minute-Reisenden</h5><p><b>Situation:</b> Angebot gebucht, Abflug in 2–6 Wochen, nichts vorbereitet.</p><p><b>Funktional:</b> sofort wissen, was zwingend ist und was noch machbar.</p><p><b>Emotional:</b> Panik loswerden.</p><p><b>Sozial:</b> nicht als chaotisch dastehen.</p></div>
-  <div class="cluster"><h5>C · Die Erst-Fernreisenden</h5><p><b>Situation:</b> erste große Reise, z. B. drei Wochen Thailand (Pitch-Persona Lisa).</p><p><b>Funktional:</b> herausfinden, was überhaupt nötig ist.</p><p><b>Emotional:</b> sich trauen, sicher fühlen.</p><p><b>Sozial:</b> vor Familie und Freunden gut vorbereitet wirken.</p></div>
-  <div class="cluster"><h5>D · Die Organisator:innen</h5><p><b>Situation:</b> plant für Partner:in oder Freundesgruppe.</p><p><b>Funktional:</b> Status aller Mitreisenden im Blick.</p><p><b>Emotional:</b> entspannt, weil alle startklar sind.</p><p><b>Sozial:</b> als verlässlich anerkannt werden.</p></div>
+  <div class="cluster"><h5>A · Die Frühplaner:innen (Kern)</h5><p><b>Situation:</b> Flug 6–12 Monate im Voraus gebucht. Viele offene Tabs, eine Excel-Liste, die schnell veraltet.</p><p><b>Job-Story:</b> „Wenn ich meine Fernreise Monate im Voraus gebucht habe, will ich jede Woche nur das nächste To-do sehen und Bescheid bekommen, wenn sich eine Regel ändert, damit ich mich bis zum Abflug freuen kann, statt mir Sorgen zu machen.“</p><p><b>Funktional:</b> Pflichtpunkte rechtzeitig und verteilt erledigen, Änderungen mitbekommen.</p><p><b>Emotional:</b> Vorfreude genießen, Kontrolle behalten.</p><p><b>Sozial:</b> als die Person gelten, die alles im Griff hat.</p></div>
+  <div class="cluster"><h5>B · Die Last-Minute-Reisenden (Kern)</h5><p><b>Situation:</b> spontan ein Angebot gebucht, Abflug in 2–6 Wochen, noch nichts vorbereitet.</p><p><b>Job-Story:</b> „Wenn ich spontan eine Fernreise gebucht habe und in wenigen Wochen abfliege, will ich sofort wissen, was zwingend ist und was die Zeit noch zulässt, damit ich ohne Panik und sicher am Gate stehe.“</p><p><b>Funktional:</b> sofort wissen, was zwingend ist und was noch machbar.</p><p><b>Emotional:</b> Panik loswerden.</p><p><b>Sozial:</b> nicht als chaotisch dastehen.</p></div>
+  <div class="cluster"><h5>C · Die Erst-Fernreisenden (Zusatz)</h5><p><b>Kurz:</b> erste große Reise, wissen nicht, was sie nicht wissen. Job: „Zeig mir Schritt für Schritt, was nötig ist, damit ich mich traue.“ <i>Später ausbauen.</i></p></div>
+  <div class="cluster"><h5>D · Die Organisator:innen (Zusatz)</h5><p><b>Kurz:</b> planen für Partner:in oder Freundesgruppe. Job: „Zeig mir, wer was noch erledigen muss, damit ich niemandem hinterherlaufe.“ <i>Später ausbauen.</i></p></div>
  </div>
- <p style="margin-top:14px"><b>Haupt-Job:</b> „Wenn ich eine Fernreise plane, ob in 9 Monaten oder in 2 Wochen, will ich jederzeit wissen, was ich als Nächstes tun muss, damit ich ohne Stress und Angst reise.“</p>`,
- vorgehen:`<ol><li>Rollen im Kaufprozess geklärt (nutzt, zahlt, entscheidet, beeinflusst, setzt um).</li><li>Cluster nach Planungstyp (früh / last minute) und Erfahrung gebildet.</li><li>Pro Cluster Job funktional, emotional, sozial und die Situation formuliert.</li><li>Messaging-Anker aus den Personas abgeleitet.</li></ol>`,
- quellen:`<ul><li>Kursvorlage „Target Cluster + JTBD Architecture“</li><li>Pitch: „Junge Berufstätige, wenig Zeit, 1–2 Fernreisen pro Jahr, nutzt selbst und zahlt selbst“</li>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}</ul>`,
- tools:"Claude Code, Websuche",
- wo:WO+", Abschnitt 03",
- next:"Umfrage: „Wie viele Wochen vor Abflug fängst du mit der Vorbereitung an?“ So lässt sich das Verhältnis von Frühplanern zu Last-Minute-Reisenden belegen."},
+ <p style="margin-top:14px"><b>Haupt-Job (alle Cluster):</b> „Wenn ich eine Fernreise plane, ob in 9 Monaten oder in 2 Wochen, will ich jederzeit wissen, was ich als Nächstes tun muss, damit ich ohne Stress und Angst reise.“</p>
+ <p><b>Bewusst kein Cluster:</b> Pauschalreisende (Reisebüro oder Veranstalter übernimmt den Pflichtteil), Geschäftsreisende (Firma oder Travel-Management übernimmt ihn) und Kurztrips innerhalb Europas (kaum Pflichtteil).</p>`,
+ vorgehen:`<ol><li>Rollen im Kaufprozess geklärt (nutzt, zahlt, entscheidet, beeinflusst, setzt um).</li><li>Cluster nach Zeit bis zum Abflug und nach Erfahrung gebildet, klare Trennlinie zwischen A und B (6 Wochen).</li><li>A und B als Hauptzielgruppe festgelegt, C und D als Zusatz gekürzt.</li><li>Jobs als Job-Story („Wenn …, will ich …, damit …“) und funktional, emotional, sozial formuliert.</li><li>Festgehalten, wer bewusst kein Cluster ist.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Target Cluster + JTBD Architecture“</li>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}${src("Ärzte Zeitung: Last-Minute-Fernreisen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}<li>Größe der Cluster: Annahme auf Basis der Recherche, nicht durch Interviews belegt</li></ul>`,
+ tools:"Claude Code, Websuche, Skill: Brainstorming",
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"C und D bei Bedarf später ausbauen (eigene Persona, eigene Value Proposition)."},
 
-{b:"b12",id:"m-persona",name:"Persona + Persona Canvas",status:"erste",
+{b:"b12",id:"m-persona",name:"Persona + Persona Canvas",status:"fertig",
  guide:"Wer ist der typische Mensch hinter eurem wichtigsten Cluster?",
- ergebnis:`<p>Zwei Personas für die beiden Kern-Cluster A und B. Lisa aus dem Pitch gehört zu Cluster C. Im Pitch ist sie der beste Einstieg, weil ihre Unsicherheit am leichtesten nachzufühlen ist. Für Produkt und Zahlungsbereitschaft sind die Cluster A und B wichtiger, deshalb sind sie der Kern.</p>
- ${CANVAS({name:"Mara, 31, Produktmanagerin in München",cluster:"A · Die Frühplaner:innen",wer:"Nutzt, zahlt und entscheidet selbst. Partner reist mit und fragt nach",lage:"Vollzeit, viele Meetings, plant seit 9 Monaten zwei Wochen Japan im Frühling. Organisiert gern, hat aber abends wenig Energie",job:"Funktional: alle Pflichtpunkte rechtzeitig und verteilt erledigen. Emotional: sich ein Jahr lang freuen statt Sorgen machen. Sozial: als die gelten, die alles im Griff hat",ausloeser:"Direkt nach der Flugbuchung, und wieder, wenn sie liest, dass sich Einreiseregeln geändert haben",pains:"30 Browser-Tabs, Excel-Liste veraltet, Angst, eine Regeländerung zu verpassen, Infos widersprechen sich",gains:"Jede Woche nur ein To-do, Bescheid bekommen, wenn sich etwas ändert, Vorfreude-Countdown",einwaende:"„Ich hab doch meine Excel-Liste.“ „Stimmen die Infos?“ „Noch eine App?“",info:"Instagram und TikTok (Travel-Creators), Reddit, Reiseblogs, Freundeskreis, Auswärtiges Amt",satz:"Ich will mich ein Jahr lang darauf freuen, nicht ein Jahr lang Sorgen machen."})}
- ${CANVAS({name:"Tim, 30, Vertriebler in Berlin",cluster:"B · Die Last-Minute-Reisenden",wer:"Nutzt, zahlt und entscheidet selbst, spontan",lage:"Viel unterwegs im Job, bucht spontan ein Angebot nach Kenia, Abflug in 3 Wochen",job:"Funktional: sofort wissen, was zwingend ist und was noch machbar. Emotional: die Panik loswerden. Sozial: nicht als der Chaot gelten",ausloeser:"Abends nach der Buchung: „Brauche ich ein Visum? Impfungen? Reicht die Zeit?“",pains:"Googelt nachts panisch, widersprüchliche Foren, Angst, am Gate abgewiesen zu werden, Impftermin zu spät",gains:"Eine klare Liste: heute X, morgen Y. Direkte Links zu offiziellen Seiten",einwaende:"„Das kostet Geld, googeln ist gratis.“ „Ich habe keine Zeit, mich in eine App einzuarbeiten.“",info:"Google, KI-Chats, Kolleg:innen, Airline-Mails",satz:"Sag mir einfach, was ich heute tun muss."})}
- <h4>Drei Punkte, die mit echten Menschen zu prüfen sind</h4>
- <ol><li>Gibt es die beiden Typen wirklich in relevanter Größe, und wer ist zahlungsbereiter?</li><li>Ist der Auslöser wirklich der Moment nach der Flugbuchung?</li><li>Ist der größte Schmerz die Recherche-Zeit oder die Angst, etwas zu vergessen? (Pitch-Frage)</li></ol>`,
- vorgehen:`<ol><li>Pitch-Persona Lisa aus der PDF übernommen.</li><li>Für die Kern-Cluster A und B je eine Persona entwickelt.</li><li>Mit der Persona-Canvas-Vorlage des Kurses ausgefüllt.</li><li>Prüfpunkte für Interviews abgeleitet.</li></ol>`,
- quellen:`<ul><li>Pitch „Calmpass Pitch.pdf“ (Lisa, 28)</li><li>Kursvorlage „Persona Canvas“</li><li>Annahmen, noch nicht durch Interviews belegt</li></ul>`,
- tools:"Claude Code, Windows-PDF-Renderer",
- wo:WO+", Abschnitt 3.4 · dieses Cockpit",
- next:"5 Interviews: 2–3 Frühplaner:innen, 2–3 Last-Minute-Reisende. Canvas danach anpassen."},
+ ergebnis:`<p>Je eine Persona für die beiden Kern-Cluster A und B. Für C und D gibt es nur eine Kurzfassung.</p>
+ ${CANVAS({name:"Mara, 31, Produktmanagerin in München",cluster:"A · Die Frühplaner:innen",wer:"Nutzt, zahlt und entscheidet selbst. Partner reist mit und fragt nach",lage:"Vollzeit, viele Meetings, plant seit 9 Monaten zwei Wochen Japan im Frühling. Organisiert gern, hat aber abends wenig Energie",job:"„Wenn ich meine Japan-Reise Monate vorher gebucht habe, will ich jede Woche nur das nächste To-do sehen, damit ich mich freue, statt mir Sorgen zu machen.“ Funktional: alle Pflichtpunkte rechtzeitig und verteilt erledigen. Emotional: Vorfreude statt Sorgen. Sozial: als die gelten, die alles im Griff hat",ausloeser:"Direkt nach der Flugbuchung, und wieder, wenn sie liest, dass sich Einreiseregeln geändert haben",pains:"30 Browser-Tabs, Excel-Liste veraltet, Angst, eine Regeländerung zu verpassen, Infos widersprechen sich",gains:"Jede Woche nur ein To-do, Bescheid bekommen, wenn sich etwas ändert, Vorfreude-Countdown",einwaende:"„Ich hab doch meine Excel-Liste.“ „Stimmen die Infos?“ „Noch eine App?“",info:"Instagram und TikTok (Travel-Creators), Reddit, Reiseblogs, Freundeskreis, Auswärtiges Amt",satz:"Ich will mich ein Jahr lang darauf freuen, nicht ein Jahr lang Sorgen machen."})}
+ ${CANVAS({name:"Tim, 30, Vertriebler in Berlin",cluster:"B · Die Last-Minute-Reisenden",wer:"Nutzt, zahlt und entscheidet selbst, spontan",lage:"Viel unterwegs im Job, bucht spontan ein Angebot nach Kenia, Abflug in 3 Wochen",job:"„Wenn ich in 3 Wochen nach Kenia fliege, will ich sofort wissen, was zwingend ist und was die Zeit noch zulässt, damit ich ohne Panik am Gate stehe.“ Funktional: wissen, was zwingend und was noch machbar ist. Emotional: die Panik loswerden. Sozial: nicht als der Chaot gelten",ausloeser:"Abends nach der Buchung: „Brauche ich ein Visum? Impfungen? Reicht die Zeit?“",pains:"Googelt nachts panisch, widersprüchliche Foren, Angst, am Gate abgewiesen zu werden, Impftermin zu spät",gains:"Eine klare Liste: heute X, morgen Y. Direkte Links zu offiziellen Seiten",einwaende:"„Das kostet Geld, googeln ist gratis.“ „Ich habe keine Zeit, mich in eine App einzuarbeiten.“",info:"Google, KI-Chats, Kolleg:innen, Airline-Mails",satz:"Sag mir einfach, was ich heute tun muss."})}
+ <h4>Zusatz-Cluster in Kurzform (später ausbauen)</h4>
+ <ul><li><b>C · Lisa, 28, Erst-Fernreisende:</b> drei Wochen Thailand, erste große Reise. „Ich weiß nicht, was ich nicht weiß.“</li><li><b>D · Jonas, 34, Organisator:</b> plant zwei Wochen Mexiko mit drei Freund:innen. „Ich will nicht jedem einzeln hinterherschreiben.“</li></ul>
+ <h4>Annahmen, auf denen die Personas stehen</h4>
+ <ol><li>Frühplaner:innen und Last-Minute-Reisende gibt es beide in relevanter Größe (Frühbucher-Trend laut DRV, rund jede zwölfte Fernreise last minute).</li><li>Der Auslöser ist der Moment nach der Flugbuchung.</li><li>Der größte Schmerz ist die Angst, etwas zu vergessen, stärker als die Recherche-Zeit.</li></ol>`,
+ vorgehen:`<ol><li>Für die Kern-Cluster A und B je eine Persona entwickelt.</li><li>Mit der Persona-Canvas-Vorlage des Kurses ausgefüllt, Job als Job-Story ergänzt.</li><li>Für C und D nur Kurzfassungen angelegt.</li><li>Die Annahmen offen benannt (bewusst ohne Interviews, Capstone-Rahmen).</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Persona Canvas“</li>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}${src("Ärzte Zeitung: Last-Minute-Fernreisen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}<li>Personas sind begründete Annahmen, nicht durch Interviews belegt</li></ul>`,
+ tools:"Claude Code",
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"Lisa (C) und Jonas (D) bei Bedarf später zu vollen Canvases ausbauen."},
 
-{b:"b12",id:"m-demand",name:"Customer Demand Psychology",status:"erste",
+{b:"b12",id:"m-demand",name:"Customer Demand Psychology",status:"fertig",
  guide:"Was löst Nachfrage aus, was bremst sie, was muss jemand glauben, um zu kaufen?",
- ergebnis:`<div class="tbl"><table>
-  <thead><tr><th>Cluster</th><th>Auslöser</th><th>Motive</th><th>Ängste &amp; Einwände</th><th>Kaufbarrieren</th><th>Wer entscheidet</th></tr></thead>
+ ergebnis:`<h4>Kern-Cluster A und B</h4>
+ <div class="tbl"><table>
+  <thead><tr><th></th><th>A · Frühplaner:innen (Mara)</th><th>B · Last-Minute (Tim)</th></tr></thead>
   <tbody>
-   <tr><td>A Frühplaner:innen</td><td>Reiseidee steht oder Flug ist gebucht</td><td>Kontrolle, Vorfreude</td><td>„Ändert sich etwas, ohne dass ich es merke?“ „Hab doch Excel“</td><td>Gewohnheit, eigene Listen</td><td>Die Person selbst</td></tr>
-   <tr><td>B Last-Minute</td><td>Panikmoment: „In 3 Wochen geht’s los“</td><td>Erleichterung, Zeit sparen</td><td>„Schaffe ich das noch?“ „Ich google das einfach“</td><td>Keine Zeit zum Einarbeiten</td><td>Die Person selbst, spontan</td></tr>
-   <tr><td>C Erst-Fernreisende</td><td>Nach der Buchung: „Was brauche ich überhaupt?“</td><td>Sicherheit, Selbstvertrauen</td><td>„Stimmen die Infos?“</td><td>Preis, Unsicherheit</td><td>Die Person selbst, Eltern beeinflussen</td></tr>
-   <tr><td>D Organisator:innen</td><td>Gruppe hat gebucht, To-dos werden verteilt</td><td>Entlastung, Anerkennung</td><td>„Machen die anderen mit?“</td><td>Alle müssen mitmachen</td><td>Organisator:in zahlt (Gruppen-Pass)</td></tr>
+   <tr><td><b>Auslöser</b></td><td>Flug ist gebucht, die Reise ist 6–12 Monate entfernt. Später: Nachricht über geänderte Einreiseregeln</td><td>Panikmoment am Abend nach der Buchung: „In 3 Wochen geht’s los“</td></tr>
+   <tr><td><b>Motive</b></td><td>Kontrolle, Vorfreude</td><td>Erleichterung, Zeit sparen</td></tr>
+   <tr><td><b>Ängste &amp; Einwände</b></td><td>„Ändert sich etwas, ohne dass ich es merke?“ · „Hab doch Excel.“ · „Stimmen die Infos?“</td><td>„Schaffe ich das noch?“ · „Googeln ist gratis.“ · „Keine Zeit, mich einzuarbeiten.“</td></tr>
+   <tr><td><b>Kaufbarrieren</b></td><td>Gewohnheit, eigene Listen, „noch eine App“</td><td>Zeitdruck, Preis gegen Gratis-Google</td></tr>
+   <tr><td><b>Wer entscheidet</b></td><td>Die Person selbst, Partner:in fragt nach</td><td>Die Person selbst, spontan</td></tr>
+   <tr><td><b>Was sie glauben muss</b></td><td>„Calmpass merkt Änderungen früher als ich und ersetzt meine 30 Tabs.“</td><td>„In 2 Minuten weiß ich, was ich heute tun muss. Das ist mir 10 € wert.“</td></tr>
+   <tr><td><b>Unsere Antwort auf die Ängste</b></td><td>Änderungs-Alarm · bei jedem Punkt Link zur offiziellen Quelle und Stand-Datum · Liste entsteht in 2 Minuten aus Ziel und Datum, Excel wird überflüssig · 7 Tage alles gratis testen</td><td>Express-Modus: nur das Zwingende, nach Frist sortiert, mit Hinweis, ob die Zeit noch reicht · Gratis-Check sofort ohne Einarbeitung · 10 € statt Gebühren teurer Drittanbieter-Visa-Seiten</td></tr>
   </tbody></table></div>
- <p><b>Die vier Kauftreiber:</b> Relevanz (jede Fernreise hat Pflichtteile), Timing (nach der Buchung, 6–8 Wochen vorher, letzte 7 Tage), Vertrauen (Quelle + Stand-Datum, EU-Server, Gründungsgeschichte „Ich reise selbst viel“), Aktivierung (Gratis-Guide → Gratis-Check → Pass). Spaß verstärkt die Aktivierung.</p>
- <p><b>Was jemand glauben muss, um zu kaufen:</b> „Die Infos stimmen, weil sie offiziell sind. Calmpass nimmt mir wirklich Stress und Zeit ab. 10 € sind es mir für eine ruhige Reise wert. Meine Dokumente sind sicher.“</p>`,
- vorgehen:`<ol><li>Vier Kauftreiber des Kurses auf Calmpass angewendet.</li><li>Kräfte-Modell: Push, Pull, Angst, Gewohnheit.</li><li>Psychologische Hebel zugeordnet (Verlustaversion, Mental Load, Vorfreude, Gamification).</li><li>Pro Cluster Auslöser, Motive, Einwände, Barrieren und Entscheider bestimmt.</li></ol>`,
- quellen:`<ul>${src("Nawijn et al. (2010): Vorfreude und entspannte Reisen","https://repub.eur.nl/pub/19281/")}${src("Skyscanner: 57 % der Gen Z finden Visa stressig","https://www.skyscanner.net/news/gen-z-travel-statistics")}<li>Kursvorlage „Customer Demand Psychology“</li></ul>`,
+ <h4>Fünf Kaufschritte</h4>
+ <div class="tbl"><table>
+  <thead><tr><th>Schritt</th><th>A · Mara</th><th>B · Tim</th></tr></thead>
+  <tbody>
+   <tr><td><b>1 Auslöser</b></td><td>Flugbuchung Japan</td><td>Spontanbuchung Kenia, Abflug in 3 Wochen</td></tr>
+   <tr><td><b>2 Suche</b></td><td>Travel-Creator auf Instagram, Google „Japan Einreise“ → Ratgeber → Gratis-Check</td><td>Nachts Google oder KI-Chat „Kenia Visum“ → Gratis-Check</td></tr>
+   <tr><td><b>3 Zweifel</b></td><td>„Hab doch Excel.“ → 7-Tage-Test: erstes Wochen-To-do und Countdown</td><td>„Googeln ist gratis.“ → Gratis-Check zeigt sofort die 3 dringendsten Punkte. Test bis 14 Tage vor Abflug</td></tr>
+   <tr><td><b>4 Kauf</b></td><td>Am Ende der Testwoche: Pass ca. 10 €</td><td>Sobald Erinnerungen, Fristen und Dokumenten-Tresor gebraucht werden: Pass ca. 10 €</td></tr>
+   <tr><td><b>5 Nachbetreuung</b></td><td>Ein To-do pro Woche, Änderungs-Alarm, unterwegs Reise-Assistent, danach Rückblick und Empfehlung</td><td>Tägliche Express-Erinnerung, Dokumente offline am Gate, danach Rückblick</td></tr>
+  </tbody></table></div>
+ <h4>Zusatz-Cluster in Kurzform (später ausbauen)</h4>
+ <ul><li><b>C Erst-Fernreisende:</b> Auslöser „Was brauche ich überhaupt?“ · Angst „Stimmen die Infos?“ · Eltern beeinflussen mit.</li><li><b>D Organisator:innen:</b> Auslöser: Gruppe hat gebucht · Barriere: alle müssen mitmachen · Organisator:in zahlt den Gruppen-Pass.</li></ul>
+ <p><b>Die vier Kauftreiber:</b> Relevanz (jede Fernreise hat Pflichtteile), Timing (nach der Buchung, 6–8 Wochen vorher, letzte 7 Tage), Vertrauen (Quelle + Stand-Datum bei jedem Punkt, EU-Server, Gründungsgeschichte „Ich reise selbst viel“), Aktivierung (Gratis-Check → 7 Tage alles testen → Pass). Spaß (Countdown, Stempel) verstärkt die Aktivierung.</p>`,
+ vorgehen:`<ol><li>Vier Kauftreiber des Kurses auf Calmpass angewendet.</li><li>Kräfte-Modell: Push, Pull, Angst, Gewohnheit.</li><li>Für A und B pro Angst eine Antwort von Calmpass festgelegt.</li><li>Fünf Kaufschritte für Mara und Tim durchgespielt, Testwoche eingebaut.</li><li>C und D in Kurzform behalten.</li></ol>`,
+ quellen:`<ul>${src("Nawijn et al. (2010): Vorfreude und entspannte Reisen","https://repub.eur.nl/pub/19281/")}${src("Skyscanner: 57 % der Gen Z finden Visa stressig","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("Verbraucherzentrale Hamburg: teure Drittanbieter","https://www.vzhh.de/print/pdf/node/5597")}<li>Kursvorlage „Customer Demand Psychology“</li></ul>`,
  tools:TOOLS_BASE,
- wo:WO+", Abschnitt 04",
- next:"Pitch-Frage aus der Präsentation auswerten (Recherche oder Angst?) und Ergebnis hier eintragen."},
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"In Part 2 prüfen, wie viele Test-Nutzer:innen zu Käufer:innen werden (Annahme für die Umsatzplanung)."},
 
 /* ===== 1.3 ===== */
-{b:"b13",id:"m-vp",name:"Value Proposition",status:"erste",
+{b:"b13",id:"m-vp",name:"Value Proposition",status:"fertig",
  guide:"Welchen konkreten Wert liefert ihr für welches Cluster?",
- ergebnis:`<div class="tbl"><table>
+ ergebnis:`<p><b>In einem Satz:</b> Calmpass sagt jungen Berufstätigen aus offiziellen Quellen, was sie für ihre Fernreise wann tun müssen, egal ob sie 9 Monate oder 9 Tage vorher anfangen, damit sie ohne Stress und Angst reisen.</p>
+ <div class="tbl"><table>
   <thead><tr><th>Cluster</th><th>Schmerz, den wir lösen</th><th>Gewinn, den wir schaffen</th><th>Ergebnis am Ende</th></tr></thead>
   <tbody>
-   <tr><td>A Frühplaner:innen</td><td>Info-Überfluss, Angst vor unbemerkten Änderungen</td><td>Häppchen-Timeline, Änderungs-Alarm, Countdown</td><td>Monate voller Vorfreude, startklar ohne Last-Minute-Stress</td></tr>
-   <tr><td>B Last-Minute</td><td>Panik, unklar was noch machbar ist</td><td>Express-Modus: nur das Zwingende, nach Dringlichkeit</td><td>Rechtzeitig alles Nötige erledigt, sicher am Gate</td></tr>
-   <tr><td>C Erst-Fernreisende</td><td>„Ich weiß nicht, was ich nicht weiß“</td><td>Schritt-für-Schritt-Begleitung, Impf- und Visa-Check, Länder-Guide</td><td>Traut sich, reist gut vorbereitet</td></tr>
-   <tr><td>D Organisator:innen</td><td>Allen hinterherlaufen</td><td>Gruppen-Liste mit Status pro Person, ein Pass für alle</td><td>Alle startklar, ohne Nachhaken</td></tr>
+   <tr><td><b>A Frühplaner:innen (Kern)</b></td><td>Info-Überfluss, 30 Tabs, Angst vor unbemerkten Regeländerungen</td><td>Häppchen-Timeline (ein To-do pro Woche), Änderungs-Alarm mit Quelle, Vorfreude-Countdown</td><td>Monate voller Vorfreude, startklar ohne Last-Minute-Stress</td></tr>
+   <tr><td><b>B Last-Minute (Kern)</b></td><td>Panik, unklar, was zwingend und was noch machbar ist</td><td>Express-Modus: nur das Zwingende, nach Frist sortiert, mit Hinweis, ob die Zeit noch reicht</td><td>Rechtzeitig alles Nötige erledigt, sicher am Gate</td></tr>
+   <tr><td>C Erst-Fernreisende (Zusatz)</td><td>„Ich weiß nicht, was ich nicht weiß“</td><td>Schritt-für-Schritt-Begleitung</td><td>Traut sich. <i>Später ausbauen</i></td></tr>
+   <tr><td>D Organisator:innen (Zusatz)</td><td>Allen hinterherlaufen</td><td>Gruppen-Liste mit Status pro Person</td><td>Alle startklar. <i>Später ausbauen</i></td></tr>
   </tbody></table></div>
- <p><b>Statement:</b> Calmpass begleitet junge Berufstätige vor, während und nach ihrer Fernreise. Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt aus offiziellen Quellen, was wann zu tun ist (Impf-Check, Visa-Check, Dokumente), bündelt alles an einem Ort und hilft auch unterwegs. So verschwinden Stress, Angst und Zeitaufwand, und Organisieren macht sogar Spaß.</p>
- <p><b>Angebot:</b> App mit eigenen KI-Agenten (Recherche, Fristen, Dokumente, Reise-Assistent) · Gratis-Guide und Gratis-Check · Reise-Pass ca. 10 €, kein Abo · Gruppen-Pass · Partner-Links (Unterkunft, Mietwagen, Aktivitäten, eSIM, Versicherung) · später eigenes Calmpass-Kit. Details zu Preisen folgen in Part 2.</p>`,
- vorgehen:`<ol><li>Rationalen und emotionalen Nutzen pro Cluster getrennt.</li><li>Value Proposition Canvas verdichtet (Jobs, Pains, Gains ↔ Produkte, Pain Reliever, Gain Creator).</li><li>Impf-Check, Visa-Check, Dokumente und Partner-Links ergänzt.</li><li>Preislogik an den Pitch angepasst (ca. 10 €, kein Abo).</li></ol>`,
- quellen:`<ul><li>Pitch „Calmpass Pitch.pdf“ (Preis, Kits)</li><li>Kursvorlage „Value Proposition“</li></ul>`,
- tools:"Claude Code",
- wo:WO+", Abschnitt 05 und „Das Konzept“",
- next:"Zahlungsbereitschaft testen: Landingpage mit Preis (Fake-Door-Test) und Van-Westendorp-Umfrage."},
+ <h4>Kopf- und Herz-Gründe</h4>
+ <div class="tbl"><table>
+  <thead><tr><th></th><th>Kopf (rational)</th><th>Herz (emotional)</th></tr></thead>
+  <tbody>
+   <tr><td><b>A · Mara</b></td><td>Keine Regeländerung verpassen, Abende ohne Recherche, alle Dokumente an einem Ort</td><td>Ein Jahr Vorfreude statt Sorgen, das gute Gefühl, alles im Griff zu haben</td></tr>
+   <tr><td><b>B · Tim</b></td><td>In 2 Minuten wissen, was heute zu tun ist, keine teuren Drittanbieter, kein Risiko am Gate</td><td>Die Panik ist weg, er steht entspannt am Gate statt als Chaot</td></tr>
+  </tbody></table></div>
+ <h4>Angebot und Preis</h4>
+ <ul>
+  <li><b>Gratis-Check, immer gratis:</b> die Liste „Das brauchst du“ für Reiseziel und Datum.</li>
+  <li><b>7 Tage alles gratis testen:</b> Die Testwoche endet nach 7 Tagen, spätestens aber 14 Tage vor Abflug. Wer später einsteigt, hat keine Testwoche, der Gratis-Check bleibt.</li>
+  <li><b>Reise-Pass ca. 10 € pro Reise, kein Abo:</b> Erinnerungen, Fristen, Änderungs-Alarm, Dokumenten-Tresor, KI-Agenten (Recherche, Fristen, Dokumente, Reise-Assistent). Gruppen-Pass für D.</li>
+  <li><b>Partner-Links</b> (Versicherung, eSIM, Unterkunft, Mietwagen, Aktivitäten), gekennzeichnet. Pflicht-Infos bleiben unabhängig von Provisionen.</li>
+  <li><b>Später:</b> eigenes Calmpass-Kit.</li>
+ </ul>
+ <p><b>Umsatz pro Reise (Rechengrundlage):</b> 10 € Pass + ≈ 8 € Provisionen = <b>≈ 18 €</b>. Das Kit kommt als Bonus obendrauf (39 € × 35 % Kaufquote ≈ +14 €, also bis ≈ 32 €), wird in der Marktgröße aber bewusst nicht mitgerechnet, weil es erst später kommt. Provisionen und Kaufquote sind Annahmen. Details in Part 2.</p>`,
+ vorgehen:`<ol><li>Rationalen und emotionalen Nutzen pro Cluster getrennt (Kopf und Herz).</li><li>Value Proposition Canvas verdichtet (Jobs, Pains, Gains ↔ Produkte, Pain Reliever, Gain Creator).</li><li>A und B voll ausgearbeitet, C und D gekürzt.</li><li>Testwoche festgelegt: 7 Tage, spätestens bis 14 Tage vor Abflug, damit Last-Minute-Reisende nicht alles gratis erledigen.</li><li>Umsatz pro Reise offengelegt: 18 € als Grundlage, Kit als Bonus.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Value Proposition“</li><li>Preisrechnung: Modul Marktrecherche (1.1)</li>${src("Verbraucherzentrale Hamburg: teure Drittanbieter","https://www.vzhh.de/print/pdf/node/5597")}</ul>`,
+ tools:"Claude Code, Skill: Brainstorming",
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"In Part 2: Preis, Testwoche und Provisionen in die Umsatzplanung übernehmen."},
 
-{b:"b13",id:"m-pos",name:"Positioning Formula",status:"erste",
+{b:"b13",id:"m-pos",name:"Positioning Formula",status:"fertig",
  guide:"Für wen, in welcher Kategorie, mit welchem Unterschied?",
- ergebnis:`<p><b>Für</b> junge Berufstätige, die eine Fernreise planen, ob 9 Monate im Voraus oder auf den letzten Drücker, <b>ist Calmpass</b> der persönliche Reisebegleiter für stressfreie Fernreisen, <b>der</b> aus offiziellen Quellen genau sagt, was wann zu tun ist, alle Dokumente und Länderinfos an einem Ort bündelt und auch unterwegs und danach da ist, <b>damit</b> sie ohne Stress und Angst, sicher und voller Vorfreude reisen. <b>Anders als</b> Reiseplaner oder Reiseführer arbeitet Calmpass mit eigenen KI-Agenten, die verlässliche Pflichtinfos, persönliche Fristen und Spaß in einer App verbinden.</p>
- <p><b>Kurz:</b> Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.</p>`,
- vorgehen:`<ol><li>Bausteine beantwortet: für wen, Problem, Kategorie, Nutzen, warum wir.</li><li>Zu einem Statement verbunden.</li><li>Kurzfassungen für Abgrenzung und die KI-Agenten-Botschaft formuliert.</li></ol>`,
- quellen:`<ul><li>Kursvorlage „Positioning Formula“</li><li>Ergebnisse aus 1.1 und 1.2</li></ul>`,
- tools:"Claude Code",
- wo:WO+", Abschnitt 06",
- next:"Statement mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) abgleichen und anpassen."},
+ ergebnis:`<p><b>Kursformel</b> (Übung „Positionierung in einem Satz“, nach Geoffrey Moore): <i>Für [Zielgruppe], die [Bedürfnis], ist [Marke] ein [Kategorie], der [Nutzen]. Anders als [Alternative] [Unterschied].</i></p>
+ <p><b>A · Frühplaner:innen:</b> <b>Für</b> junge Berufstätige, die ihre Fernreise Monate im Voraus planen und keine Regeländerung verpassen wollen, <b>ist Calmpass</b> der persönliche Reisebegleiter für Fernreisen, <b>der</b> dir jede Woche nur das nächste To-do zeigt. <b>Anders als</b> Excel-Listen und Reiseplaner wie TripIt meldet sich Calmpass von selbst, wenn sich eine Einreiseregel ändert, mit Quelle und Stand-Datum bei jedem Punkt.</p>
+ <p><b>B · Last-Minute-Reisende:</b> <b>Für</b> junge Berufstätige, die spontan eine Fernreise gebucht haben und in wenigen Wochen abfliegen, <b>ist Calmpass</b> der persönliche Reisebegleiter für Fernreisen, <b>der</b> dir sofort sagt, was zwingend ist und was die Zeit noch zulässt. <b>Anders als</b> Googeln und KI-Chats ordnet Calmpass alles nach Frist, mit Link zur offiziellen Quelle bei jedem Punkt.</p>
+ <p><b>Kurz:</b> Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.</p>
+ <h4>Prüfung mit den fünf Kurs-Kriterien</h4>
+ <div class="tbl"><table>
+  <thead><tr><th>Kriterium</th><th>A</th><th>B</th></tr></thead>
+  <tbody>
+   <tr><td>Zielgruppe eng</td><td>Berufstätige, die Monate vorher planen</td><td>Berufstätige, die in wenigen Wochen fliegen</td></tr>
+   <tr><td>Kategorie bewusst gewählt</td><td colspan="2">„Persönlicher Reisebegleiter für stressfreie Fernreisen“ (siehe Category &amp; Market Role), im Satz kurz „für Fernreisen“</td></tr>
+   <tr><td>Ein Nutzen</td><td>Jede Woche nur das nächste To-do</td><td>Sofort wissen, was zwingend ist</td></tr>
+   <tr><td>Echte Alternative</td><td>Excel-Listen, TripIt</td><td>Googeln, KI-Chats</td></tr>
+   <tr><td>Unterschied beweisbar</td><td>Änderungs-Alarm, Quelle und Stand-Datum sichtbar bei jedem Punkt</td><td>Sortierung nach Frist, Link zur offiziellen Quelle bei jedem Punkt</td></tr>
+  </tbody></table></div>`,
+ vorgehen:`<ol><li>Kursformel aus der Übung „Positionierung in einem Satz“ übernommen.</li><li>Alten Sammel-Satz geprüft: drei Nutzen auf einmal, „offizielle Quellen“ nicht sichtbar.</li><li>Einen Satz pro Kern-Cluster geschrieben, mit je einem Nutzen und einer echten Alternative.</li><li>Beide Sätze gegen die fünf Kurs-Kriterien geprüft.</li></ol>`,
+ quellen:`<ul><li>Kursübung „Positionierung in einem Satz“ (Formel nach Geoffrey Moore)</li><li>Ergebnisse aus 1.1 und 1.2</li></ul>`,
+ tools:"Claude Code, Skill: Brainstorming",
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"Die zwei Sätze als Grundlage für die Landingpages /lp/fruehplaner und /lp/last-minute der Website nutzen."},
 
-{b:"b13",id:"m-core",name:"Core Message / Messaging-Satz / Elevator Pitch",status:"erste",
+{b:"b13",id:"m-core",name:"Core Message / Messaging-Satz / Elevator Pitch",status:"fertig",
  guide:"Wie klingt eure Botschaft in einem Satz und in 30 Sekunden?",
  ergebnis:`<div class="pyramid">
   <div class="top">Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</div>
@@ -462,12 +507,12 @@ const MODULES = [
   </div>
  </div>
  <p><b>Messaging-Satz:</b> Calmpass ist dein persönlicher Reisebegleiter für Fernreisen, als App und Website: Du gibst dein Reiseziel ein, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, von Visum und Impfungen bis Geld und eSIM, mit allen Dokumenten an einem Ort, egal wann du anfängst.</p>
- <p><b>Elevator Pitch zum Sprechen (30 Sekunden):</b></p><p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, vor, während und nach der Reise, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Ein Pass pro Reise kostet ca. 10 €, ohne Abo, dazu kommen Partner-Angebote und später ein eigenes Calmpass-Kit. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>`,
- vorgehen:`<ol><li>Claim aus dem Pitch als Kernbotschaft übernommen.</li><li>Drei tragende Botschaften aus den Messaging-Ankern gewählt.</li><li>Jeder Botschaft einen Beleg mit Quelle zugeordnet.</li><li>Elevator Pitch auf 30 Sekunden Sprechzeit gekürzt.</li></ol>`,
- quellen:`<ul>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}${src("Ärzte Zeitung: Last-Minute-Fernreisen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}${src("Verbraucherzentrale Hamburg","https://www.vzhh.de/print/pdf/node/5597")}${src("Skyscanner Gen Z","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("Nawijn et al. (2010)","https://repub.eur.nl/pub/19281/")}<li>Pitch „Calmpass Pitch.pdf“</li></ul>`,
- tools:"Claude Code, Windows-PDF-Renderer",
- wo:WO+", Abschnitt 07",
- next:"Pitch laut vor 3 Personen sprechen und stoppen: Bleibt er unter 30 Sekunden, und welche Botschaft merken sie sich?"}
+ <p><b>Elevator Pitch zum Sprechen (30 Sekunden):</b></p><p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass ca. 10 € pro Reise, ohne Abo. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>`,
+ vorgehen:`<ol><li>Claim als Kernbotschaft festgelegt.</li><li>Drei tragende Botschaften aus den Messaging-Ankern gewählt.</li><li>Jeder Botschaft einen Beleg mit Quelle zugeordnet.</li><li>Elevator Pitch auf 30 Sekunden gekürzt, Preiszeile an Gratis-Check und Testwoche angepasst.</li></ol>`,
+ quellen:`<ul>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}${src("Ärzte Zeitung: Last-Minute-Fernreisen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}${src("Verbraucherzentrale Hamburg","https://www.vzhh.de/print/pdf/node/5597")}${src("Skyscanner Gen Z","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("Nawijn et al. (2010)","https://repub.eur.nl/pub/19281/")}</ul>`,
+ tools:"Claude Code",
+ wo:"Claude-Code-Sitzungen vom 30.11. und 01.12.2026 · dieses Cockpit",
+ next:"Kernbotschaft und Pitch in die Homepage-Storyline der Website (Bereich 2) übernehmen."}
 ];
 
 /* ---------- Render ---------- */
@@ -482,7 +527,7 @@ function card(m){
    <dt>So bin ich vorgegangen</dt><dd>${m.vorgehen}</dd>
    <dt>Quellen</dt><dd>${m.quellen}</dd>
    <dt>Skills, Plugins, Konnektoren</dt><dd><p>${m.tools}</p></dd>
-   <dt>Prompts</dt><dd>${m.prompts||"<p>Offen: die 1 bis 2 Prompts mit dem besten Ergebnis wörtlich eintragen (zuerst in Notion).</p>"}</dd>
+   <dt>Prompts</dt><dd>${m.prompts||"<p>Kommen später dazu.</p>"}</dd>
    <dt>Wo liegt’s</dt><dd><p>${m.wo}</p></dd>
    <dt>Nächster Schritt</dt><dd><p>${m.next}</p></dd>
    <dt>Status</dt><dd><p style="display:flex;align-items:center;gap:8px">${disc(m.status)}${STATUS[m.status][1]}</p></dd>
@@ -505,17 +550,6 @@ function show(){
 }
 /* ---------- To-dos ---------- */
 const TODOS = [
- ["Heute", [
-  ["Präsentation: Überblick und stärksten Bucket (1.1) zeigen","Kurzvortrag in der Runde","Cockpit"],
-  ["Antworten auf die Pitch-Fragen sammeln: „Recherche oder Angst?“ und „Würdet ihr 10 € zahlen?“","Erste Hinweise zu Schmerz und Preis","Demand, Value Prop."]
- ]],
- ["Diese Woche: validieren", [
-  ["Positionierungs-Statement mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) abgleichen","Statement im Kursformat","Positioning"],
-  ["5–10 Interviews: Frühplaner:innen, Last-Minute-Reisende, Erst-Fernreisende","Cluster und Personas bestätigt oder korrigiert","Cluster, Persona, Demand"],
-  ["Kurze Umfrage (n ≥ 100): Wann beginnst du mit der Vorbereitung? Wie viele Fernreisen pro Jahr? Was würdest du zahlen? Jahres-Pass interessant?","Verhältnis Frühplaner : Last-Minute, Zahlungsbereitschaft","Markt, Cluster, Value Prop."],
-  ["5-Sekunden-Test: Kategorie „Reisebegleiter für stressfreie Fernreisen“ 5 Personen zeigen","Wird die Kategorie sofort verstanden?","Category"],
-  ["Elevator Pitch laut vor 3 Personen sprechen und stoppen","Unter 30 Sekunden, Kernbotschaft bleibt hängen","Core Message"]
- ]],
  ["Daten und Quellen nachschärfen", [
   ["Anteil der 25–35-Jährigen an Fernreisen und Anteil individuell organisierter Reisen belegen","SAM ohne Annahmen","Marktrecherche"],
   ["Quellen nachprüfen: Skyscanner-Wert „57 % der Gen Z“ (welche Länderseite?) und Ärzte Zeitung „jede zwölfte Fernreise last minute“ (wie alt?)","Belege sicher","Markt, Core Message"],
@@ -526,7 +560,8 @@ const TODOS = [
  ["Später (nicht vorarbeiten)", [
   ["Die 15 Fernreiseziele für den Start (MVP) festlegen","Länderliste für Phase 1","Konzept"],
   ["Haftungs- und Medizin-Hinweise mit einer Fachperson klären","Rechtlich saubere Formulierungen","Risiken"],
-  ["Pro Modul die 1–2 besten Prompts wörtlich in Notion eintragen, dann Cockpit neu erzeugen","Feld „Prompts“ gefüllt","Alle Module"],
+  ["Pro Modul die 1–2 besten Prompts wörtlich eintragen (später, auf Ansage)","Feld „Prompts“ gefüllt","Alle Module"],
+  ["C Erst-Fernreisende und D Organisator:innen ausbauen","Eigene Persona und Value Proposition","Cluster, Persona, Value Prop."],
   ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
   ["Nach der Branding-Lecture: 1.4 Branding ausarbeiten und Cockpit im eigenen Design gestalten","Markenkern, Brand Voice, Guidelines","1.4 Branding"],
   ["Part 2 und Part 3 erst nach den jeweiligen Lectures","–","Part 2, 3"]
@@ -535,7 +570,9 @@ const TODOS = [
   ["Inventur: bisherige Ergebnisse gesammelt, Lücken sichtbar","Liste „Was noch dünn ist“ im Überblick","Cockpit",true],
   ["Cockpit-Gerüst mit Überblick gebaut","Status aller Module, Navigation, To-dos","Cockpit",true],
   ["Stärksten Bucket (1.1 Market &amp; Category) vollständig ins Cockpit gebracht","Alle Module von 1.1 im Cockpit, Status „Ausgearbeitet“","1.1",true],
-  ["Notion-Seite „Capstone · Cockpit“ angelegt (Advanced/Pro-Weg)","Notion ist die Ablage, das Cockpit die Ansicht","Cockpit",true]
+  ["Notion-Seite „Capstone · Cockpit“ angelegt (Advanced/Pro-Weg)","Notion ist die Ablage, das Cockpit die Ansicht","Cockpit",true],
+  ["1.2 Target &amp; Demand ausgearbeitet: A und B als Kern, C und D kurz","Alle Module von 1.2 „Ausgearbeitet“","1.2",true],
+  ["1.3 Value &amp; Message ausgearbeitet: Positionierung nach Kursformel, Testwoche, 18 € pro Reise","Alle Module von 1.3 „Ausgearbeitet“","1.3",true]
  ]]
 ];
 const KEY="calmpass-todos";
