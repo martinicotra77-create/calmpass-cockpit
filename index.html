@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calmpass – Business Architecture Cockpit</title>
+<style>
+:root{
+  --ink:#000;
+  --paper:#fff;
+  --muted:#6e6e6e;
+  --rule:#e2e2e2;
+  --wash:#f6f6f6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--rule);padding:40px 24px 40px 32px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.brand-sub{color:var(--muted);font-size:13px;margin:2px 0 36px}
+nav .group{margin:26px 0 6px;font-size:13px;color:var(--muted)}
+nav a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 0;font-size:15px;color:var(--muted)}
+nav a.sub{padding-left:14px;font-size:14px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+nav a.later{opacity:.55}
+main{padding:72px 72px 120px;max-width:1120px}
+section.tab{display:none}
+section.tab.active{display:block}
+
+/* type scale */
+h1{font-size:56px;line-height:1.02;letter-spacing:-2px;margin:0 0 18px;font-weight:700}
+h2{font-size:32px;line-height:1.1;letter-spacing:-.8px;margin:0 0 8px;font-weight:700}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin:0;font-weight:700}
+h4{font-size:16px;margin:28px 0 10px;font-weight:700}
+.lead{font-size:20px;line-height:1.5;max-width:44em;margin:0 0 12px}
+.muted{color:var(--muted)}
+p{margin:0 0 12px;max-width:44em}
+ul,ol{margin:0 0 12px;padding-left:20px;max-width:44em}
+li{margin:3px 0}
+
+/* status disc: the one bold element */
+.disc{--p:0;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;
+  background:conic-gradient(var(--ink) calc(var(--p)*1%), transparent 0)}
+.disc.lg{width:22px;height:22px;border-width:2px}
+.s-offen{--p:0}.s-arbeit{--p:33}.s-erste{--p:66}.s-fertig{--p:100}
+
+/* overview */
+.pitch{border-left:3px solid var(--ink);padding:4px 0 4px 22px;margin:28px 0 48px;max-width:44em;font-size:17px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.board .col{padding:18px 20px 22px 0}
+.board .col + .col{padding-left:20px;border-left:1px solid var(--rule)}
+.board .col h4{margin:0 0 14px}
+.board a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:7px 0;font-size:15px}
+.board a:hover span:last-child{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.later-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:8px}
+.later-row div{padding:14px 20px 0 0;color:var(--muted);font-size:15px}
+.inventory{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+
+/* bucket + module */
+.bucket-head{margin-bottom:40px}
+.bucket-head .q{font-size:20px;color:var(--muted);margin:6px 0 0}
+article.module{border-top:2px solid var(--ink);padding-top:22px;margin:0 0 72px}
+.mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:6px}
+.mod-status{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.guide{color:var(--muted);margin:0 0 22px}
+dl.fields{display:grid;grid-template-columns:190px minmax(0,1fr);margin:0}
+dl.fields dt{padding:16px 16px 16px 0;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+dl.fields dd{margin:0;padding:16px 0;border-top:1px solid var(--rule)}
+dl.fields dd > :last-child{margin-bottom:0}
+dl.fields dt.wide{grid-column:1 / -1;padding-bottom:4px}
+dl.fields dd.wide{grid-column:1 / -1;border-top:0;padding-top:4px}
+blockquote.prompt{margin:0 0 12px;padding:12px 16px;background:var(--wash);font-size:14px;line-height:1.55;white-space:pre-wrap;max-width:none}
+
+/* tables */
+.tbl{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th{text-align:left;font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600}
+tr.me td{font-weight:700}
+
+/* graphics */
+.map{margin:10px 0 6px;max-width:640px}
+.map svg{width:100%;height:auto;display:block}
+.clusters{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.cluster{padding:16px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.cluster:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+.cluster h5{font-size:16px;margin:0 0 4px}
+.cluster p{font-size:14px;margin:0 0 6px}
+.canvas{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);margin:8px 0 18px}
+.canvas > div{padding:12px 14px;border-bottom:1px solid var(--rule);font-size:14px}
+.canvas > div:nth-child(odd){border-right:1px solid var(--rule)}
+.canvas .full{grid-column:1 / -1;border-right:0 !important}
+.canvas b{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-bottom:2px}
+.canvas .name{font-size:18px;font-weight:700}
+.pyramid{max-width:760px;margin:8px 0 18px;text-align:center}
+.pyramid .top{border:2px solid var(--ink);padding:14px 18px;font-weight:700;font-size:18px;margin:0 auto 10px;max-width:540px}
+.pyramid .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.pyramid .row div{border:1px solid var(--ink);padding:10px 12px;font-size:14px}
+.pyramid .row.proof div{border-color:var(--rule);color:var(--muted);font-size:13px}
+.later-tab{border-top:2px solid var(--ink);padding-top:22px}
+.later-tab p{font-size:20px;color:var(--muted)}
+.todo-group{border-top:2px solid var(--ink);padding-top:18px;margin:0 0 44px}
+.todo-group h3{margin-bottom:8px}
+.todo{display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.todo input{width:18px;height:18px;margin:3px 0 0;accent-color:#000;cursor:pointer}
+.todo .t{font-size:15px}
+.todo .t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.todo .m{font-size:13px;color:var(--muted);text-align:right}
+.todo.done .t{text-decoration:line-through;color:var(--muted)}
+.progress{font-size:15px;margin:0 0 32px}
+@media (max-width:900px){.todo{grid-template-columns:28px 1fr}.todo .m{grid-column:2;text-align:left}}
+
+@media (max-width:900px){
+  .shell{display:block}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  main{padding:40px 20px 80px}
+  h1{font-size:40px}
+  .board,.later-row,.inventory,.clusters,.canvas{grid-template-columns:1fr}
+  .board .col + .col,.cluster:nth-child(even){padding-left:0;border-left:0}
+  dl.fields{grid-template-columns:1fr}
+  dl.fields dt{padding-bottom:0}
+  dl.fields dd{border-top:0;padding-top:6px}
+  .pyramid .row{grid-template-columns:1fr}
+}
+@media print{
+  nav{display:none}.shell{display:block}main{padding:0;max-width:none}
+  section.tab{display:block !important;break-before:page}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Cockpit">
+  <div class="brand">Calmpass</div>
+  <div class="brand-sub">Business Architecture Cockpit</div>
+  <a href="#ueberblick">Überblick</a>
+  <div class="group">Part 1 · Strategisches Fundament</div>
+  <a class="sub" href="#b11">1.1 Market &amp; Category</a>
+  <a class="sub" href="#b12">1.2 Target &amp; Demand</a>
+  <a class="sub" href="#b13">1.3 Value &amp; Message</a>
+  <a class="sub later" href="#b14">1.4 Branding</a>
+  <div class="group">Weitere Parts</div>
+  <a class="later" href="#p2">Part 2 · Commercialization / Revenue Stream</a>
+  <a class="later" href="#p3">Part 3 · Growth Engine &amp; Execution</a>
+  <div class="group">Begleitend</div>
+  <a href="#todos">To-dos</a>
+  <a href="#werkzeug">Werkzeugkasten</a>
+</nav>
+
+<main id="main">
+
+<!-- ÜBERBLICK -->
+<section class="tab" id="ueberblick">
+  <h1>Calmpass</h1>
+  <p class="lead">Calmpass ist der persönliche Reisebegleiter für Fernreisen, als App und Website, der jungen Berufstätigen mit eigenen KI-Agenten vor, während und nach der Reise Stress, Angst und Zeitaufwand abnimmt, egal ob sie 9 Monate oder 9 Tage vorher anfangen.</p>
+  <div class="pitch">
+    <p><b>Elevator Pitch</b></p>
+    <p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, vor, während und nach der Reise, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Ein Pass pro Reise kostet ca. 10 €, ohne Abo, dazu kommen Partner-Angebote und später ein eigenes Calmpass-Kit. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>
+  </div>
+
+  <h2>Status aller Module</h2>
+  <p class="muted">Klick auf ein Modul öffnet seine Karte.</p>
+  <div class="board" id="board"></div>
+  <div class="later-row">
+    <div>1.4 Branding: folgt nach der Branding-Lecture</div>
+    <div>Part 2: folgt nach der Lecture</div>
+    <div>Part 3: folgt nach der Lecture</div>
+  </div>
+  <div class="legend">
+    <span><i class="disc s-offen"></i>Offen</span>
+    <span><i class="disc s-arbeit"></i>In Arbeit</span>
+    <span><i class="disc s-erste"></i>Erste Version</span>
+    <span><i class="disc s-fertig"></i>Ausgearbeitet</span>
+  </div>
+
+  <div class="inventory">
+    <div>
+      <h3>Stärkster Bucket</h3>
+      <p style="margin-top:10px"><b>1.1 Market &amp; Category.</b> Hier gibt es die meisten belegten Zahlen und Quellen: Marktgröße, Trends, 8 Wettbewerber mit Preisen und Kanälen, Positionierungs-Map und eine begründete Kategorie.</p>
+    </div>
+    <div>
+      <h3>Was noch dünn ist</h3>
+      <ol style="margin-top:10px">
+        <li><b>Validierung mit echten Menschen:</b> Persona, Cluster und Zahlungsbereitschaft beruhen noch auf Annahmen. Es fehlen 5–10 Interviews und eine kurze Umfrage.</li>
+        <li><b>Positioning Formula:</b> Abgleich mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) steht aus.</li>
+        <li><b>Marktgröße:</b> Der Anteil der 25–35-Jährigen und der Anteil von Individualreisen sind Annahmen.</li>
+        <li><b>Wettbewerb:</b> Einzelne Preise (Wanderlog, Polarsteps-Reisebuch, Reiseführer) sind noch nicht geprüft.</li>
+<li><b>Prompts:</b> In keinem Modul sind die besten Prompts wörtlich eingetragen.</li>
+      </ol>
+      <p><a href="#todos">Alle To-dos zum Abhaken öffnen</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.1 -->
+<section class="tab" id="b11">
+  <div class="bucket-head"><h1>1.1 Market &amp; Category</h1><p class="q">Wo ist Platz für uns?</p></div>
+  <div id="m-b11"></div>
+</section>
+
+<!-- 1.2 -->
+<section class="tab" id="b12">
+  <div class="bucket-head"><h1>1.2 Target &amp; Demand</h1><p class="q">Für wen, und was bringt sie zum Kauf?</p></div>
+  <div id="m-b12"></div>
+</section>
+
+<!-- 1.3 -->
+<section class="tab" id="b13">
+  <div class="bucket-head"><h1>1.3 Value &amp; Message</h1><p class="q">Was bieten wir, und wie sagen wir es?</p></div>
+  <div id="m-b13"></div>
+</section>
+
+<!-- 1.4 / Part 2 / Part 3 -->
+<section class="tab" id="b14">
+  <div class="bucket-head"><h1>1.4 Branding</h1><p class="q">Markenkern, Brand Voice, Brand Guidelines</p></div>
+  <div class="later-tab"><p>Folgt nach der Branding-Lecture.</p></div>
+</section>
+<section class="tab" id="p2">
+  <div class="bucket-head"><h1>Part 2</h1><p class="q">Commercialization / Revenue Stream</p></div>
+  <div class="later-tab"><p>Folgt nach der Lecture.</p></div>
+</section>
+<section class="tab" id="p3">
+  <div class="bucket-head"><h1>Part 3</h1><p class="q">Growth Engine &amp; Execution</p></div>
+  <div class="later-tab"><p>Folgt nach der Lecture.</p></div>
+</section>
+
+<!-- TO-DOS -->
+<section class="tab" id="todos">
+  <div class="bucket-head"><h1>To-dos</h1><p class="q">Was als Nächstes zu tun ist, nach Priorität</p></div>
+  <p class="progress" id="todo-progress"></p>
+  <div id="todo-list"></div>
+  <p class="muted">Häkchen werden in diesem Browser gespeichert.</p>
+</section>
+
+<!-- WERKZEUGKASTEN -->
+<section class="tab" id="werkzeug">
+  <div class="bucket-head"><h1>Werkzeugkasten</h1><p class="q">Skills, Plugins und Konnektoren</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Werkzeug</th><th>Wofür</th><th>Modul</th><th>Meine Erfahrung</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code (Terminal)</td><td>Ganzes Strategie-Fundament erarbeiten, Dateien erzeugen und ändern</td><td>Alle</td><td>Schnell, arbeitet direkt im Projektordner. Sieht die Chats aus der Claude-App nicht</td></tr>
+      <tr><td>Websuche</td><td>Marktzahlen, Studien, Wettbewerber, Preise</td><td>Marktrecherche, Wettbewerbsanalyse, Demand Psychology</td><td>Gute Treffer für Gesamtmarkt. Zahlen nach Altersgruppe fehlen, weil die Reiseanalyse kostenpflichtig ist</td></tr>
+      <tr><td>Skill: Brainstorming</td><td>Auftrag klären, Kursvorlagen abfragen, Vorgehen wählen</td><td>Start, Sweet Spot / White Spot</td><td>Hat dafür gesorgt, dass zuerst die Kursvorlagen kamen und dann gearbeitet wurde</td></tr>
+      <tr><td>Skill: docx</td><td>Erste Version als Word-Dokument</td><td>Alle (erste Version)</td><td>Funktioniert, aber HTML ist für mich praktischer. Word-Datei inzwischen gelöscht</td></tr>
+      <tr><td>Skill: Frontend Design</td><td>Gestaltung dieses Cockpits</td><td>Cockpit</td><td>Verhindert Standard-Look, hält sich an „schwarz-weiß, viel Weißraum“</td></tr>
+      <tr><td>Windows-PDF-Renderer</td><td>Pitch-PDF lesen, das nur aus Bildern besteht</td><td>Persona, Core Message</td><td>Nötig, weil Word im PDF keinen Text fand</td></tr>
+      <tr><td>Edge (Headless-Screenshots)</td><td>HTML-Seiten visuell kontrollieren</td><td>Alle</td><td>Zeigt nur den Seitenanfang, reicht aber für Layout-Kontrolle</td></tr>
+      <tr><td>Notion-Konnektor</td><td>Ablage „Capstone · Cockpit“: eine Seite pro Part, Bucket und Modul (Advanced/Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026 im Einsatz. Notion ist die Arbeitsablage, dieses Cockpit die Ansicht.</td></tr>
+<tr><td>Obsidian (Second Brain)</td><td>Cockpit-Inhalte als Markdown-Notizen im Vault (Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026: Ordner secondbrain/notizen/calmpass-cockpit, eine Notiz pro Modul, verlinkt</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const WO = "Claude-Code-Sitzung vom 30.11.2026 · Datei <a href=\"../Calmpass_Core_Architecture.html\">Calmpass_Core_Architecture.html</a>";
+const TOOLS_BASE = "Claude Code, Websuche";
+const STATUS = {offen:["s-offen","Offen"],arbeit:["s-arbeit","In Arbeit"],erste:["s-erste","Erste Version"],fertig:["s-fertig","Ausgearbeitet"]};
+const src = (t,u)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
+
+/* ---------- Grafiken ---------- */
+const MAP = (()=>{
+  const pts=[["Auswärtiges Amt",14,88],["iVisa / Sherpa",34,74],["Versicherer, ADAC",24,62],["Reiseführer",12,30],["KI-Chats",66,44],["TripIt",62,26],["Wanderlog",50,14],["Polarsteps",80,16]];
+  const W=640,H=430,L=60,T=24,PW=W-L-24,PH=H-T-58;
+  const x=v=>L+PW*v/100, y=v=>T+PH*(1-v/100);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Positionierungs-Map: Calmpass oben rechts, persönlich und auf Ruhe und Sicherheit ausgerichtet">`;
+  s+=`<rect x="${x(50)}" y="${y(100)}" width="${PW/2}" height="${PH/2}" fill="#f6f6f6"/>`;
+  s+=`<line x1="${x(0)}" y1="${y(50)}" x2="${x(100)}" y2="${y(50)}" stroke="#e2e2e2"/><line x1="${x(50)}" y1="${y(0)}" x2="${x(50)}" y2="${y(100)}" stroke="#e2e2e2"/>`;
+  s+=`<rect x="${L}" y="${T}" width="${PW}" height="${PH}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  pts.forEach(([n,a,b])=>{s+=`<circle cx="${x(a)}" cy="${y(b)}" r="6" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${x(a)+11}" y="${y(b)+4}" font-size="13" fill="#000">${n}</text>`});
+  s+=`<circle cx="${x(88)}" cy="${y(86)}" r="11" fill="#000"/><text x="${x(88)-14}" y="${y(86)+30}" font-size="15" font-weight="700" text-anchor="end">Calmpass</text>`;
+  s+=`<text x="${L}" y="${H-30}" font-size="13" fill="#6e6e6e">allgemein</text><text x="${L+PW}" y="${H-30}" font-size="13" fill="#6e6e6e" text-anchor="end">persönlich</text>`;
+  s+=`<text x="${L+PW/2}" y="${H-10}" font-size="13" text-anchor="middle">Wie persönlich ist die Lösung?</text>`;
+  s+=`<text transform="translate(18 ${T+PH/2}) rotate(-90)" font-size="13" text-anchor="middle">Inspiration / Logistik → Ruhe &amp; Sicherheit</text>`;
+  return s+`</svg>`;
+})();
+
+const CANVAS = (p)=>`<div class="canvas">
+  <div class="full"><b>Name und Kurzbeschreibung</b><span class="name">${p.name}</span></div>
+  <div><b>Gehört zu Cluster</b>${p.cluster}</div>
+  <div><b>Wer entscheidet mit</b>${p.wer}</div>
+  <div class="full"><b>Lebens- oder Arbeitssituation</b>${p.lage}</div>
+  <div class="full"><b>Job to be done</b>${p.job}</div>
+  <div class="full"><b>Auslöser</b>${p.ausloeser}</div>
+  <div><b>Pains</b>${p.pains}</div>
+  <div><b>Gains</b>${p.gains}</div>
+  <div class="full"><b>Einwände und Kaufbarrieren</b>${p.einwaende}</div>
+  <div class="full"><b>Wo sie sich informiert</b>${p.info}</div>
+  <div class="full"><b>Typischer Satz</b>„${p.satz}“</div>
+</div>`;
+
+/* ---------- Module ---------- */
+const NOTION_ROOT = "https://www.notion.so/428285a04818819ea18fe0ac53552af1";
+const NOTION = {"m-markt":"428285a0481881b889c6ceb90006ba34","m-wettbewerb":"428285a0481881128a40c40fae78969f","m-spot":"428285a0481881a1992ae73c2f3a06ab","m-kategorie":"428285a048188192b401f99a1c2481a2","m-cluster":"428285a048188125a57ae5cd4b442b52","m-persona":"428285a0481881b492daf4d0769ef2ff","m-demand":"428285a048188154a267f5e064ebba95","m-vp":"428285a0481881b48606c165660df6c2","m-pos":"428285a0481881e38245fb0bfbe70c6b","m-core":"428285a048188186b511fc960fbffd88"};
+const MODULES = [
+/* ===== 1.1 ===== */
+{b:"b11",id:"m-markt",name:"Marktrecherche",status:"fertig",
+ guide:"Wie groß ist der Markt, wie entwickelt er sich, was verändert sich gerade?",
+ ergebnis:`<ul>
+  <li><b>Marktgröße:</b> rund 5,8 Mio. Fernreisen der Deutschen pro Jahr (67,7 Mio. Urlaubsreisen × 8,6 % Fernreiseanteil, Reiseanalyse 2026 / DRV). Der Anteil steigt: 6,9 % → 8,6 %.</li>
+  <li><b>In Euro:</b> TAM ≈ 186 Mio. €, SAM ≈ 22 Mio. € (25–35-Jährige, überwiegend berufstätig, individuell organisiert), SOM Jahr 3 ≈ 0,67 Mio. €, bei ≈ 32 € Umsatz pro Reise (ohne das spätere Kit: ≈ 18 €). SAM und SOM beruhen auf markierten Annahmen.</li>
+  <li><b>Trends:</b> (1) Einreise wird digitaler und komplizierter, z. B. UK-ETA-Pflicht seit 2.4.2025. (2) Frühbucher-Trend, gleichzeitig weiter Last-Minute-Reisen (rund jede zwölfte Fernreise). (3) Vorbereitung als Stress: 57 % der Gen Z finden Visa-Anforderungen stressig. (4) KI-Agenten werden alltagstauglich: Calmpass baut eigene Agenten ein, die auf geprüften Quellen arbeiten und von selbst erinnern.</li>
+  <li><b>Warum jetzt:</b> mehr Fernreisen und mehr Pflicht-Formulare treffen auf eine Zielgruppe mit wenig Zeit. Dazu zeigt die Forschung: Nur eine sehr entspannte Reise macht nach der Rückkehr glücklicher (Nawijn et al., 2010).</li>
+ </ul>`,
+ vorgehen:`<ol><li>Projekt und Kursvorgaben geklärt (Brainstorming-Skill).</li><li>Websuche nach Reiseanalyse, DRV-Zahlen und Destatis.</li><li>Trends und Studien gesammelt (Skyscanner, YouGov, Nawijn et al.).</li><li>Markt pro Reise gerechnet (TAM/SAM/SOM), Annahmen markiert.</li><li>An erweitertes Konzept (vor/während/nach, Partner-Links) angepasst.</li></ol>`,
+ quellen:`<ul>${src("Reiseanalyse 2026 via Tageskarte","https://www.tageskarte.io/tourismus/detail/reiseanalyse-2026-rekordausgaben-bei-sinkendem-inlandsanteil.html")}${src("DRV Zahlen & Fakten 2026","https://www.drv.de/public/Downloads_2026/Zahlen_und_Fakten_2026_Update_April.pdf")}${src("DRV: Frühbucher sind die neuen Last-Minute-Reisenden","https://www.aerointernational.de/?p=340248")}${src("Skyscanner: Gen Z Travel Statistics","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("YouGov: Jüngere planen mehr, buchen seltener","https://yougov.com/de-de/artikel/55943-reiselust-trifft-realitat-jungere-planen-mehr-reisen-buchen-aber-seltener")}${src("TK: UK-ETA seit April 2025","https://www.tk.de/firmenkunden/service/fachthemen/ausland/elektronische-einreisegenehmigung-fuer-uk-ab-2025-2156016")}${src("Nawijn et al. (2010)","https://repub.eur.nl/pub/19281/")}${src("Ärzte Zeitung: Last-Minute-Reisen und Impfungen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}</ul>`,
+ tools:TOOLS_BASE+", Skill: Brainstorming",
+ wo:WO+", Abschnitt 00",
+ next:"Anteil der 25–35-Jährigen an Fernreisen und Anteil individuell organisierter Reisen belegen: Reiseanalyse-Sonderauswertung anfragen oder eigene Umfrage (n ≥ 100)."},
+
+{b:"b11",id:"m-wettbewerb",name:"Wettbewerbsanalyse",status:"fertig",
+ guide:"Wer löst das Problem heute, und wie gut?",
+ ergebnis:`<p>Der Markt ist zersplittert: Jede Lösung deckt nur ein Teilstück ab. Der stärkste „Wettbewerber“ ist der Status quo: selbst googeln, in Foren und KI-Chats fragen, hoffen.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Wettbewerber</th><th>Angebot</th><th>Preis</th><th>Positionierung</th><th>Kanäle</th><th>Stärke</th><th>Schwäche</th></tr></thead>
+  <tbody>
+   <tr><td>Auswärtiges Amt „Sicher Reisen“ (indirekt)</td><td>Reise- und Sicherheitshinweise, Einreise, Push</td><td>Gratis</td><td>Offizielle Quelle des Staates</td><td>App, Website</td><td>Glaubwürdig, aktuell</td><td>Unpersönlich, keine Fristen, kein Tresor</td></tr>
+   <tr><td>iVisa (direkt, Teilbereich)</td><td>Visa-Check, eVisa-Anträge</td><td>Behördengebühr + Servicegebühr, die den Preis etwa verdoppeln kann</td><td>Visa bequem online</td><td>Website, App</td><td>Einfacher Antrag</td><td>Nur Einreise, teuer</td></tr>
+   <tr><td>Sherpa (indirekt)</td><td>Einreiseregeln als Widget/API</td><td>B2B</td><td>Travel-Rules-Plattform für Airlines</td><td>Buchungsstrecken von Airlines/OTAs</td><td>Daten, Reichweite über Partner</td><td>Keine eigene Endkunden-App</td></tr>
+   <tr><td>TripIt (indirekt)</td><td>Reiseplan aus Buchungs-Mails</td><td>Gratis, Pro 49 $/Jahr</td><td>Reiseplan-Organizer</td><td>App, Website</td><td>Automatischer Reiseplan</td><td>Kein Pflichtteil (Visum, Impfung)</td></tr>
+   <tr><td>Wanderlog (indirekt)</td><td>Routen- und Reiseplanung</td><td>Freemium (Pro-Preis ungeprüft)</td><td>Planer für Reisen und Roadtrips</td><td>App, Website</td><td>Gemeinsam planen</td><td>Keine Pflichtinfos, keine Fristen</td></tr>
+   <tr><td>Polarsteps (indirekt)</td><td>Reise-Tracking, Tagebuch, Reisebuch</td><td>App gratis, gedrucktes Buch kostenpflichtig</td><td>Reise-Erinnerungen</td><td>App, Social Media</td><td>15+ Mio. Nutzer, emotional</td><td>Keine Vorbereitung, keine Sicherheit</td></tr>
+   <tr><td>Allgemeine KI-Chats (indirekt)</td><td>KI-Antworten auf Reisefragen</td><td>Gratis oder Abo</td><td>Allzweck-Assistent</td><td>App, Website</td><td>Schnell, bequem</td><td>Nicht verbindlich, keine Erinnerung, kein Tresor. Calmpass nutzt KI deshalb selbst</td></tr>
+   <tr><td>Reiseversicherer / ADAC (indirekt)</td><td>Auslandskranken- und Reiseversicherung, Reise-Infos</td><td>Auslandskrankenversicherung schon ab ca. 8 €/Jahr</td><td>Absicherung</td><td>Website, Vermittler, Mitgliedschaft</td><td>Starke Marken</td><td>Verkaufen eigenes Produkt, keine Gesamtbegleitung</td></tr>
+  </tbody></table></div>
+ <p><b>Partner statt Gegner:</b> Buchungsplattformen (Booking.com, Airbnb, Rentalcars, GetYourGuide) und eSIM-Anbieter (Airalo) werden verlinkt, nicht nachgebaut.</p>`,
+ vorgehen:`<ol><li>Direkte und indirekte Lösungen gesammelt, auch den Status quo (Googeln, Excel).</li><li>Pro Wettbewerber Angebot, Preis, Kanäle recherchiert.</li><li>Vergleichsmatrix gegen die Calmpass-Kriterien erstellt.</li><li>Entschieden, wer Gegner und wer Partner ist.</li></ol>`,
+ quellen:`<ul>${src("Auswärtiges Amt: App „Sicher Reisen“","https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/app-sicher-reisen")}${src("Sherpa: Travel Requirements","https://joinsherpa.com/products/travel-requirements")}${src("PhocusWire: Sherpa raises $8.5 million","https://www.phocuswire.com/sherpa-raises-8-5-million-to-meet-demand-for-its-travel-rules-platform")}${src("TripIt Pricing","https://www.tripit.com/uhp/pricing")}${src("CIO: TripIt Pro 49 $ pro Jahr","https://www.cio.com/article/244687/why-the-tripit-pro-plan-is-worth-49-a-year.html")}${src("The Traveler: iVisa-Servicegebühren im Vergleich","https://www.thetraveler.org/ivisa-review-after-comparing-online-travel-visa-services/")}${src("Polarsteps: 15 Mio. Nutzer","https://www.polarsteps.com/news/polarsteps-hits-15-million-users-as-travelers-embrace-authentic-storytelling")}${src("experten.de: Auslandsreisekrankenversicherung ab 8 € im Jahr","https://www.experten.de/id/4929169/auslandsreisekrankenversicherung-schon-fuer-8-euro-im-jahr/index.pdf")}${src("Verbraucherzentrale Hamburg: Drittanbieter","https://www.vzhh.de/print/pdf/node/5597")}</ul>`,
+ tools:TOOLS_BASE,
+ wo:WO+", Abschnitt 0.3",
+ next:"Preise von Wanderlog Pro und Polarsteps-Reisebuch prüfen. App-Store-Bewertungen von „Sicher Reisen“ und TripIt nach Beschwerden durchsuchen: Was fehlt Nutzer:innen?"},
+
+{b:"b11",id:"m-spot",name:"Sweet Spot / White Spot",status:"fertig",
+ guide:"Wo treffen eure Stärken auf echten Bedarf, und welche Lücke lässt der Markt offen?",
+ ergebnis:`<p><b>Sweet Spot in einem Satz:</b> Calmpass verbindet seine Stärke (offizielle Quellen in persönliche To-dos mit Fristen übersetzen, angepasst an die Zeit bis Abflug) mit dem echten Bedarf junger Berufstätiger, nichts zu vergessen und keine Abende mit Recherche zu verlieren, in einem Markt mit 5,8 Mio. Fernreisen pro Jahr.</p>
+ <p><b>White Spot in einem Satz:</b> Niemand bietet heute eine persönliche, verbindliche Reisebegleitung mit Fristen, die vor, während und nach der Reise für Ruhe sorgt, denn Behörden sind korrekt, aber unpersönlich, und Planer sind persönlich, aber ohne Pflichtteil.</p>
+ <h4>Positionierungs-Map</h4>
+ <div class="map">${MAP}</div>
+ <p class="muted">Achsen: wie persönlich die Lösung ist, und ob sie auf Inspiration/Logistik oder auf Ruhe &amp; Sicherheit zielt. Das grau hinterlegte Feld ist der White Spot.</p>`,
+ vorgehen:`<ol><li>Definition aus dem Kurs übernommen (Stärke × Need × kaufbare Chance; 4 White-Spot-Kriterien).</li><li>Stärken, Needs und Marktchance gegenübergestellt.</li><li>7 mögliche White Spots gegen die 4 Kriterien bewertet.</li><li>Positionierungs-Map mit zwei unterscheidenden Achsen erstellt.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Pre-Step: Sweet Spot / White Spot Analyse“</li><li>Ergebnisse aus Marktrecherche und Wettbewerbsanalyse (siehe dort)</li></ul>`,
+ tools:"Claude Code, Skill: Brainstorming, Skill: Frontend Design (Map)",
+ wo:WO+", Abschnitt 01",
+ next:"In 5 Interviews testen, ob „Ruhe + Fristen“ als Unterschied verstanden wird oder ob Calmpass als „noch eine Reise-App“ wahrgenommen wird."},
+
+{b:"b11",id:"m-kategorie",name:"Category & Market Role",status:"fertig",
+ guide:"In welchem „Regal“ steht ihr, und welche Rolle spielt ihr dort?",
+ ergebnis:`<ul>
+  <li><b>Kategorie:</b> Persönlicher Reisebegleiter für stressfreie Fernreisen, mit eigenen KI-Agenten.</li>
+  <li><b>Warum diese:</b> passt zum Pitch („Dein Reisebegleiter für Fernreisen“), deckt vorher, unterwegs und danach ab. Das Wort „stressfrei“ grenzt von Planern (TripIt) und Reiseführern ab. Verworfen: „Reise-App“ (zu breit), „Reise-Vorbereiter“ (zu eng), „Visa-Service“ (viel zu eng).</li>
+  <li><b>Marktrolle:</b> Kategorie-Gestalter mit Nischen-Fokus. Calmpass etabliert „stressfrei reisen, egal wann du anfängst“ als eigene Erwartung.</li>
+  <li><b>Gegenüber anderen:</b> Übersetzer für Behörden-Infos, Ergänzung zu Planern, eigene KI-Agenten statt allgemeiner KI-Chats beim Pflichtteil, Vertriebspartner für Buchungsplattformen, eSIM und Versicherung.</li>
+ </ul>`,
+ vorgehen:`<ol><li>Kategorie-Optionen gesammelt und geprüft, womit der Markt jeweils vergleicht.</li><li>Mit dem Pitch-Begriff „Reisebegleiter“ abgeglichen.</li><li>Vier Marktrollen bewertet (Marktführer, Herausforderer, Nischen-Spezialist, Kategorie-Gestalter).</li><li>Rolle gegenüber jedem Wettbewerber festgelegt.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Category &amp; Market Role“</li><li>Pitch „Calmpass Pitch.pdf“</li></ul>`,
+ tools:"Claude Code, Windows-PDF-Renderer (Pitch lesen)",
+ wo:WO+", Abschnitt 02",
+ next:"Kategorie-Begriff 5 Personen zeigen: Verstehen sie in 5 Sekunden, was Calmpass ist?"},
+
+/* ===== 1.2 ===== */
+{b:"b12",id:"m-cluster",name:"Target Cluster + JTBD",status:"erste",
+ guide:"Welche Gruppen haben das Problem, und welchen Job wollen sie erledigt haben?",
+ ergebnis:`<p>Zielgruppe: junge Berufstätige (25–35), die Fernreisen individuell organisieren. Vier Cluster nach Planungstyp und Erfahrung. Kern sind A und B.</p>
+ <div class="clusters">
+  <div class="cluster"><h5>A · Die Frühplaner:innen</h5><p><b>Situation:</b> Reise 6–12 Monate im Voraus geplant, viele offene Tabs.</p><p><b>Funktional:</b> Aufgaben rechtzeitig und verteilt erledigen, Änderungen mitbekommen.</p><p><b>Emotional:</b> Vorfreude genießen, Kontrolle behalten.</p><p><b>Sozial:</b> als organisiert gelten.</p></div>
+  <div class="cluster"><h5>B · Die Last-Minute-Reisenden</h5><p><b>Situation:</b> Angebot gebucht, Abflug in 2–6 Wochen, nichts vorbereitet.</p><p><b>Funktional:</b> sofort wissen, was zwingend ist und was noch machbar.</p><p><b>Emotional:</b> Panik loswerden.</p><p><b>Sozial:</b> nicht als chaotisch dastehen.</p></div>
+  <div class="cluster"><h5>C · Die Erst-Fernreisenden</h5><p><b>Situation:</b> erste große Reise, z. B. drei Wochen Thailand (Pitch-Persona Lisa).</p><p><b>Funktional:</b> herausfinden, was überhaupt nötig ist.</p><p><b>Emotional:</b> sich trauen, sicher fühlen.</p><p><b>Sozial:</b> vor Familie und Freunden gut vorbereitet wirken.</p></div>
+  <div class="cluster"><h5>D · Die Organisator:innen</h5><p><b>Situation:</b> plant für Partner:in oder Freundesgruppe.</p><p><b>Funktional:</b> Status aller Mitreisenden im Blick.</p><p><b>Emotional:</b> entspannt, weil alle startklar sind.</p><p><b>Sozial:</b> als verlässlich anerkannt werden.</p></div>
+ </div>
+ <p style="margin-top:14px"><b>Haupt-Job:</b> „Wenn ich eine Fernreise plane, ob in 9 Monaten oder in 2 Wochen, will ich jederzeit wissen, was ich als Nächstes tun muss, damit ich ohne Stress und Angst reise.“</p>`,
+ vorgehen:`<ol><li>Rollen im Kaufprozess geklärt (nutzt, zahlt, entscheidet, beeinflusst, setzt um).</li><li>Cluster nach Planungstyp (früh / last minute) und Erfahrung gebildet.</li><li>Pro Cluster Job funktional, emotional, sozial und die Situation formuliert.</li><li>Messaging-Anker aus den Personas abgeleitet.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Target Cluster + JTBD Architecture“</li><li>Pitch: „Junge Berufstätige, wenig Zeit, 1–2 Fernreisen pro Jahr, nutzt selbst und zahlt selbst“</li>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}</ul>`,
+ tools:"Claude Code, Websuche",
+ wo:WO+", Abschnitt 03",
+ next:"Umfrage: „Wie viele Wochen vor Abflug fängst du mit der Vorbereitung an?“ So lässt sich das Verhältnis von Frühplanern zu Last-Minute-Reisenden belegen."},
+
+{b:"b12",id:"m-persona",name:"Persona + Persona Canvas",status:"erste",
+ guide:"Wer ist der typische Mensch hinter eurem wichtigsten Cluster?",
+ ergebnis:`<p>Zwei Personas für die beiden Kern-Cluster A und B. Lisa aus dem Pitch gehört zu Cluster C. Im Pitch ist sie der beste Einstieg, weil ihre Unsicherheit am leichtesten nachzufühlen ist. Für Produkt und Zahlungsbereitschaft sind die Cluster A und B wichtiger, deshalb sind sie der Kern.</p>
+ ${CANVAS({name:"Mara, 31, Produktmanagerin in München",cluster:"A · Die Frühplaner:innen",wer:"Nutzt, zahlt und entscheidet selbst. Partner reist mit und fragt nach",lage:"Vollzeit, viele Meetings, plant seit 9 Monaten zwei Wochen Japan im Frühling. Organisiert gern, hat aber abends wenig Energie",job:"Funktional: alle Pflichtpunkte rechtzeitig und verteilt erledigen. Emotional: sich ein Jahr lang freuen statt Sorgen machen. Sozial: als die gelten, die alles im Griff hat",ausloeser:"Direkt nach der Flugbuchung, und wieder, wenn sie liest, dass sich Einreiseregeln geändert haben",pains:"30 Browser-Tabs, Excel-Liste veraltet, Angst, eine Regeländerung zu verpassen, Infos widersprechen sich",gains:"Jede Woche nur ein To-do, Bescheid bekommen, wenn sich etwas ändert, Vorfreude-Countdown",einwaende:"„Ich hab doch meine Excel-Liste.“ „Stimmen die Infos?“ „Noch eine App?“",info:"Instagram und TikTok (Travel-Creators), Reddit, Reiseblogs, Freundeskreis, Auswärtiges Amt",satz:"Ich will mich ein Jahr lang darauf freuen, nicht ein Jahr lang Sorgen machen."})}
+ ${CANVAS({name:"Tim, 30, Vertriebler in Berlin",cluster:"B · Die Last-Minute-Reisenden",wer:"Nutzt, zahlt und entscheidet selbst, spontan",lage:"Viel unterwegs im Job, bucht spontan ein Angebot nach Kenia, Abflug in 3 Wochen",job:"Funktional: sofort wissen, was zwingend ist und was noch machbar. Emotional: die Panik loswerden. Sozial: nicht als der Chaot gelten",ausloeser:"Abends nach der Buchung: „Brauche ich ein Visum? Impfungen? Reicht die Zeit?“",pains:"Googelt nachts panisch, widersprüchliche Foren, Angst, am Gate abgewiesen zu werden, Impftermin zu spät",gains:"Eine klare Liste: heute X, morgen Y. Direkte Links zu offiziellen Seiten",einwaende:"„Das kostet Geld, googeln ist gratis.“ „Ich habe keine Zeit, mich in eine App einzuarbeiten.“",info:"Google, KI-Chats, Kolleg:innen, Airline-Mails",satz:"Sag mir einfach, was ich heute tun muss."})}
+ <h4>Drei Punkte, die mit echten Menschen zu prüfen sind</h4>
+ <ol><li>Gibt es die beiden Typen wirklich in relevanter Größe, und wer ist zahlungsbereiter?</li><li>Ist der Auslöser wirklich der Moment nach der Flugbuchung?</li><li>Ist der größte Schmerz die Recherche-Zeit oder die Angst, etwas zu vergessen? (Pitch-Frage)</li></ol>`,
+ vorgehen:`<ol><li>Pitch-Persona Lisa aus der PDF übernommen.</li><li>Für die Kern-Cluster A und B je eine Persona entwickelt.</li><li>Mit der Persona-Canvas-Vorlage des Kurses ausgefüllt.</li><li>Prüfpunkte für Interviews abgeleitet.</li></ol>`,
+ quellen:`<ul><li>Pitch „Calmpass Pitch.pdf“ (Lisa, 28)</li><li>Kursvorlage „Persona Canvas“</li><li>Annahmen, noch nicht durch Interviews belegt</li></ul>`,
+ tools:"Claude Code, Windows-PDF-Renderer",
+ wo:WO+", Abschnitt 3.4 · dieses Cockpit",
+ next:"5 Interviews: 2–3 Frühplaner:innen, 2–3 Last-Minute-Reisende. Canvas danach anpassen."},
+
+{b:"b12",id:"m-demand",name:"Customer Demand Psychology",status:"erste",
+ guide:"Was löst Nachfrage aus, was bremst sie, was muss jemand glauben, um zu kaufen?",
+ ergebnis:`<div class="tbl"><table>
+  <thead><tr><th>Cluster</th><th>Auslöser</th><th>Motive</th><th>Ängste &amp; Einwände</th><th>Kaufbarrieren</th><th>Wer entscheidet</th></tr></thead>
+  <tbody>
+   <tr><td>A Frühplaner:innen</td><td>Reiseidee steht oder Flug ist gebucht</td><td>Kontrolle, Vorfreude</td><td>„Ändert sich etwas, ohne dass ich es merke?“ „Hab doch Excel“</td><td>Gewohnheit, eigene Listen</td><td>Die Person selbst</td></tr>
+   <tr><td>B Last-Minute</td><td>Panikmoment: „In 3 Wochen geht’s los“</td><td>Erleichterung, Zeit sparen</td><td>„Schaffe ich das noch?“ „Ich google das einfach“</td><td>Keine Zeit zum Einarbeiten</td><td>Die Person selbst, spontan</td></tr>
+   <tr><td>C Erst-Fernreisende</td><td>Nach der Buchung: „Was brauche ich überhaupt?“</td><td>Sicherheit, Selbstvertrauen</td><td>„Stimmen die Infos?“</td><td>Preis, Unsicherheit</td><td>Die Person selbst, Eltern beeinflussen</td></tr>
+   <tr><td>D Organisator:innen</td><td>Gruppe hat gebucht, To-dos werden verteilt</td><td>Entlastung, Anerkennung</td><td>„Machen die anderen mit?“</td><td>Alle müssen mitmachen</td><td>Organisator:in zahlt (Gruppen-Pass)</td></tr>
+  </tbody></table></div>
+ <p><b>Die vier Kauftreiber:</b> Relevanz (jede Fernreise hat Pflichtteile), Timing (nach der Buchung, 6–8 Wochen vorher, letzte 7 Tage), Vertrauen (Quelle + Stand-Datum, EU-Server, Gründungsgeschichte „Ich reise selbst viel“), Aktivierung (Gratis-Guide → Gratis-Check → Pass). Spaß verstärkt die Aktivierung.</p>
+ <p><b>Was jemand glauben muss, um zu kaufen:</b> „Die Infos stimmen, weil sie offiziell sind. Calmpass nimmt mir wirklich Stress und Zeit ab. 10 € sind es mir für eine ruhige Reise wert. Meine Dokumente sind sicher.“</p>`,
+ vorgehen:`<ol><li>Vier Kauftreiber des Kurses auf Calmpass angewendet.</li><li>Kräfte-Modell: Push, Pull, Angst, Gewohnheit.</li><li>Psychologische Hebel zugeordnet (Verlustaversion, Mental Load, Vorfreude, Gamification).</li><li>Pro Cluster Auslöser, Motive, Einwände, Barrieren und Entscheider bestimmt.</li></ol>`,
+ quellen:`<ul>${src("Nawijn et al. (2010): Vorfreude und entspannte Reisen","https://repub.eur.nl/pub/19281/")}${src("Skyscanner: 57 % der Gen Z finden Visa stressig","https://www.skyscanner.net/news/gen-z-travel-statistics")}<li>Kursvorlage „Customer Demand Psychology“</li></ul>`,
+ tools:TOOLS_BASE,
+ wo:WO+", Abschnitt 04",
+ next:"Pitch-Frage aus der Präsentation auswerten (Recherche oder Angst?) und Ergebnis hier eintragen."},
+
+/* ===== 1.3 ===== */
+{b:"b13",id:"m-vp",name:"Value Proposition",status:"erste",
+ guide:"Welchen konkreten Wert liefert ihr für welches Cluster?",
+ ergebnis:`<div class="tbl"><table>
+  <thead><tr><th>Cluster</th><th>Schmerz, den wir lösen</th><th>Gewinn, den wir schaffen</th><th>Ergebnis am Ende</th></tr></thead>
+  <tbody>
+   <tr><td>A Frühplaner:innen</td><td>Info-Überfluss, Angst vor unbemerkten Änderungen</td><td>Häppchen-Timeline, Änderungs-Alarm, Countdown</td><td>Monate voller Vorfreude, startklar ohne Last-Minute-Stress</td></tr>
+   <tr><td>B Last-Minute</td><td>Panik, unklar was noch machbar ist</td><td>Express-Modus: nur das Zwingende, nach Dringlichkeit</td><td>Rechtzeitig alles Nötige erledigt, sicher am Gate</td></tr>
+   <tr><td>C Erst-Fernreisende</td><td>„Ich weiß nicht, was ich nicht weiß“</td><td>Schritt-für-Schritt-Begleitung, Impf- und Visa-Check, Länder-Guide</td><td>Traut sich, reist gut vorbereitet</td></tr>
+   <tr><td>D Organisator:innen</td><td>Allen hinterherlaufen</td><td>Gruppen-Liste mit Status pro Person, ein Pass für alle</td><td>Alle startklar, ohne Nachhaken</td></tr>
+  </tbody></table></div>
+ <p><b>Statement:</b> Calmpass begleitet junge Berufstätige vor, während und nach ihrer Fernreise. Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt aus offiziellen Quellen, was wann zu tun ist (Impf-Check, Visa-Check, Dokumente), bündelt alles an einem Ort und hilft auch unterwegs. So verschwinden Stress, Angst und Zeitaufwand, und Organisieren macht sogar Spaß.</p>
+ <p><b>Angebot:</b> App mit eigenen KI-Agenten (Recherche, Fristen, Dokumente, Reise-Assistent) · Gratis-Guide und Gratis-Check · Reise-Pass ca. 10 €, kein Abo · Gruppen-Pass · Partner-Links (Unterkunft, Mietwagen, Aktivitäten, eSIM, Versicherung) · später eigenes Calmpass-Kit. Details zu Preisen folgen in Part 2.</p>`,
+ vorgehen:`<ol><li>Rationalen und emotionalen Nutzen pro Cluster getrennt.</li><li>Value Proposition Canvas verdichtet (Jobs, Pains, Gains ↔ Produkte, Pain Reliever, Gain Creator).</li><li>Impf-Check, Visa-Check, Dokumente und Partner-Links ergänzt.</li><li>Preislogik an den Pitch angepasst (ca. 10 €, kein Abo).</li></ol>`,
+ quellen:`<ul><li>Pitch „Calmpass Pitch.pdf“ (Preis, Kits)</li><li>Kursvorlage „Value Proposition“</li></ul>`,
+ tools:"Claude Code",
+ wo:WO+", Abschnitt 05 und „Das Konzept“",
+ next:"Zahlungsbereitschaft testen: Landingpage mit Preis (Fake-Door-Test) und Van-Westendorp-Umfrage."},
+
+{b:"b13",id:"m-pos",name:"Positioning Formula",status:"erste",
+ guide:"Für wen, in welcher Kategorie, mit welchem Unterschied?",
+ ergebnis:`<p><b>Für</b> junge Berufstätige, die eine Fernreise planen, ob 9 Monate im Voraus oder auf den letzten Drücker, <b>ist Calmpass</b> der persönliche Reisebegleiter für stressfreie Fernreisen, <b>der</b> aus offiziellen Quellen genau sagt, was wann zu tun ist, alle Dokumente und Länderinfos an einem Ort bündelt und auch unterwegs und danach da ist, <b>damit</b> sie ohne Stress und Angst, sicher und voller Vorfreude reisen. <b>Anders als</b> Reiseplaner oder Reiseführer arbeitet Calmpass mit eigenen KI-Agenten, die verlässliche Pflichtinfos, persönliche Fristen und Spaß in einer App verbinden.</p>
+ <p><b>Kurz:</b> Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.</p>`,
+ vorgehen:`<ol><li>Bausteine beantwortet: für wen, Problem, Kategorie, Nutzen, warum wir.</li><li>Zu einem Statement verbunden.</li><li>Kurzfassungen für Abgrenzung und die KI-Agenten-Botschaft formuliert.</li></ol>`,
+ quellen:`<ul><li>Kursvorlage „Positioning Formula“</li><li>Ergebnisse aus 1.1 und 1.2</li></ul>`,
+ tools:"Claude Code",
+ wo:WO+", Abschnitt 06",
+ next:"Statement mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) abgleichen und anpassen."},
+
+{b:"b13",id:"m-core",name:"Core Message / Messaging-Satz / Elevator Pitch",status:"erste",
+ guide:"Wie klingt eure Botschaft in einem Satz und in 30 Sekunden?",
+ ergebnis:`<div class="pyramid">
+  <div class="top">Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</div>
+  <div class="row">
+   <div>Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt dir, was jetzt wichtig ist.</div>
+   <div>Nur offizielle Quellen, keine Forenmeinungen. Die KI-Agenten von Calmpass denken an die Fragen, die du vergisst.</div>
+   <div>Weniger Reisestress, mehr Vorfreude, vorher, unterwegs und danach.</div>
+  </div>
+  <div class="row proof">
+   <div>Beleg: Frühbucher-Trend (DRV) und gleichzeitig rund jede zwölfte Fernreise last minute (Ärzte Zeitung)</div>
+   <div>Beleg: Verbraucherzentralen warnen vor teuren Drittanbieter-Visa-Seiten; 57 % der Gen Z finden Visa stressig (Skyscanner)</div>
+   <div>Beleg: Nur eine sehr entspannte Reise steigert das Glück nach der Rückkehr (Nawijn et al., 2010)</div>
+  </div>
+ </div>
+ <p><b>Messaging-Satz:</b> Calmpass ist dein persönlicher Reisebegleiter für Fernreisen, als App und Website: Du gibst dein Reiseziel ein, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, von Visum und Impfungen bis Geld und eSIM, mit allen Dokumenten an einem Ort, egal wann du anfängst.</p>
+ <p><b>Elevator Pitch zum Sprechen (30 Sekunden):</b></p><p>Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen.</p><p>Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, vor, während und nach der Reise, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p><p>Ein Pass pro Reise kostet ca. 10 €, ohne Abo, dazu kommen Partner-Angebote und später ein eigenes Calmpass-Kit. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</p>`,
+ vorgehen:`<ol><li>Claim aus dem Pitch als Kernbotschaft übernommen.</li><li>Drei tragende Botschaften aus den Messaging-Ankern gewählt.</li><li>Jeder Botschaft einen Beleg mit Quelle zugeordnet.</li><li>Elevator Pitch auf 30 Sekunden Sprechzeit gekürzt.</li></ol>`,
+ quellen:`<ul>${src("DRV: Frühbucher-Trend","https://www.aerointernational.de/?p=340248")}${src("Ärzte Zeitung: Last-Minute-Fernreisen","https://www.aerztezeitung.de/Medizin/Last-Minute-Reisen-Was-sich-noch-impfen-laesst-258636.html")}${src("Verbraucherzentrale Hamburg","https://www.vzhh.de/print/pdf/node/5597")}${src("Skyscanner Gen Z","https://www.skyscanner.net/news/gen-z-travel-statistics")}${src("Nawijn et al. (2010)","https://repub.eur.nl/pub/19281/")}<li>Pitch „Calmpass Pitch.pdf“</li></ul>`,
+ tools:"Claude Code, Windows-PDF-Renderer",
+ wo:WO+", Abschnitt 07",
+ next:"Pitch laut vor 3 Personen sprechen und stoppen: Bleibt er unter 30 Sekunden, und welche Botschaft merken sie sich?"}
+];
+
+/* ---------- Render ---------- */
+const disc = (st,lg)=>`<i class="disc ${STATUS[st][0]}${lg?" lg":""}" aria-hidden="true"></i>`;
+const esc = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function card(m){
+  return `<article class="module" id="${m.id}">
+  <div class="mod-head"><h2>${m.name}</h2><span class="mod-status">${disc(m.status,true)}${STATUS[m.status][1]}</span></div>
+  <p class="guide">${m.guide}</p>
+  <dl class="fields">
+   <dt class="wide">Ergebnis</dt><dd class="wide">${m.ergebnis}</dd>
+   <dt>So bin ich vorgegangen</dt><dd>${m.vorgehen}</dd>
+   <dt>Quellen</dt><dd>${m.quellen}</dd>
+   <dt>Skills, Plugins, Konnektoren</dt><dd><p>${m.tools}</p></dd>
+   <dt>Prompts</dt><dd>${m.prompts||"<p>Offen: die 1 bis 2 Prompts mit dem besten Ergebnis wörtlich eintragen (zuerst in Notion).</p>"}</dd>
+   <dt>Wo liegt’s</dt><dd><p>${m.wo}</p></dd>
+   <dt>Nächster Schritt</dt><dd><p>${m.next}</p></dd>
+   <dt>Status</dt><dd><p style="display:flex;align-items:center;gap:8px">${disc(m.status)}${STATUS[m.status][1]}</p></dd>
+  </dl></article>`;
+}
+["b11","b12","b13"].forEach(b=>{document.getElementById("m-"+b).innerHTML=MODULES.filter(m=>m.b===b).map(card).join("")});
+
+const names={b11:"1.1 Market & Category",b12:"1.2 Target & Demand",b13:"1.3 Value & Message"};
+document.getElementById("board").innerHTML=Object.keys(names).map(b=>`<div class="col"><h4>${names[b].replace("&","&amp;")}</h4>${MODULES.filter(m=>m.b===b).map(m=>`<a href="#${b}/${m.id}">${disc(m.status)}<span>${m.name}</span></a>`).join("")}</div>`).join("");
+
+
+/* ---------- Tabs ---------- */
+function show(){
+  const h=(location.hash||"#ueberblick").slice(1);
+  const [tab,anchor]=h.split("/");
+  const target=document.getElementById(tab)?tab:"ueberblick";
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("active",s.id===target));
+  document.querySelectorAll("nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+target) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if(anchor){const el=document.getElementById(anchor); if(el) el.scrollIntoView();} else window.scrollTo(0,0);
+}
+/* ---------- To-dos ---------- */
+const TODOS = [
+ ["Heute", [
+  ["Präsentation: Überblick und stärksten Bucket (1.1) zeigen","Kurzvortrag in der Runde","Cockpit"],
+  ["Antworten auf die Pitch-Fragen sammeln: „Recherche oder Angst?“ und „Würdet ihr 10 € zahlen?“","Erste Hinweise zu Schmerz und Preis","Demand, Value Prop."]
+ ]],
+ ["Diese Woche: validieren", [
+  ["Positionierungs-Statement mit der Formel aus der Übung „Positionierung auf einen Satz“ (Google Drive) abgleichen","Statement im Kursformat","Positioning"],
+  ["5–10 Interviews: Frühplaner:innen, Last-Minute-Reisende, Erst-Fernreisende","Cluster und Personas bestätigt oder korrigiert","Cluster, Persona, Demand"],
+  ["Kurze Umfrage (n ≥ 100): Wann beginnst du mit der Vorbereitung? Wie viele Fernreisen pro Jahr? Was würdest du zahlen? Jahres-Pass interessant?","Verhältnis Frühplaner : Last-Minute, Zahlungsbereitschaft","Markt, Cluster, Value Prop."],
+  ["5-Sekunden-Test: Kategorie „Reisebegleiter für stressfreie Fernreisen“ 5 Personen zeigen","Wird die Kategorie sofort verstanden?","Category"],
+  ["Elevator Pitch laut vor 3 Personen sprechen und stoppen","Unter 30 Sekunden, Kernbotschaft bleibt hängen","Core Message"]
+ ]],
+ ["Daten und Quellen nachschärfen", [
+  ["Anteil der 25–35-Jährigen an Fernreisen und Anteil individuell organisierter Reisen belegen","SAM ohne Annahmen","Marktrecherche"],
+  ["Quellen nachprüfen: Skyscanner-Wert „57 % der Gen Z“ (welche Länderseite?) und Ärzte Zeitung „jede zwölfte Fernreise last minute“ (wie alt?)","Belege sicher","Markt, Core Message"],
+  ["Fehlende Preise ergänzen: Wanderlog Pro, Polarsteps-Reisebuch, Reiseführer","Wettbewerbstabelle vollständig","Wettbewerb"],
+  ["App-Store-Bewertungen von „Sicher Reisen“ und TripIt nach Beschwerden durchsuchen","Echte Lücken aus Nutzersicht","Wettbewerb, White Spot"],
+  ["Partnerprogramme prüfen: Booking.com, Airbnb, Rentalcars/Check24, GetYourGuide, Airalo","Annahme „≈ 8 € Provision pro Reise“ belegt","Value Prop."]
+ ]],
+ ["Später (nicht vorarbeiten)", [
+  ["Die 15 Fernreiseziele für den Start (MVP) festlegen","Länderliste für Phase 1","Konzept"],
+  ["Haftungs- und Medizin-Hinweise mit einer Fachperson klären","Rechtlich saubere Formulierungen","Risiken"],
+  ["Pro Modul die 1–2 besten Prompts wörtlich in Notion eintragen, dann Cockpit neu erzeugen","Feld „Prompts“ gefüllt","Alle Module"],
+  ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
+  ["Nach der Branding-Lecture: 1.4 Branding ausarbeiten und Cockpit im eigenen Design gestalten","Markenkern, Brand Voice, Guidelines","1.4 Branding"],
+  ["Part 2 und Part 3 erst nach den jeweiligen Lectures","–","Part 2, 3"]
+ ]],
+ ["Erledigt", [
+  ["Inventur: bisherige Ergebnisse gesammelt, Lücken sichtbar","Liste „Was noch dünn ist“ im Überblick","Cockpit",true],
+  ["Cockpit-Gerüst mit Überblick gebaut","Status aller Module, Navigation, To-dos","Cockpit",true],
+  ["Stärksten Bucket (1.1 Market &amp; Category) vollständig ins Cockpit gebracht","Alle Module von 1.1 im Cockpit, Status „Ausgearbeitet“","1.1",true],
+  ["Notion-Seite „Capstone · Cockpit“ angelegt (Advanced/Pro-Weg)","Notion ist die Ablage, das Cockpit die Ansicht","Cockpit",true]
+ ]]
+];
+const KEY="calmpass-todos";
+let doneSet;try{doneSet=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));}catch(e){doneSet=new Set();}
+function renderTodos(){
+  let i=0,total=0,fixed=0;
+  document.getElementById("todo-list").innerHTML=TODOS.map(([g,items])=>`<div class="todo-group"><h3>${g}</h3>${items.map(([t,r,m,fix])=>{const id="t"+(i++);total++;const d=fix||doneSet.has(id);if(fix)fixed++;return `<label class="todo${d?" done":""}"><input type="checkbox" data-id="${id}"${d?" checked":""}${fix?" disabled":""}><span class="t">${t}<small>${r}</small></span><span class="m">${m}</span></label>`}).join("")}</div>`).join("");
+  document.getElementById("todo-progress").textContent=`${doneSet.size+fixed} von ${total} erledigt`;
+  document.querySelectorAll("#todo-list input").forEach(cb=>cb.addEventListener("change",e=>{const id=e.target.dataset.id; e.target.checked?doneSet.add(id):doneSet.delete(id); try{localStorage.setItem(KEY,JSON.stringify([...doneSet]));}catch(err){} renderTodos();}));
+}
+renderTodos();
+
+window.addEventListener("hashchange",show); show();
+</script>
+</body>
+</html>
