@@ -197,7 +197,7 @@ tr.me td{font-weight:700}
         <li><b>Recht:</b> Hinweistexte und Leitplanken sind vorbereitet, aber nicht von einer Fachperson geprüft (keine Rechtsberatung).</li>
         <li><b>Prompts:</b> kommen später dazu.</li>
       </ol>
-      <p><a href="#todos">Alle To-dos zum Abhaken öffnen</a></p>
+      <p><a href="#todos">Alle To-dos zum Abhaken öffnen</a> · <a href="https://www.notion.so/428285a04818819ea18fe0ac53552af1" target="_blank" rel="noopener">Ablage in Notion</a></p>
     </div>
   </div>
 </section>
@@ -261,7 +261,7 @@ tr.me td{font-weight:700}
       <tr><td>Skill: Frontend Design</td><td>Gestaltung dieses Cockpits</td><td>Cockpit</td><td>Verhindert Standard-Look, hält sich an „schwarz-weiß, viel Weißraum“</td></tr>
       <tr><td>Windows-PDF-Renderer</td><td>Pitch-PDF lesen, das nur aus Bildern besteht</td><td>Persona, Core Message</td><td>Nötig, weil Word im PDF keinen Text fand</td></tr>
       <tr><td>Edge (Headless-Screenshots)</td><td>HTML-Seiten visuell kontrollieren</td><td>Alle</td><td>Zeigt nur den Seitenanfang, reicht aber für Layout-Kontrolle</td></tr>
-      <tr><td>Notion-Konnektor</td><td>Ablage „Capstone · Cockpit“: eine Seite pro Part, Bucket und Modul (Advanced/Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026 im Einsatz. Notion ist die Arbeitsablage, dieses Cockpit die Ansicht.</td></tr>
+      <tr><td>Notion-Konnektor</td><td>Ablage „Capstone · Cockpit“: eine Seite pro Part, Bucket und Modul (Advanced/Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026 im Einsatz. Notion ist die Arbeitsablage, dieses Cockpit die Ansicht. <a href="https://www.notion.so/428285a04818819ea18fe0ac53552af1" target="_blank" rel="noopener">Zur Notion-Seite</a></td></tr>
 <tr><td>Obsidian (Second Brain)</td><td>Cockpit-Inhalte als Markdown-Notizen im Vault (Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026: Ordner secondbrain/notizen/calmpass-cockpit, eine Notiz pro Modul, verlinkt</td></tr>
     </tbody>
   </table></div>
@@ -537,7 +537,7 @@ function card(m){
    <dt>Quellen</dt><dd>${m.quellen}</dd>
    <dt>Skills, Plugins, Konnektoren</dt><dd><p>${m.tools}</p></dd>
    <dt>Prompts</dt><dd>${m.prompts||"<p>Kommen später dazu.</p>"}</dd>
-   <dt>Wo liegt’s</dt><dd><p>${m.wo}</p></dd>
+   <dt>Wo liegt’s</dt><dd><p>${m.wo}${NOTION[m.id]?` · <a href="https://www.notion.so/${NOTION[m.id]}" target="_blank" rel="noopener">Notion-Seite</a>`:""}</p></dd>
    <dt>Nächster Schritt</dt><dd><p>${m.next}</p></dd>
    <dt>Status</dt><dd><p style="display:flex;align-items:center;gap:8px">${disc(m.status)}${STATUS[m.status][1]}</p></dd>
   </dl></article>`;
@@ -595,15 +595,16 @@ const TODOS = [
   ["Alle Dokumente online für Miro und zum Teilen: jede MD-Datei als HTML und MD, Core Architecture, Brand Board, Designkonzept, Moodboard, Übungen (calmpass-website/miro/, wird beim Veröffentlichen neu erzeugt); alte Vorlage und lokales PDF-Paket gelöscht","Links in Miro einbetten","Website",true],
   ["Keyword-Detektiv (Breakout 1): ADAC, CHECK24 und Nix-wie-weg ausgelesen (Tabelle und Gap), Google Trends zeigt: gesucht wird pro Land. Hauptkeyword „Einreisebestimmungen“, Long-Tails „einreise / visum / impfungen [land]“; SEO-Titel für Homepage und Länderseiten, Hero-Unterzeile und FAQ „Brauche ich ein Visum für Thailand?“; online","Hauptkeyword und Long-Tails stehen","Website",true],
   ["Kurs Tag 5, Schritt 1 und 2: Keyword-Map für Home, Angebot, Über uns, Kontakt und beide Sales-Pages mit Wettbewerbs-Check (TUI, buch-dein-visum, iVisa, weg.de; Firecrawl verbunden), Google Trends und GEO-Fragen (BRIEF 1.9); finale Texte in capstone-website/texte/ (home.md neu) mit Copywriting-Skill und /brand-review; Regeln für Texte (nichts versprechen, Humor höchstens 2 pro Seite); Produkt heißt jetzt Calmpass-Pass; Sales-Page-Skizze","Texte fertig, Einbau nach dem Design (Schritt 4)","Website",true],
+  ["/angebot (So funktioniert's) überarbeitet: Kopf mit Phuket-Foto wie der Hero, Preise in drei Karten (Gratis-Check + 7 Tage testen, Calmpass-Pass, Calmpass-Gruppen-Pass) mit Hover und Rand-Animation, Startländer als Auswahl, FAQ wie auf der Startseite; alle Pfeil-Icons entfernt; alle Buttons heben sich beim Drüberfahren und drücken sich beim Klick ein (DESIGN.md)","Seite So funktioniert's fertig im Design, online","Website",true],
  ]]
 ];
 const KEY="calmpass-todos";
-let doneSet;try{doneSet=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));}catch(e){doneSet=new Set();}
+const doneSet=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
 function renderTodos(){
   let i=0,total=0,fixed=0;
   document.getElementById("todo-list").innerHTML=TODOS.map(([g,items])=>`<div class="todo-group"><h3>${g}</h3>${items.map(([t,r,m,fix])=>{const id="t"+(i++);total++;const d=fix||doneSet.has(id);if(fix)fixed++;return `<label class="todo${d?" done":""}"><input type="checkbox" data-id="${id}"${d?" checked":""}${fix?" disabled":""}><span class="t">${t}<small>${r}</small></span><span class="m">${m}</span></label>`}).join("")}</div>`).join("");
   document.getElementById("todo-progress").textContent=`${doneSet.size+fixed} von ${total} erledigt`;
-  document.querySelectorAll("#todo-list input").forEach(cb=>cb.addEventListener("change",e=>{const id=e.target.dataset.id; e.target.checked?doneSet.add(id):doneSet.delete(id); try{localStorage.setItem(KEY,JSON.stringify([...doneSet]));}catch(err){} renderTodos();}));
+  document.querySelectorAll("#todo-list input").forEach(cb=>cb.addEventListener("change",e=>{const id=e.target.dataset.id; e.target.checked?doneSet.add(id):doneSet.delete(id); localStorage.setItem(KEY,JSON.stringify([...doneSet])); renderTodos();}));
 }
 renderTodos();
 
