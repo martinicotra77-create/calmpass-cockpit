@@ -528,45 +528,46 @@ const MODULES = [
 ,
 {b:"p2",id:"m-journey",name:"Customer Journey",status:"erste",
  guide:"Welche Frage hat die Persona in jeder Phase im Kopf, was braucht sie, und wo begegnet sie uns?",
- ergebnis:`<p><b>Zwei Hauptpersonen:</b> Mara (A · Frühplanerin, Sticker und Google) und Tim (B · Last-Minute, alles über Instagram).</p>
+ ergebnis:`<p><b>Zwei Hauptpersonen:</b> Mara (A · Frühplanerin) und Tim (B · Last-Minute). <b>Hauptweg für beide ist Google</b> → Länderseite, Instagram ist Zweitweg (Part 3), der Sticker ist gestrichen.</p>
  <p><b>Auslöser Mara:</b> 34 Tabs offen im Café, ihr Partner fragt: „Brauchen wir jetzt dieses Visit Japan Web oder nicht?“ Sie weiß es nicht sicher. <b>Auslöser Tim:</b> Eine Stunde nach der Buchung postet er „Kenia in 3 Wochen 🦁“, eine Freundin fragt nach Einreisegenehmigung und Impfungen. Aus Vorfreude wird Panik.</p>
  <div class="journey-graph"><pre class="mermaid">
 flowchart LR
   subgraph M["Mara · Frühplanerin"]
     direction LR
-    M0(["Auslöser: 34 Tabs, Partner fragt"]) --> M1["Awareness: Sticker, Google"] --> M2["Consideration: Länderseite Japan, Gratis-Check"] --> M3["Decision: Testwoche nach Wahl, Pass"] --> M4["Retention: Wochen-To-do, Alarm"] --> M5["Advocacy: Rückblick, Empfehlung"]
+    M0(["Auslöser: 34 Tabs, Partner fragt"]) --> M1["Awareness: Google „einreise japan“"] --> M2["Consideration: Länderseite Japan, Gratis-Check"] --> M3["Decision: Testwoche nach Wahl, Pass"] --> M4["Retention: Wochen-To-do, Alarm"] --> M5["Advocacy: Rückblick, Empfehlung"]
   end
-  subgraph T["Tim · Last-Minute über Instagram"]
+  subgraph T["Tim · Last-Minute"]
     direction LR
-    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Reel, DM per Stichwort"] --> T2["Consideration: Landingpage, Express-Check"] --> T3["Decision: Testwoche, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
+    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Google „kenia einreise“ nachts"] --> T2["Consideration: Länderseite Kenia, Express-Check"] --> T3["Decision: Testwoche, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
   end
   T5 -. "Story löst die nächste Person aus" .-> T0
   classDef luecke fill:#fdecea,stroke:#b42318,color:#000
-  class M2,T1 luecke
+  class M2,T2 luecke
 </pre></div>
- <p class="muted">Rot = größte Lücke: bei Mara echte, geprüfte Japan-Angaben als Beweis, bei Tim der Instagram-Kanal.</p>
+ <p class="muted">Rot = größte Lücke: bei Mara echte, geprüfte Japan-Angaben als Beweis, bei Tim der Express-Modus mit echten Kenia-Angaben.</p>
  <div class="tbl"><table>
   <thead><tr><th>Phase</th><th>Mara: Frage im Kopf · Touchpoint</th><th>Tim: Frage im Kopf · Touchpoint</th></tr></thead>
   <tbody>
-   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · Sticker am Laptop gegenüber, Google „einreise japan“</td><td>„Visum? Impfungen? Reicht die Zeit?“ · Reel „Fernreise in unter 6 Wochen?“, Kommentar „KENIA“ → DM</td></tr>
-   <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · <code>/reiseziele/japan</code>, Gratis-Check, <code>/lp/fruehplaner</code>, Über uns, FAQ</td><td>„Googeln ist gratis.“ · <code>/lp/last-minute</code>, Gratis-Check im Express-Modus</td></tr>
+   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · Google „einreise japan“ → Länderseite (später Instagram)</td><td>„Visum? Impfungen? Reicht die Zeit?“ · Google „kenia einreise“ um 23 Uhr → Länderseite (später Reel und DM)</td></tr>
+   <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · <code>/reiseziele/japan</code>, Gratis-Check, <code>/lp/fruehplaner</code>, Über uns, FAQ</td><td>„Googeln ist gratis.“ · <code>/reiseziele/kenia</code>, <code>/lp/last-minute</code>, Gratis-Check im Express-Modus</td></tr>
    <tr><td><b>Decision</b></td><td>„Lohnen sich 10 € für eine Reise in 9 Monaten?“ · Testwoche nach Wahl, Preise auf <code>/angebot</code></td><td>„Reicht nicht die Gratis-Liste?“ · 7 Tage testen, Erinnerung 14 Tage vor Abflug</td></tr>
    <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · Push und Mail, Dokumenten-Tresor</td><td>„Hab ich am Gate wirklich alles?“ · tägliche Express-Erinnerung, Tresor offline</td></tr>
    <tr><td><b>Advocacy</b></td><td>„Die, die alles im Griff hat.“ · Rückblick-Mail mit Empfehlung</td><td>„Ohne Panik am Gate ✓“ · Story-Vorlage @calmpass</td></tr>
   </tbody></table></div>
  <h4>Challenge: Wo verkaufen wir zu früh?</h4>
- <ul><li><b>Mara:</b> Kaufmoment nach 7 Testtagen, obwohl die Reise erst in 9 Monaten ist. Gelöst durch den Door Opener „Testwoche nach Wahl“.</li><li><b>Tim:</b> In der DM steht nur der Gratis-Check, kein Pass.</li><li><b>Home-Hero und Landingpages:</b> nur Länder-Check und Gratis-Check, kein Preis.</li></ul>`,
+ <ul><li><b>Mara:</b> Kaufmoment nach 7 Testtagen, obwohl die Reise erst in 9 Monaten ist. Gelöst durch den Door Opener „Testwoche nach Wahl“.</li><li><b>Tim:</b> Auf Länderseite und Landingpage steht nur der Gratis-Check, kein Pass.</li><li><b>Home-Hero und Landingpages:</b> nur Länder-Check und Gratis-Check, kein Preis.</li></ul>`,
  vorgehen:`<ol><li>Mara und Tim als Hauptpersonen gewählt, je ein Auslöser gefunden (Mara Schritt für Schritt mit Martina, Tim von Claude entworfen).</li><li>Fragen im Kopf aus Schmerz, Wunsch und Zweifel im Fundament abgeleitet.</li><li>Touchpoints mit dem Stand der Website abgeglichen, Lücken markiert.</li><li>Challenge: Wo verkaufen wir zu früh?</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1 „Vom Interesse zum Kauf“</li><li>Persona Canvas und Customer Demand Psychology (Part 1.2)</li><li>Ausführlich mit Bedarf und Lücken pro Phase: Second Brain, notizen/calmpass-cockpit/2-customer-journey-mara.md und 2-customer-journey-tim.md</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Persona und ihre Schmerzen, Wünsche und Zweifel aus dem Strategischen Fundament. Finde mit mir zuerst ihren Auslöser, dann bau die Journey in fünf Phasen. Frag mich Phase für Phase.“ Danach: „Mach das auch so für Tim, aber über Insta.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Lücken schließen: echte Japan-Angaben auf der Länderseite, Instagram-Kanal (Part 3), Express-Modus."},
+ next:"Lücken schließen: echte Angaben auf den Länderseiten (Hauptweg Google), Express-Modus, Instagram als Zweitweg in Part 3. Vorher 5 Leute fragen, wo sie nach Einreise-Infos suchen."},
 
 {b:"p2",id:"m-sales",name:"Sales Cycle und Funnel",status:"erste",
  guide:"Wie lang ist unser Weg, wo wird aus Besucher:in ein Kontakt, und wo verlieren wir die meisten?",
  ergebnis:`<p><b>Länge:</b> Mara überlegter Kauf (Tage bis Wochen) · Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen).</p>
  <p><b>Wer entscheidet mit:</b> Maras Partner reist mit, entscheidet mit und kann blockieren („Wir haben doch die Excel-Liste“), deshalb der Partner-Pass als Order Bump. Tim entscheidet und zahlt allein. Bei Gruppen zahlt eine Person den Gruppen-Pass Plus, die anderen müssen mitmachen.</p>
+ <p><b>Kanäle (entschieden 07.12.2026):</b> Hauptweg für Mara und Tim ist Google → Länderseite (gesucht wird pro Land). Instagram ist Zweitweg und kommt in Part 3, Partner später, der Sticker ist gestrichen. Vor Part 3: 5 Leute aus der Zielgruppe fragen, wo sie nach Einreise-Infos suchen.</p>
  <div class="tbl"><table>
   <thead><tr><th>Journey</th><th>Sales Cycle</th><th>Funnel</th><th>CRM-Stufe</th></tr></thead>
   <tbody>
@@ -617,7 +618,7 @@ flowchart LR
  ergebnis:`<div class="tbl"><table>
   <thead><tr><th>Phase</th><th>Frage im Kopf (Mara · Tim)</th><th>Angebot</th><th>Touchpoint / Seite</th><th>Nächster Schritt</th><th>Funnel-KPI</th></tr></thead>
   <tbody>
-   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“</td><td>Länder-Check (offen, gratis) · später Instagram-DM</td><td>Sticker, Google → <code>/reiseziele/[land]</code>, Home-Hero · später Reel</td><td>Länder-Check lesen</td><td>Besuche der Länderseiten</td></tr>
+   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“</td><td>Länder-Check (offen, gratis) · später Instagram-DM</td><td>Google → <code>/reiseziele/[land]</code> (Hauptweg für beide), Home-Hero · später Instagram, Partner</td><td>Länder-Check lesen</td><td>Besuche der Länderseiten</td></tr>
    <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“</td><td>Gratis-Check</td><td><code>/gratis-check</code>, <code>/lp/fruehplaner</code>, <code>/lp/last-minute</code>, <code>/angebot</code>, FAQ, Über uns</td><td>Liste anfordern</td><td>Leads (Gratis-Checks)</td></tr>
    <tr><td><b>Decision</b></td><td>„Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“</td><td>Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus</td><td><code>/danke</code>, Mail-Strecke A/B, Preise auf <code>/angebot</code>, Kasse in der App</td><td>Testwoche starten → Pass kaufen</td><td>Check → Testwoche · Testwoche → Pass (Engpass)</td></tr>
    <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“</td><td>Pass im Einsatz · Upsell Pass Plus · Cross-Sell eSIM, Versicherung</td><td>Push und Mail aus der App, Dokumenten-Tresor</td><td>Erstes To-do erledigt, Upgrade</td><td>Aktivierung (erstes To-do in 7 Tagen), Anteil Upgrades</td></tr>
@@ -671,6 +672,7 @@ const TODOS = [
  ["Als Nächstes (Woche 3)", [
   ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
   ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
+  ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
   ["Mail nach dem Gratis-Check mit „Testwoche starten: jetzt oder Wunschtermin“ (mit dem CRM/Mail-Tool am Mittwoch)","Door Opener auch per Mail","Website, CRM"]
  ]],
  ["Später (nicht vorarbeiten)", [
@@ -720,6 +722,7 @@ const TODOS = [
   ["Header überall gleich: Logo führt zur Startseite, ein runder Menü-Button (nur Icon) öffnet ab 1024 px eine Dropdown-Liste, sonst Vollbild-Menü, mit allen Seiten inkl. Reiseziele, Gratis-Check, Last-Minute, Frühplaner; großer Footer auf jeder Seite, Footer-Logo führt zur Startseite; „Für wen“-Karten auf /angebot verlinken zu den Landingpages; DESIGN.md 2.7","Navigation einheitlich, online","Website",true],
   ["AGB-Seite im Design: Kurzfassung in drei Karten, 12 Paragrafen mit Inhaltsverzeichnis (Gratis-Check, Testwoche endet von selbst, Pass und Varianten, Widerruf, Haftung, Partner-Links), Entwurf zum Prüfen; neue Seite „Welcher Typ bist du?“ (/welcher-typ) mit Frühplaner und Last-Minute; Menü neu: Home, So funktioniert's, Welcher Typ bist du?, Länder-Check, Gratis-Check, Über uns, Kontakt","AGB und Menü fertig, online","Website",true],
   ["Website nach der Product Ladder: Preiskarten mit Pass, Pass Plus, Gruppen-Pass Plus (Spannen mit „ca.“) und Partner-Pass als Zusatz, auf /angebot neuer Abschnitt „Teste Calmpass, wann es dir passt“ (jetzt oder Wunschtermin, drei Schritte), Danke-Buttons führen dorthin, Partner-Pass-Satz auf der Frühplaner-Landingpage","Website passt zur Product Ladder, online","Website, Part 2",true],
+  ["Kanäle geschärft: Hauptweg für Mara und Tim ist Google → Länderseite, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen; Journeys, Sales Cycle und Kommerz-Map angepasst","Kein wackelnder Kanal mehr in der Kommerzialisierung","Part 2",true],
  ]]
 ];
 const KEY="calmpass-todos";
