@@ -561,11 +561,12 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Persona und ihre Schmerzen, Wünsche und Zweifel aus dem Strategischen Fundament. Finde mit mir zuerst ihren Auslöser, dann bau die Journey in fünf Phasen. Frag mich Phase für Phase.“ Danach: „Mach das auch so für Tim, aber über Insta.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Lücken schließen: echte Japan-Angaben auf der Länderseite, Instagram-Kanal (Part 3), Express-Modus. Wer außer der Persona mitentscheidet: offen."},
+ next:"Lücken schließen: echte Japan-Angaben auf der Länderseite, Instagram-Kanal (Part 3), Express-Modus."},
 
 {b:"p2",id:"m-sales",name:"Sales Cycle und Funnel",status:"erste",
  guide:"Wie lang ist unser Weg, wo wird aus Besucher:in ein Kontakt, und wo verlieren wir die meisten?",
- ergebnis:`<p><b>Länge (Vorschlag):</b> Mara überlegter Kauf (Tage bis Wochen) · Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). <b>Mitentscheider:innen:</b> offen.</p>
+ ergebnis:`<p><b>Länge:</b> Mara überlegter Kauf (Tage bis Wochen) · Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen).</p>
+ <p><b>Wer entscheidet mit:</b> Maras Partner reist mit, entscheidet mit und kann blockieren („Wir haben doch die Excel-Liste“), deshalb der Partner-Pass als Order Bump. Tim entscheidet und zahlt allein. Bei Gruppen zahlt eine Person den Gruppen-Pass Plus, die anderen müssen mitmachen.</p>
  <div class="tbl"><table>
   <thead><tr><th>Journey</th><th>Sales Cycle</th><th>Funnel</th><th>CRM-Stufe</th></tr></thead>
   <tbody>
@@ -578,7 +579,7 @@ flowchart LR
  <p><b>Qualifizieren passiert automatisch:</b> Reiseziel und Datum zeigen, ob es eine Fernreise ist, wie viel Zeit bleibt und ob die Person zu A oder B gehört.</p>
  <p><b>Übergabepunkt:</b> Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und E-Mail eingibt und ihre Liste per Mail bekommt.</p>
  <p><b>Engpass:</b> vom Gratis-Check zum bezahlten Pass. Die Gratis-Liste löst das Dringendste schon („Das reicht mir“), und Mara soll zahlen, bevor sie den Änderungs-Alarm erlebt hat. <b>Kennzahl:</b> Anteil der Testwochen, die mit einem Pass enden; davor Anteil Gratis-Check → Testwoche. Davor liegt ein Reichweitenproblem (noch kein Verkehr im Upper Funnel), das kommt in Part 3.</p>`,
- vorgehen:`<ol><li>Länge geschätzt, Mitentscheider:innen offen gelassen.</li><li>Jede Journey-Phase einer Sales-Cycle-, Funnel- und CRM-Stufe zugeordnet.</li><li>Zwei Übergabepunkte verglichen, Gratis-Check gewählt.</li><li>Engpass aus den Zweifeln der Personas abgeleitet, keine Benchmarks erfunden.</li></ol>`,
+ vorgehen:`<ol><li>Länge und Mitentscheider:innen vorgeschlagen und von Martina freigegeben.</li><li>Jede Journey-Phase einer Sales-Cycle-, Funnel- und CRM-Stufe zugeordnet.</li><li>Zwei Übergabepunkte verglichen, Gratis-Check gewählt.</li><li>Engpass aus den Zweifeln der Personas abgeleitet, keine Benchmarks erfunden.</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1</li><li>Second Brain: notizen/calmpass-cockpit/2-sales-cycle-und-funnel.md</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Customer Journey von eben. Ordne jeder Phase eine Sales-Cycle-Stufe und eine Funnel-Stufe zu. Frag mich zuerst nach der Länge meines Sales Cycle.“</p>`,
@@ -602,7 +603,7 @@ flowchart LR
    <tr><td><b>Cross-Sell</b></td><td>eSIM, Reiseversicherung über Partner-Links (Provisionen, als „Werbung“ gekennzeichnet)</td><td>offen</td><td>Retention</td><td>Loyalty</td><td>jetzt</td></tr>
    <tr><td><b>später</b></td><td>Instagram-DM, Jahres-Pass (ca. 49–69 €/Jahr), Freunde werben, Empfehlungen durch Partner</td><td>–</td><td>Awareness, Advocacy</td><td>Upper, Loyalty</td><td>später</td></tr>
   </tbody></table></div>
- <p><b>Door Opener:</b> 7 Tage alles testen, direkt oder zum Wunschtermin (Vorschlag: 8 Wochen vor Abflug), endet spätestens 14 Tage vor Abflug. Geprüft: in 5 Sekunden verstanden, kleine Hürde, führt zum Pass, wirkt nicht billig. Nächster Schritt: <code>/danke</code> und die Mail nach dem Gratis-Check bieten „jetzt oder Wunschtermin“ an.</p>
+ <p><b>Door Opener:</b> 7 Tage alles testen, direkt oder zum Wunschtermin (Vorschlag: 8 Wochen vor Abflug), endet spätestens 14 Tage vor Abflug. Geprüft: in 5 Sekunden verstanden, kleine Hürde, führt zum Pass, wirkt nicht billig. Auf <code>/danke</code> steht das seit 07.12.2026 als zwei Karten („Jetzt starten“, „Wunschtermin wählen“), die Mail nach dem Gratis-Check folgt mit dem CRM.</p>
  <p><b>Warum zwei Pass-Stufen:</b> Für 10 € alles wirkt billiger, als Calmpass ist (ein Reiseführer kostet 18–29 €), und dann gibt es keine nächste Stufe mehr.</p>`,
  vorgehen:`<ol><li>Commercial Motion gewählt: App zuerst, Partner später.</li><li>Signature Offer zuerst: Martina fand ca. 10 € für alles zu wenig, deshalb Pass und Pass Plus. Der Pass enthält die KI-Agenten, die man wirklich braucht.</li><li>Stufen mit „jetzt, später, nicht nötig“ entschieden.</li><li>Drei Door Opener mit vier Fragen geprüft.</li><li>Preise nur als Spanne, gerechnet wird am Mittwoch.</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1</li><li>Value Proposition (1.3), Wettbewerbsanalyse (1.1, Reiseführer 18–29 €), Marktrecherche (1.1, Provisionen)</li><li>Second Brain: notizen/calmpass-cockpit/2-product-ladder.md</li></ul>`,
@@ -628,7 +629,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Fasse alles aus diesem Chat in meiner Kommerz-Map zusammen. Anbei mein BRIEF.md. Arbeite die Phasen ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md",
- next:"Danke-Seite: Button „Testwoche starten“ mit „jetzt oder Wunschtermin“. Nächster Montag: Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden."}
+ next:"Mittwoch: Preise, Formular und CRM-Stufen. Nächster Montag: Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden."}
 ];
 
 /* ---------- Render ---------- */
@@ -670,8 +671,7 @@ const TODOS = [
  ["Als Nächstes (Woche 3)", [
   ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
   ["Danach Preise überall nachziehen: Website (/angebot, Landingpages), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
-  ["Danke-Seite: Button „Testwoche starten“ mit Wahl „jetzt oder Wunschtermin“, dazu die Mail nach dem Gratis-Check","Door Opener auf der Website","Website"],
-  ["Klären, wer außer Mara und Tim mitentscheidet, zahlt oder blockiert","Sales Cycle vollständig","Part 2"]
+  ["Mail nach dem Gratis-Check mit „Testwoche starten: jetzt oder Wunschtermin“ (mit dem CRM/Mail-Tool am Mittwoch)","Door Opener auch per Mail","Website, CRM"]
  ]],
  ["Später (nicht vorarbeiten)", [
   ["Vor dem echten Start: Fragen an Fachleute (Anwalt, Reisemedizin, Datenschutz) klären, Liste im Gesamtdokument Anhang C","Rechtlich geprüfte Formulierungen","Risiken"],
@@ -715,6 +715,7 @@ const TODOS = [
   ["Preiskarten in Ruhe ganz weiß ohne Rand, Rand und Heben nur beim Drüberfahren; Stil-Board aufgeräumt (schlichtes Akkordeon und Text-Link „Mehr erfahren“ raus)","Preiskarten fertig, online","Website",true],
   ["Finale Texte aus texte/ eingebaut: Homepage (Hero „Weit weg reisen. Einreisebestimmungen im Griff.“), /angebot (neuer Abschnitt Beweise mit Thailand-Beispiel), dazu Über uns, Kontakt (Formular mit Einwilligung) und Danke neu aus Bausteinen; Formularfeld auch als Häkchen, Schluss-Band mit Satz davor; DESIGN.md 2.5","Texte auf allen Hauptseiten, online","Website",true],
   ["Gratis-Check, Reiseziele mit allen 15 Länderseiten (Vorlage mit Zeitachse, Angaben pro Land noch „in Prüfung“) und beide Landingpages (10 Abschnitte nach Sales-Page-Skizze, ohne Menü) aus Bausteinen; neu Gratis-Check-Formular, Zeitachse, Beweis, Kopf/Footer schlicht, Preise an einer Stelle; Miro-Übersicht verlinkt alle Seiten; DESIGN.md 2.6","Alle Seiten außer Rechtlichem im Design, online","Website",true],
+  ["Danke-Seite: nächster Schritt mit zwei Karten „Jetzt starten“ und „Wunschtermin wählen“ (Door Opener), Text mit /brand-review geprüft; Mitentscheider:innen geklärt; Journeys auf Kursphasen umgestellt; online","Door Opener auf der Website","Website, Part 2",true],
   ["Strategy Day Kommerzialisierung Teil 1: Customer Journey (Mara und Tim), Sales Cycle und Funnel, Product Ladder v1 mit Pass und Pass Plus, Door Opener „Testwoche nach Wahl“, Kommerz-Map; BRIEF.md Teil B Angebot","Part 2.1 als erste Version","Part 2",true],
   ["Header überall gleich: Logo führt zur Startseite, ein runder Menü-Button (nur Icon) öffnet ab 1024 px eine Dropdown-Liste, sonst Vollbild-Menü, mit allen Seiten inkl. Reiseziele, Gratis-Check, Last-Minute, Frühplaner; großer Footer auf jeder Seite, Footer-Logo führt zur Startseite; „Für wen“-Karten auf /angebot verlinken zu den Landingpages; DESIGN.md 2.7","Navigation einheitlich, online","Website",true],
  ]]
