@@ -561,7 +561,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Persona und ihre Schmerzen, Wünsche und Zweifel aus dem Strategischen Fundament. Finde mit mir zuerst ihren Auslöser, dann bau die Journey in fünf Phasen. Frag mich Phase für Phase.“ Danach: „Mach das auch so für Tim, aber über Insta.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Lücken schließen: echte Angaben auf den Länderseiten (Hauptweg Google), Express-Modus, Instagram als Zweitweg in Part 3. Vorher 5 Leute fragen, wo sie nach Einreise-Infos suchen."},
+ next:"Lücken schließen: Express-Modus, Instagram als Zweitweg in Part 3 (die Länderseiten haben seit 08.12.2026 echte Angaben). Vorher 5 Leute fragen, wo sie nach Einreise-Infos suchen."},
 
 {b:"p2",id:"m-sales",name:"Sales Cycle und Funnel",status:"erste",
  guide:"Wie lang ist unser Weg, wo wird aus Besucher:in ein Kontakt, und wo verlieren wir die meisten?",
@@ -673,6 +673,7 @@ const TODOS = [
   ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
   ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
   ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
+  ["Länderangaben (15 Länderseiten) und Texte Gratis-Check/Landingpages gegenlesen; 4 offizielle Links von Hand prüfen (Air Suvidha, E-Ticket Dom. Rep., Visit Zanzibar, CDC)","Von Martina geprüft","Website"],
   ["Mail nach dem Gratis-Check mit „Testwoche starten: jetzt oder Wunschtermin“ (mit dem CRM/Mail-Tool am Mittwoch)","Door Opener auch per Mail","Website, CRM"]
  ]],
  ["Später (nicht vorarbeiten)", [
@@ -723,6 +724,9 @@ const TODOS = [
   ["AGB-Seite im Design: Kurzfassung in drei Karten, 12 Paragrafen mit Inhaltsverzeichnis (Gratis-Check, Testwoche endet von selbst, Pass und Varianten, Widerruf, Haftung, Partner-Links), Entwurf zum Prüfen; neue Seite „Welcher Typ bist du?“ (/welcher-typ) mit Frühplaner und Last-Minute; Menü neu: Home, So funktioniert's, Welcher Typ bist du?, Länder-Check, Gratis-Check, Über uns, Kontakt","AGB und Menü fertig, online","Website",true],
   ["Website nach der Product Ladder: Preiskarten mit Pass, Pass Plus, Gruppen-Pass Plus (Spannen mit „ca.“) und Partner-Pass als Zusatz, auf /angebot neuer Abschnitt „Teste Calmpass, wann es dir passt“ (jetzt oder Wunschtermin, drei Schritte), Danke-Buttons führen dorthin, Partner-Pass-Satz auf der Frühplaner-Landingpage","Website passt zur Product Ladder, online","Website, Part 2",true],
   ["Kanäle geschärft: Hauptweg für Mara und Tim ist Google → Länderseite, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen; Journeys, Sales Cycle und Kommerz-Map angepasst","Kein wackelnder Kanal mehr in der Kommerzialisierung","Part 2",true],
+  ["Impressum, Datenschutz und 404 im Design (neuer Baustein Rechtstext, Platzhalter vor dem Livegang füllen, Datenschutz mit Einwilligung für Impfdaten im Tresor); TypeScript 0 Fehler; Barrierefreiheit auf allen Seiten geprüft (axe, Lighthouse 100), Footer-Nummer und Laufband verbessert","Alle Seiten im Design","Website",true],
+  ["15 Länderseiten mit echten Angaben aus dem Auswärtigen Amt (live gelesen am 08.12.2026): Pass, Visum, Formulare, Impfpflicht, Besonderheiten, jeder Punkt mit Quelle, Abrufdatum und Link zur offiziellen Antragsseite. Neu u. a.: Thailand nur noch 30 Tage visumfrei, USA Kongo-Erklärung","Hauptweg Google hat echten Inhalt","Website",true],
+  ["Texte Gratis-Check und Landingpages geschärft (Skill copywriting): Beispiele mit echten Länderangaben (Frühplaner Japan, Last-Minute Kenia), konkrete Visumfristen in der FAQ; neue Text-Dokumente in texte/","Landingpages konkret und belegt","Website",true],
  ]]
 ];
 const KEY="calmpass-todos";
