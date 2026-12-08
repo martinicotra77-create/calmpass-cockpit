@@ -176,7 +176,7 @@ tr.me td{font-weight:700}
   <div class="board" id="board"></div>
   <div class="later-row">
     <div>1.4 Branding: Version 4 fertig (02.12.2026), auch in Notion</div>
-    <div>Part 2: Teil 1 als erste Version (07.12.2026): Journey, Sales Cycle, Product Ladder, Kommerz-Map. Teil 2 (Umsatz, Kennzahlen) nächsten Montag</div>
+    <div>Part 2: Teil 1 als erste Version (07.12.2026): Journey, Sales Cycle, Product Ladder, Kommerz-Map, dazu Lauffeuer (08.12.2026). Teil 2 (Umsatz, Kennzahlen) nächsten Montag</div>
     <div>Part 3: folgt nach der Lecture</div>
   </div>
   <div class="legend">
@@ -630,7 +630,31 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Fasse alles aus diesem Chat in meiner Kommerz-Map zusammen. Anbei mein BRIEF.md. Arbeite die Phasen ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md",
- next:"Mittwoch: Preise, Formular und CRM-Stufen. Nächster Montag: Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden."}
+ next:"Mittwoch: Preise, Formular und CRM-Stufen. Nächster Montag: Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden."},
+
+{b:"p2",id:"m-lauffeuer",name:"Lauffeuer",status:"erste",
+ guide:"Wie aus den ersten 10 Menschen eine Bewegung wird, bei der jede Nutzung die nächste Einladung erzeugt.",
+ ergebnis:`<p><b>Nische:</b> Calmpass hilft Menschen aus Deutschland, die eine Fernreise gebucht haben, wenn sie nicht mehr sicher wissen, welche Einreiseregeln, Fristen und Dokumente für ihr Reiseziel gelten.</p>
+ <p><b>Aha-Moment:</b> Nach 2 Minuten sehe ich meine Liste für mein Land und mein Datum, jeder Punkt mit Frist und offizieller Quelle (Gratis-Check).</p>
+ <p><b>Harte Seite:</b> die geprüften Länderangaben. Calmpass prüft selbst (seit 08.12.2026 alle 15 aus dem Auswärtigen Amt), dazu Meldungen von Reisenden: „So war es bei der Einreise“.</p>
+ <p><b>Funke:</b> Japan zuerst, deutsche Japan-Reisende in Reddit-, Facebook- und Discord-Gruppen. Ringe: 10 persönlich → 100 Warteliste/Gruppe → 1.000 nächste Länder, Reels → alle 15, Google, Partner.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Auslöser</th><th>Bei Calmpass</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td><b>Gemeinsam besser</b></td><td>Begleitung einladen über Partner- und Gruppen-Pass: dieselbe Liste, wer noch was erledigen muss</td><td>jetzt</td></tr>
+   <tr><td><b>Teilbares Ergebnis</b></td><td>Story „Ohne Panik am Gate ✓ @calmpass“</td><td>jetzt (Prototyp)</td></tr>
+   <tr><td><b>Fortschritt</b></td><td>„Reisebereit 7 von 9“ und Abzeichen</td><td>neu</td></tr>
+   <tr><td><b>Nutzer-Inhalte</b></td><td>Meldung vom Gate auf der Länderseite</td><td>neu</td></tr>
+  </tbody></table></div>
+ <p><b>Einladung mit Grund:</b> eigene Gratis-Liste per Link teilen, die Eingeladene startet sofort mit ihrem Land. Kein Rabatt.</p>
+ <p><b>Gewohnheit:</b> mehr als 6 Wochen vor Abflug ein To-do pro Woche, darunter täglich, immer der Änderungs-Alarm.</p>
+ <p><b>Kennzahlen:</b> 7 Tage: erstes To-do erledigt („Fangen sie an?“) · 30 Tage: noch aktiv oder schon gereist („Bleiben sie dran?“) · Anteil der Neuen über Einladungen („Erzählen sie es weiter?“).</p>`,
+ vorgehen:`<ol><li>Leitfaden „Lauffeuer: Apps“ mit Kommerzialisierung und BRIEF verglichen: Ladder passte, Funke, harte Seite, erste 10 und Einladung fehlten.</li><li>Schritt für Schritt entschieden: Nische und Aha-Moment, harte Seite, Funke Japan, vier Auslöser, Einladung ohne Rabatt, Gewohnheit nach Abstand zum Abflug, Kennzahlen 7/30 Tage.</li><li>In kommerzialisierung.md als Schritt 5 und in BRIEF.md Teil B eingetragen.</li></ol>`,
+ quellen:`<ul><li>Leitfaden „Von der ersten Einladung zum Lauffeuer: Apps“ (Woche 3 Tag 1)</li><li>capstone-website/kommerzialisierung.md, Schritt 5</li></ul>`,
+ tools:"Claude Code",
+ prompts:`<p>„Legen wir zusammen los mit den neuen Sachen aus dem PDF.“ (Fragen Schritt für Schritt mit Auswahl)</p>`,
+ wo:"Claude-Code-Sitzung vom 08.12.2026 · dieses Cockpit · capstone-website/kommerzialisierung.md · BRIEF.md Teil B",
+ next:"Die ersten 10 Japan-Reisenden mit Namen eintragen, Japan-Gruppen 2 bis 4 Wochen lesen, Prüfrhythmus für die Länderangaben festlegen, dann Prototyp „Liste teilen“ und Story-Vorlage."}
 ];
 
 /* ---------- Render ---------- */
@@ -727,6 +751,7 @@ const TODOS = [
   ["Impressum, Datenschutz und 404 im Design (neuer Baustein Rechtstext, Platzhalter vor dem Livegang füllen, Datenschutz mit Einwilligung für Impfdaten im Tresor); TypeScript 0 Fehler; Barrierefreiheit auf allen Seiten geprüft (axe, Lighthouse 100), Footer-Nummer und Laufband verbessert","Alle Seiten im Design","Website",true],
   ["15 Länderseiten mit echten Angaben aus dem Auswärtigen Amt (live gelesen am 08.12.2026): Pass, Visum, Formulare, Impfpflicht, Besonderheiten, jeder Punkt mit Quelle, Abrufdatum und Link zur offiziellen Antragsseite. Neu u. a.: Thailand nur noch 30 Tage visumfrei, USA Kongo-Erklärung","Hauptweg Google hat echten Inhalt","Website",true],
   ["Texte Gratis-Check und Landingpages geschärft (Skill copywriting): Beispiele mit echten Länderangaben (Frühplaner Japan, Last-Minute Kenia), konkrete Visumfristen in der FAQ; neue Text-Dokumente in texte/","Landingpages konkret und belegt","Website",true],
+  ["Lauffeuer nach dem Leitfaden „Apps“: Nische und Aha-Moment, harte Seite = geprüfte Länderangaben plus Meldungen vom Gate, Funke Japan, vier Auslöser zum Weitersagen, Einladung = Liste teilen, Gewohnheit nach Abstand zum Abflug, Kennzahlen 7/30 Tage; kommerzialisierung.md Schritt 5, BRIEF.md Teil B","Part 2 Lauffeuer als erste Version","Part 2",true],
  ]]
 ];
 const KEY="calmpass-todos";
