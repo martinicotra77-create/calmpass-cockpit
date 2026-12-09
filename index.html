@@ -585,7 +585,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Customer Journey von eben. Ordne jeder Phase eine Sales-Cycle-Stufe und eine Funnel-Stufe zu. Frag mich zuerst nach der Länge meines Sales Cycle.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Mittwoch: Übergabepunkt wird Formular, CRM-Stufen im Mail-Tool anlegen."},
+ next:"Seit 09.12.2026: Gratis-Check und Kontakt senden an HubSpot (IDs folgen), Pipeline „Calmpass“ mit 5 Phasen geplant, ein Deal entsteht erst mit der gebuchten Testwoche (BRIEF.md „Conversion“)."},
 
 {b:"p2",id:"m-ladder",name:"Product Ladder",status:"erste",
  guide:"Auf welchem Weg wird gekauft, womit verdienen wir Geld, und welcher erste Schritt öffnet die Tür?",
@@ -698,7 +698,7 @@ const TODOS = [
   ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
   ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
   ["Länderangaben (15 Länderseiten) und Texte Gratis-Check/Landingpages gegenlesen; 4 offizielle Links von Hand prüfen (Air Suvidha, E-Ticket Dom. Rep., Visit Zanzibar, CDC)","Von Martina geprüft","Website"],
-  ["Mail nach dem Gratis-Check mit „Testwoche starten: jetzt oder Wunschtermin“ (mit dem CRM/Mail-Tool am Mittwoch)","Door Opener auch per Mail","Website, CRM"]
+  ["HubSpot fertig einrichten: Eigenschaften (reiseziel, abflugdatum, reisetyp, anliegen), Formulare „Gratis-Check“ und „Kontakt“, Pipeline „Calmpass“ (5 Phasen), Terminseite „Calmpass Testwoche-Start“ (15 Min.); IDs und Link in src/data/hubspot.mjs, Testlauf mit Screenshot","Erster Test-Lead im CRM, Termin buchbar","Website, CRM"]
  ]],
  ["Später (nicht vorarbeiten)", [
   ["Vor dem echten Start: Fragen an Fachleute (Anwalt, Reisemedizin, Datenschutz) klären, Liste im Gesamtdokument Anhang C; AGB-Entwurf (/agb) prüfen lassen","Rechtlich geprüfte Formulierungen","Risiken"],
@@ -707,6 +707,7 @@ const TODOS = [
   ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
   ["Cockpit im Calmpass-Design gestalten (Prompt 5)","Cockpit im Look 2.0: Navy, Petrol, Off-White, Instrument Serif + Lexend","1.4 Branding"],
   ["Part 3 erst nach der Lecture","–","Part 3"],
+  ["Woche 7: Mail nach dem Gratis-Check mit Testwoche, Double-Opt-in und Mail-Strecken A/B in HubSpot","Door Opener auch per Mail","Website, CRM"],
   ["Part 2, Teil 2 (nächster Montag): Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden","Part 2 vollständig","Part 2"]
  ]],
  ["Erledigt", [
@@ -755,7 +756,8 @@ const TODOS = [
   ["Länder-Clips: alle 15 Länderköpfe mit echtem, stummem Video von Pexels (Australien: Uluru), nur am Desktop, Knopf „Video anhalten“; Schleife ohne Stocken über zwei Video-Ebenen mit 1,5 s Überblendung; Urheber:innen im Impressum, Liste mit Links in DESIGN.md „Länder-Clips“","Länderseiten mit Bewegung","Website",true],
   ["SEO: Websitestruktur, Keywordrecherche (Trends + Google-Suchvorschläge), Keywordmapping pro Seite und 15 Länder (seo-keywordmapping.md), SEO-Texte für 8 Seiten (seo-texte.md) als Baustein Ratgeber (vertikales Karussell) mit FAQ-Auszeichnung; Australien-Clip jetzt Uluru","SEO-Grundlage steht","Website",true],
   ["KI-Bilder Welle 1 und 2 eingebaut: Hero Bangkok, Foto-Band und Schluss-Band Malediven, alle Seitenköpfe (Phuket, Fuji, Teefelder, Halong, Reisterrassen, Mauritius, Gate), Tresor-Bild; Web-JPEGs unter 150 KB, DESIGN.md 2.12","Bildwelt steht","Website",true],
-  ["Ratgeber-Feinschliff: nur noch Karussell (Titelliste weg), Kopf mittig, nie direkt vor der FAQ (immer eine Section dazwischen), Abstand oben/unten je 120 px, Fenster fest so hoch wie die längste Karte (Seite springt nicht), Karten in eigener Höhe, lange Abschnitte automatisch geteilt („Fortsetzung“), Listen zweispaltig; Miro-Übersicht mit SEO-Keywordmapping, SEO-Texten und Bildset","Ratgeber ruhig und lesbar","Website",true],
+  ["Ratgeber-Feinschliff: nur noch Karussell (Titelliste weg), Kopf mittig, nie direkt vor der FAQ (immer eine Section dazwischen), Abstand oben/unten je 120 px, Fenster fest so hoch wie die längste Karte (Seite springt nicht), Karten in eigener Höhe, lange Abschnitte automatisch geteilt („Fortsetzung“), Listen zweispaltig; Miro-Übersicht mit SEO-Keywordmapping, SEO-Texten und Bildset","Ratgeber ruhig und lesbar","Website",true],,
+  ["Conversion-Pfad (Kurs W3 Tag 3): CTA-Map, Formularfelder, CRM-Eigenschaften, Pipeline, Danke-Seite und Termin im BRIEF.md „Conversion“; Formulare senden an HubSpot (IDs folgen), Danke-Seite mit Kontakt-Variante, Angebot und Über uns mit „Gratis-Check starten“","Weg vom Besuch zum Lead steht, HubSpot-Account angelegt","Website, CRM",true]
  ]]
 ];
 const KEY="calmpass-todos";
