@@ -266,12 +266,13 @@ tr.me td{font-weight:700}
       <tr><td>Edge (Headless-Screenshots)</td><td>HTML-Seiten visuell kontrollieren</td><td>Alle</td><td>Zeigt nur den Seitenanfang, reicht aber für Layout-Kontrolle</td></tr>
       <tr><td>Notion-Konnektor</td><td>Ablage „Capstone · Cockpit“: eine Seite pro Part, Bucket und Modul (Advanced/Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026 im Einsatz. Notion ist die Arbeitsablage, dieses Cockpit die Ansicht.</td></tr>
 <tr><td>Obsidian (Second Brain)</td><td>Cockpit-Inhalte als Markdown-Notizen im Vault (Pro-Weg)</td><td>Alle</td><td>Seit 30.11.2026: Ordner secondbrain/notizen/calmpass-cockpit, eine Notiz pro Modul, verlinkt</td></tr>
-      <tr><td colspan="4"><b>Werkzeug-Stack Website (Woche 3, Stand 09.12.2026)</b></td></tr>
+      <tr><td colspan="4"><b>Werkzeug-Stack Website (Woche 3, Stand 10.12.2026)</b></td></tr>
       <tr><td>Skills: frontend-design, UI UX Pro Max, Taste, Design-Plugin</td><td>DESIGN.md, Bausteine, Kontrast, gegen KI-Look</td><td>Website · Design</td><td>Kostenlos. Halten den Look 2.0 einheitlich</td></tr>
       <tr><td>Nano Banana, Pexels, Unsplash</td><td>KI-Bilder (Welle 1 und 2), Länder-Clips, Fotos</td><td>Website · Bild und Motion</td><td>Kostenlos. Leitbild-Prompt als Vorlage für alle Bilder</td></tr>
       <tr><td>Skills: Copywriting, Brand Voice, Marketing-Plugin (/seo-audit)</td><td>Texte, Keyword-Map, FAQ, Ratgeber, llms.txt, schema.org</td><td>Website · Texte, SEO, GEO</td><td>Kostenlos</td></tr>
-      <tr><td>Astro, Playwright, GitHub Pages</td><td>Seiten bauen, testen (axe, Lighthouse, Link-Check), Vorschau online</td><td>Website · Build</td><td>Kostenlos. Playwright klickt auch in HubSpot</td></tr>
+      <tr><td>Astro, Playwright, Lighthouse, GitHub Pages</td><td>Seiten bauen, testen (axe, Lighthouse mobil 97–98, Link-Check, ohne JavaScript), Vorschau online</td><td>Website · Build</td><td>Kostenlos. Playwright klickt auch in HubSpot</td></tr>
       <tr><td>HubSpot Free + Connector, Google-Kalender</td><td>Formulare Gratis-Check und Kontakt, Pipeline „Calmpass“, 4 eigene Felder, Terminbuchung</td><td>Website · Conversion</td><td>Kostenlos. Free: nur 1 Pipeline, 1 Terminseite, keine Workflows (Deals von Hand)</td></tr>
+      <tr><td>validator.schema.org, ChatGPT, Perplexity, Google</td><td>Strukturierte Daten testen, GEO-Testprotokoll (5 Fragen × 3 Assistenten)</td><td>Website · SEO, GEO</td><td>Kostenlos. Startwert 10.12.2026: Calmpass 0 von 15 genannt</td></tr>
       <tr><td>Domain, Search Console, GA4 + Consent</td><td>Livegang, Tracking</td><td>Website · Launch</td><td>Offen (Freitag)</td></tr>
     </tbody>
   </table></div>
@@ -592,7 +593,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Customer Journey von eben. Ordne jeder Phase eine Sales-Cycle-Stufe und eine Funnel-Stufe zu. Frag mich zuerst nach der Länge meines Sales Cycle.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Seit 09.12.2026: Gratis-Check und Kontakt senden an HubSpot (IDs folgen), Pipeline „Calmpass“ mit 5 Phasen geplant, ein Deal entsteht erst mit der gebuchten Testwoche (BRIEF.md „Conversion“)."},
+ next:"Seit 09.12.2026: Gratis-Check und Kontakt senden an HubSpot, Pipeline „Calmpass“ mit 5 Phasen, ein Deal entsteht erst mit der gebuchten Testwoche (BRIEF.md „Conversion“). Seit 10.12.2026 zwei Sales-Pages (Last-Minute, Frühplaner) mit Test-Deal „Sales-Page · Last-Minute“."},
 
 {b:"p2",id:"m-ladder",name:"Product Ladder",status:"erste",
  guide:"Auf welchem Weg wird gekauft, womit verdienen wir Geld, und welcher erste Schritt öffnet die Tür?",
@@ -708,7 +709,8 @@ const TODOS = [
   ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
   ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
   ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
-  ["Länderangaben (15 Länderseiten) und Texte Gratis-Check/Landingpages gegenlesen; 4 offizielle Links von Hand prüfen (Air Suvidha, E-Ticket Dom. Rep., Visit Zanzibar, CDC)","Von Martina geprüft","Website"],
+  ["Livegang (Freitag): Platzhalter-Domain calmpass.de ersetzen (astro.config.mjs, robots.txt), PageSpeed mobil mit echter URL, Rich Results Test, Firecrawl-Bot-Check Home und Angebot, GEO-Test wiederholen (jede Frage im neuen Chat)","Website live, Startwerte mit echter URL","Website"],
+  ["Länderangaben (15 Länderseiten) und Text Gratis-Check gegenlesen; 4 offizielle Links von Hand prüfen (Air Suvidha, E-Ticket Dom. Rep., Visit Zanzibar, CDC)","Von Martina geprüft","Website"],
  ]],
  ["Später (nicht vorarbeiten)", [
   ["Vor dem echten Start: Fragen an Fachleute (Anwalt, Reisemedizin, Datenschutz) klären, Liste im Gesamtdokument Anhang C; AGB-Entwurf (/agb) prüfen lassen","Rechtlich geprüfte Formulierungen","Risiken"],
@@ -769,7 +771,8 @@ const TODOS = [
   ["Ratgeber-Feinschliff: nur noch Karussell (Titelliste weg), Kopf mittig, nie direkt vor der FAQ (immer eine Section dazwischen), Abstand oben/unten je 120 px, Fenster fest so hoch wie die längste Karte (Seite springt nicht), Karten in eigener Höhe, lange Abschnitte automatisch geteilt („Fortsetzung“), Listen zweispaltig; Miro-Übersicht mit SEO-Keywordmapping, SEO-Texten und Bildset","Ratgeber ruhig und lesbar","Website",true],,
   ["Conversion-Pfad (Kurs W3 Tag 3): CTA-Map, Formularfelder, CRM-Eigenschaften, Pipeline, Danke-Seite und Termin im BRIEF.md „Conversion“; Formulare senden an HubSpot (IDs folgen), Danke-Seite mit Kontakt-Variante, Angebot und Über uns mit „Gratis-Check starten“","Weg vom Besuch zum Lead steht, HubSpot-Account angelegt","Website, CRM",true],
   ["HubSpot eingerichtet: Eigenschaften, Pipeline „Calmpass“, Formulare Gratis-Check und Kontakt, Terminseite „Testwoche-Start“ (auf /danke und /kontakt), Live-Test mit Test-Lead, Termin und Deal; MVP-Checkliste W3 ausgefüllt, dazu schema.org, llms.txt, Link-Check, Länder-Clips unter 3 MB","Erster Lead im CRM","Website, CRM",true],
-    ["FAQ-Seite, Buttons „App herunterladen“, einheitliche Abstände, Miro mit Tabs Website Computer/Handy und klickbarem App-Prototyp","Website fertig zum Zeigen","Website",true]
+    ["FAQ-Seite, Buttons „App herunterladen“, einheitliche Abstände, Miro mit Tabs Website Computer/Handy und klickbarem App-Prototyp","Website fertig zum Zeigen","Website",true],
+  ["Kurs W3 Tag 4: Sales-Pages Last-Minute und Frühplaner (10 Sections, ohne Menü, CTA dreimal), Test-Anfrage und Deal in HubSpot; Titles/Descriptions für 4 Seiten, OnPage-Check; canonical, Vorschaubild beim Teilen, WebP und WOFF2 (Lighthouse mobil 97–98); Schema WebSite und App; GEO-Testprotokoll (0 von 15, Hauptkonkurrent App „Sicher Reisen“); Satz „Calmpass ist …“ oben auf Home und Angebot; online","Gefunden werden und verkaufen vorbereitet","Website",true]
  ]]
 ];
 const KEY="calmpass-todos";
