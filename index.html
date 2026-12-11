@@ -688,7 +688,7 @@ flowchart LR
  tools:"Claude Code, Skills frontend-design, UI UX Pro Max, Taste, Copywriting, Brand Voice, Marketing (/seo-audit), Playwright, Firecrawl, HubSpot-Connector, Astro, GitHub Pages, Nano Banana, GA4, Search Console (vollständige Liste im Werkzeugkasten)",
  prompts:`<p>Start-Prompt: „Lies BRIEF.md und DESIGN.md, bevor du etwas änderst.“ (README der Website) · Arbeiten in Phasen mit STOPP (Vorlage in WERKZEUGE.md).</p>`,
  wo:"Calmpass/capstone-website (Repo calmpass-website) · BRIEF.md · DESIGN.md · WERKZEUGE.md · Second Brain: calmpass-website",
- next:"HubSpot-Spam der Live-Formulare klären, Anschrift fürs Impressum → noindex weg → Indexierung beantragen, GA4-Einstellungen, Pricing (feste Preise), echte Stimmen nach der Testphase."}
+ next:"GA4-Einstellungen, Pricing (feste Preise), echte Stimmen nach der Testphase."}
 ];
 
 /* ---------- Render ---------- */
@@ -729,14 +729,13 @@ function show(){
 const TODOS = [
  ["Fragen an meine Tutorin (Website, Stand 09.12.2026)", [
   ["Showcase-Feedback: Welche Punkte aus dem Miro-Frame „Muss bis Freitag“ sind für Calmpass wirklich Pflicht bis zum Launch, und welche können nach Freitag warten?","Backlog bis Freitag festgelegt","Website"],
-  ["HubSpot: Die Formulare von der Live-Seite (GitHub Pages) landen im Spam („Unregistered Site Domain“), obwohl die Domain unter Tracking-Code → Zusätzliche Website-Domains eingetragen ist. Lokal kommen sie an. Muss ich die Einsendungen von Hand freigeben, oder löst sich das erst mit der eigenen Domain beim Launch?","Live-Formulare kommen im CRM an","Website, CRM"]
+  ["HubSpot: Live-Formulare kamen im Spam an („Unregistered Site Domain“); Domain martinicotra77-create.github.io unter Zusätzliche Website-Domains eingetragen, Live-Test kommt direkt im CRM an (11.12.2026)","Live-Formulare kommen im CRM an","Website, CRM",true]
  ]],
  ["Als Nächstes (Woche 3)", [
   ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
   ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
   ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
   ["Launch-Reste (Martina): Sitemap in der Search Console prüfen (soll „Riuscito“ zeigen); GA4 mit Search Console verknüpfen; in GA4 Datenaufbewahrung 14 Monate, generate_lead als wichtiges Ereignis, Google Signals aus, hubspot.com als unerwünschter Verweis; Vorschaubild im LinkedIn Post Inspector testen","Tracking und Search Console vollständig","Website"],
-  ["Rechtliches (Martina): die 3 gelben Vorschläge in der Datenschutzerklärung prüfen (GitHub Pages, HubSpot Meetings, Gmail/Google Kalender); Anschrift klären, dann noindex entfernen und Indexierung beantragen; danach GEO-Test wiederholen (jede Frage im neuen Chat)","Website bei Google auffindbar","Website"],
   ["Showcase (Martina): Miro-Bereich „Goal Achieved: Website“ mit Cockpit-, Claude- und Live-Link plus Screenshots Desktop und Handy, Rollen-Kompass ausfüllen; Live-Link im Gruppen-Chat teilen","Website im Showcase","Website"],
   ["Kampagne im BRIEF (Abschnitt „Kampagne“, nach Coach Mia) gegenlesen","Von Martina geprüft","Website"],
   ["Klein (Backlog Website): Sales-Pages sind noch von /angebot verlinkt (Checkliste: nur /welcher-typ); kyoto.webp 284 KB verkleinern; FAQ-Title 69 Zeichen und Description FAQ/Reiseziele 160 Zeichen kürzen","Checkliste Tag 4 ohne Rest","Website"],
