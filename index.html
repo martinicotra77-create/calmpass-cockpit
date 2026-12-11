@@ -688,7 +688,7 @@ flowchart LR
  tools:"Claude Code, Skills frontend-design, UI UX Pro Max, Taste, Copywriting, Brand Voice, Marketing (/seo-audit), Playwright, Firecrawl, HubSpot-Connector, Astro, GitHub Pages, Nano Banana, GA4, Search Console (vollständige Liste im Werkzeugkasten)",
  prompts:`<p>Start-Prompt: „Lies BRIEF.md und DESIGN.md, bevor du etwas änderst.“ (README der Website) · Arbeiten in Phasen mit STOPP (Vorlage in WERKZEUGE.md).</p>`,
  wo:"Calmpass/capstone-website (Repo calmpass-website) · BRIEF.md · DESIGN.md · WERKZEUGE.md · Second Brain: calmpass-website",
- next:"hubspot.com als unerwünschten Verweis in GA4, LinkedIn-Vorschau prüfen, Pricing (feste Preise), echte Stimmen nach der Testphase."}
+ next:"Am Präsentationstag: Link „Alle Dokumente“ in Miro, GA4-Echtzeit, Live-Link im Gruppen-Chat. Mittwoch feste Preise, Woche 7 Mail nach dem Gratis-Check."}
 ];
 
 /* ---------- Render ---------- */
@@ -727,31 +727,43 @@ function show(){
 }
 /* ---------- To-dos ---------- */
 const TODOS = [
- ["Fragen an meine Tutorin (Website, Stand 09.12.2026)", [
-  ["Showcase-Feedback: Welche Punkte aus dem Miro-Frame „Muss bis Freitag“ sind für Calmpass wirklich Pflicht bis zum Launch, und welche können nach Freitag warten?","Backlog bis Freitag festgelegt","Website"],
-  ["HubSpot: Live-Formulare kamen im Spam an („Unregistered Site Domain“); Domain martinicotra77-create.github.io unter Zusätzliche Website-Domains eingetragen, Live-Test kommt direkt im CRM an (11.12.2026)","Live-Formulare kommen im CRM an","Website, CRM",true]
+ ["Am Präsentationstag (Pflicht)", [
+  ["Link „Alle Dokumente“ in Miro einfügen","","Website"],
+  ["GA4-Echtzeit im zweiten Tab öffnen","","Website"],
+  ["Live-Link in den Gruppen-Chat posten","","Website"]
  ]],
- ["Als Nächstes (Woche 3)", [
-  ["Mittwoch Pricing: Preise für Pass, Pass Plus, Partner-Pass und Gruppen-Pass Plus rechnen","Preise ohne Spanne","Part 2"],
-  ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
+ ["Bald, laut Kursplan", [
+  ["Mittwoch (Pricing): feste Preise statt „ca.“ (preise.mjs)","","Website, Part 2"],
+  ["Woche 7: Mail nach dem Gratis-Check, Double-Opt-in","","Website, CRM"]
+ ]],
+ ["Nach der Präsentation", [
+  ["Test-Kontakte und Test-Deals in HubSpot löschen","","CRM"],
+  ["In HubSpot die Währung von USD auf Euro stellen","","CRM"]
+ ]],
+ ["Gegenlesen, wenn du Zeit hast (nur Kontrolle, nichts Neues)", [
+  ["Text Gratis-Check, SEO-Texte, Abschnitt „Kampagne“ im BRIEF","","Website"],
+  ["Angaben der 15 Länderseiten und 4 offizielle Links von Hand prüfen","","Website"],
+  ["Fristen im App-Prototyp gegenprüfen","","App"]
+ ]],
+ ["Bewusst offen, für den Prototyp unwichtig", [
+  ["hubspot.com-Verweis in GA4, LinkedIn Post Inspector","","Website"],
+  ["Anschrift, noindex, gelbe Kästen im Datenschutz","","Website"]
+ ]],
+ ["Erst bei einem echten Start", [
+  ["Eigene Domain, Rechtstexte prüfen lassen, echte Stimmen und Fotos, Store-Links für die App","","Website"]
+ ]],
+ ["Strategie und Cockpit (nicht Website)", [
   ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
-  ["Launch-Reste (Martina): Sitemap in der Search Console prüfen (soll „Riuscito“ zeigen); GA4 mit Search Console verknüpfen; in GA4 Datenaufbewahrung 14 Monate, generate_lead als wichtiges Ereignis, Google Signals aus, hubspot.com als unerwünschter Verweis; Vorschaubild im LinkedIn Post Inspector testen","Tracking und Search Console vollständig","Website"],
-  ["Showcase (Martina): Miro-Bereich „Goal Achieved: Website“ mit Cockpit-, Claude- und Live-Link plus Screenshots Desktop und Handy, Rollen-Kompass ausfüllen; Live-Link im Gruppen-Chat teilen","Website im Showcase","Website"],
-  ["Kampagne im BRIEF (Abschnitt „Kampagne“, nach Coach Mia) gegenlesen","Von Martina geprüft","Website"],
-  ["Klein (Backlog Website): Sales-Pages sind noch von /angebot verlinkt (Checkliste: nur /welcher-typ); kyoto.webp 284 KB verkleinern; FAQ-Title 69 Zeichen und Description FAQ/Reiseziele 160 Zeichen kürzen","Checkliste Tag 4 ohne Rest","Website"],
-  ["Länderangaben (15 Länderseiten) und Text Gratis-Check gegenlesen; 4 offizielle Links von Hand prüfen (Air Suvidha, E-Ticket Dom. Rep., Visit Zanzibar, CDC)","Von Martina geprüft","Website"],
- ]],
- ["Später (nicht vorarbeiten)", [
-  ["Vor dem echten Start: Fragen an Fachleute (Anwalt, Reisemedizin, Datenschutz) klären, Liste im Gesamtdokument Anhang C; AGB-Entwurf (/agb) prüfen lassen","Rechtlich geprüfte Formulierungen","Risiken"],
-  ["Pro Modul die 1–2 besten Prompts wörtlich eintragen (später, auf Ansage)","Feld „Prompts“ gefüllt","Alle Module"],
-  ["C Erst-Fernreisende und D Organisator:innen ausbauen","Eigene Persona und Value Proposition","Cluster, Persona, Value Prop."],
-  ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
-  ["Cockpit im Calmpass-Design gestalten (Prompt 5)","Cockpit im Look 2.0: Navy, Petrol, Off-White, Instrument Serif + Lexend","1.4 Branding"],
+  ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
+  ["Part 2, Teil 2 (nächster Montag): Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden","Part 2 vollständig","Part 2"],
   ["Part 3 erst nach der Lecture","–","Part 3"],
-  ["Woche 7: Mail nach dem Gratis-Check mit Testwoche, Double-Opt-in und Mail-Strecken A/B in HubSpot","Door Opener auch per Mail","Website, CRM"],
-  ["Part 2, Teil 2 (nächster Montag): Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden","Part 2 vollständig","Part 2"]
+  ["C Erst-Fernreisende und D Organisator:innen ausbauen","Eigene Persona und Value Proposition","Cluster, Persona, Value Prop."],
+  ["Pro Modul die 1–2 besten Prompts wörtlich eintragen (später, auf Ansage)","Feld „Prompts“ gefüllt","Alle Module"],
+  ["Nach jedem Strategy Day: Cockpit aktualisieren","Cockpit bleibt aktuell","Cockpit"],
+  ["Cockpit im Calmpass-Design gestalten (Prompt 5)","Cockpit im Look 2.0: Navy, Petrol, Off-White, Instrument Serif + Lexend","1.4 Branding"]
  ]],
  ["Erledigt", [
+  ["HubSpot: Live-Formulare kamen im Spam an („Unregistered Site Domain“); Domain martinicotra77-create.github.io unter Zusätzliche Website-Domains eingetragen, Live-Test kommt direkt im CRM an (11.12.2026)","Live-Formulare kommen im CRM an","Website, CRM",true],
   ["Inventur: bisherige Ergebnisse gesammelt, Lücken sichtbar","Liste „Was noch dünn ist“ im Überblick","Cockpit",true],
   ["Cockpit-Gerüst mit Überblick gebaut","Status aller Module, Navigation, To-dos","Cockpit",true],
   ["Stärksten Bucket (1.1 Market &amp; Category) vollständig ins Cockpit gebracht","Alle Module von 1.1 im Cockpit, Status „Ausgearbeitet“","1.1",true],
@@ -766,9 +778,9 @@ const TODOS = [
   ["DESIGN.md 1.2 gemeinsam mit Testseite entschieden: Abstände, dezentere Formen, Button auf Navy in Maize, ruhiger Button-Klick (vorläufig bis zu den Referenzen)","Look der Website steht","Website",true],
   ["Referenzen gewählt (Flighty, Headspace, Gumroad; Monzo für die Sprache) und Animationen entschieden: Buttons nur Farbwechsel, Karten heben sich, Handy-Vorführung Vor der Reise · Während · Danach (DESIGN.md 1.3); Notion-Bereich „Website“","Design der Website fertig, Vorlage für den Einbau","Website",true],
   ["Brand Guidelines in Canva fertig gemacht: Farbseite neu (alle sechs Farben einzeln mit Codes und Einsatz), Pfeil-Icons, Zeilenhöhe; BRIEF.md Teil C zeigt nur noch Offenes","Nur noch eigene Fotos offen","1.4",true],
-   ["DESIGN.md 1.4: Punkt 6 „Nicht so“ zu „So gestalten wir“ umgeschrieben (Regeln positiv, kurze Vermeiden-Zeile, Abschluss-Check nach dem Bauen)","Klare Bauregeln für Claude","Website",true],
+  ["DESIGN.md 1.4: Punkt 6 „Nicht so“ zu „So gestalten wir“ umgeschrieben (Regeln positiv, kurze Vermeiden-Zeile, Abschluss-Check nach dem Bauen)","Klare Bauregeln für Claude","Website",true],
   ["Erstes Grid der Homepage gebaut (Kurs Tag 3, Schritt 4): 8 Sections in Astro im Calmpass-Look, echte Texte, Hamburger-Menü auf allen Seiten, Handy 375 px luftiger, im Hero nur noch der Button Länder-Check; Vorschau Handy + Desktop (vorschau.html); DESIGN.md 1.5","Homepage steht als Raster, Desktop und Handy","Website",true],
-  ["Raster-Detektive (Breakout 1): Flighty, Gumroad /about und Monzo bei 375, 768 und 1440 px zerlegt (raster-detektive.md); Referenzen fürs Aussehen nur noch Flighty, Gumroad und Monzo, Headspace raus; neue Regel in „So gestalten wir“: clean, professionell und trotzdem spielerisch", "Look der Website mit klarer Linie", "Website", true],
+  ["Raster-Detektive (Breakout 1): Flighty, Gumroad /about und Monzo bei 375, 768 und 1440 px zerlegt (raster-detektive.md); Referenzen fürs Aussehen nur noch Flighty, Gumroad und Monzo, Headspace raus; neue Regel in „So gestalten wir“: clean, professionell und trotzdem spielerisch","Look der Website mit klarer Linie","Website",true],
   ["Design 2.0: Sticker-Look abgelöst (zu „Duolingo“), neues Designkonzept v1 auf die Website übernommen: neutral, Off-White statt Creme, Instrument Serif, echte Reisefotos; Calmpass als App mit KI-Agenten; Agenten-Karussell, /angebot mit App-Einblick und Handy-Vorführung; Website online unter /website/","Homepage und /angebot im neuen Look, DESIGN.md 2.0","Website",true],
   ["Kurs Tag 4: DESIGN.md Punkt 8 Bausteine + Stil-Board /bausteine, Hero mit schwebendem Handy, Problem-Section, Subline und H2 geschärft, Moodboard „Weite, Licht und Ruhe“ mit Leitbild-Prompt","Homepage vollständig, Bildwelt für Tag 5 vorbereitet","Website",true],
   ["Branding v4.1 auf Look 2.0: Brand Board neu (verlässlich, Off-White, Petrol, Instrument Serif, echte Reisefotos), Farben und Schrift geprüft (barrierefrei, responsive, Display; Fokus auf Navy und Feldränder verbessert, auch auf der Website), Logos in Off-White als SVG und PNG zum Herunterladen, v4 gelöscht","Branding passt zur Website","1.4",true],
@@ -797,13 +809,13 @@ const TODOS = [
   ["Länder-Clips: alle 15 Länderköpfe mit echtem, stummem Video von Pexels (Australien: Uluru), nur am Desktop, Knopf „Video anhalten“; Schleife ohne Stocken über zwei Video-Ebenen mit 1,5 s Überblendung; Urheber:innen im Impressum, Liste mit Links in DESIGN.md „Länder-Clips“","Länderseiten mit Bewegung","Website",true],
   ["SEO: Websitestruktur, Keywordrecherche (Trends + Google-Suchvorschläge), Keywordmapping pro Seite und 15 Länder (seo-keywordmapping.md), SEO-Texte für 8 Seiten (seo-texte.md) als Baustein Ratgeber (vertikales Karussell) mit FAQ-Auszeichnung; Australien-Clip jetzt Uluru","SEO-Grundlage steht","Website",true],
   ["KI-Bilder Welle 1 und 2 eingebaut: Hero Bangkok, Foto-Band und Schluss-Band Malediven, alle Seitenköpfe (Phuket, Fuji, Teefelder, Halong, Reisterrassen, Mauritius, Gate), Tresor-Bild; Web-JPEGs unter 150 KB, DESIGN.md 2.12","Bildwelt steht","Website",true],
-  ["Ratgeber-Feinschliff: nur noch Karussell (Titelliste weg), Kopf mittig, nie direkt vor der FAQ (immer eine Section dazwischen), Abstand oben/unten je 120 px, Fenster fest so hoch wie die längste Karte (Seite springt nicht), Karten in eigener Höhe, lange Abschnitte automatisch geteilt („Fortsetzung“), Listen zweispaltig; Miro-Übersicht mit SEO-Keywordmapping, SEO-Texten und Bildset","Ratgeber ruhig und lesbar","Website",true],,
+  ["Ratgeber-Feinschliff: nur noch Karussell (Titelliste weg), Kopf mittig, nie direkt vor der FAQ (immer eine Section dazwischen), Abstand oben/unten je 120 px, Fenster fest so hoch wie die längste Karte (Seite springt nicht), Karten in eigener Höhe, lange Abschnitte automatisch geteilt („Fortsetzung“), Listen zweispaltig; Miro-Übersicht mit SEO-Keywordmapping, SEO-Texten und Bildset","Ratgeber ruhig und lesbar","Website",true],
   ["Conversion-Pfad (Kurs W3 Tag 3): CTA-Map, Formularfelder, CRM-Eigenschaften, Pipeline, Danke-Seite und Termin im BRIEF.md „Conversion“; Formulare senden an HubSpot (IDs folgen), Danke-Seite mit Kontakt-Variante, Angebot und Über uns mit „Gratis-Check starten“","Weg vom Besuch zum Lead steht, HubSpot-Account angelegt","Website, CRM",true],
   ["HubSpot eingerichtet: Eigenschaften, Pipeline „Calmpass“, Formulare Gratis-Check und Kontakt, Terminseite „Testwoche-Start“ (auf /danke und /kontakt), Live-Test mit Test-Lead, Termin und Deal; MVP-Checkliste W3 ausgefüllt, dazu schema.org, llms.txt, Link-Check, Länder-Clips unter 3 MB","Erster Lead im CRM","Website, CRM",true],
-    ["FAQ-Seite, Buttons „App herunterladen“, einheitliche Abstände, Miro mit Tabs Website Computer/Handy und klickbarem App-Prototyp","Website fertig zum Zeigen","Website",true],
+  ["FAQ-Seite, Buttons „App herunterladen“, einheitliche Abstände, Miro mit Tabs Website Computer/Handy und klickbarem App-Prototyp","Website fertig zum Zeigen","Website",true],
   ["Kurs W3 Tag 4: Sales-Pages Last-Minute und Frühplaner (10 Sections, ohne Menü, CTA dreimal), Test-Anfrage und Deal in HubSpot; Titles/Descriptions für 4 Seiten, OnPage-Check; canonical, Vorschaubild beim Teilen, WebP und WOFF2 (Lighthouse mobil 97–98); Schema WebSite und App; GEO-Testprotokoll (0 von 15, Hauptkonkurrent App „Sicher Reisen“); Satz „Calmpass ist …“ oben auf Home und Angebot; online; auf beiden Sales-Pages führt das Logo oben und im Mini-Footer zur Startseite (Baustein LogoLink, blasser beim Drüberfahren wie im normalen Kopf)","Gefunden werden und verkaufen vorbereitet","Website",true],
   ["Livegang 11.12.2026 ohne eigene Domain: Website live auf GitHub Pages (martinicotra77-create.github.io/calmpass-website/website/), echte Adresse in canonical, Vorschaubild, sitemap.xml, robots.txt, llms.txt und Schema, kein noindex mehr (außer Danke, Sales-Pages, 404); Lighthouse mobil Home Leistung und SEO 100, Angebot überall 100; Firecrawl-Bot liest Home und Angebot vollständig; ohne Portrait entschieden, Testwoche „endet von allein“ bestätigt; „Sicher Reisen“ hat laut Auswärtigem Amt wirklich eine Checkliste; Kontakt-Mail überall hallocalmpass@gmail.com; Miro-Seite, Cockpit, Core Architecture und AGB mit der Live-Adresse","Website live","Website",true],
-  ["Launch 11.12.2026 (Kurs W3 Tag 5): Impressum und Datenschutz aus dem Generator, Footer mit Prototyp-Hinweis, noindex bis zur Anschrift (Variante B), Cookie-Banner mit Ablehnen gleichwertig, GA4 erst nach Einwilligung (live getestet), eigene 404-Seite auch live, Search Console bestätigt und Sitemap eingereicht, Live-Abnahme (29 Seiten, 65 Links, Schema, Bot ohne JavaScript), PageSpeed mobil 100 (LCP 1,1 s), Rich Results Test: Organization und SoftwareApplication gültig, Kampagne nach Coach Mia im BRIEF","Launch-Checkliste Teil 3 bis auf Martinas Reste","Website",true],
+  ["Launch 11.12.2026 (Kurs W3 Tag 5): Impressum und Datenschutz aus dem Generator, Footer mit Prototyp-Hinweis, noindex bis zur Anschrift (Variante B), Cookie-Banner mit Ablehnen gleichwertig, GA4 erst nach Einwilligung (live getestet), eigene 404-Seite auch live, Search Console bestätigt und Sitemap eingereicht, Live-Abnahme (29 Seiten, 65 Links, Schema, Bot ohne JavaScript), PageSpeed mobil 100 (LCP 1,1 s), Rich Results Test: Organization und SoftwareApplication gültig, Kampagne nach Coach Mia im BRIEF","Launch-Checkliste Teil 3 bis auf Martinas Reste","Website",true]
  ]]
 ];
 const KEY="calmpass-todos";
