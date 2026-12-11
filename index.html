@@ -153,6 +153,7 @@ tr.me td{font-weight:700}
   <a class="sub later" href="#b14">1.4 Branding</a>
   <div class="group">Part 2 · Commercialization</div>
   <a class="sub" href="#p2">2.1 Journey, Funnel, Ladder &amp; Map</a>
+  <a class="sub" href="#web">2.2 Website</a>
   <div class="group">Weitere Parts</div>
   <a class="later" href="#p3">Part 3 · Growth Engine &amp; Execution</a>
   <div class="group">Begleitend</div>
@@ -237,6 +238,10 @@ tr.me td{font-weight:700}
 <section class="tab" id="p2">
   <div class="bucket-head"><h1>2.1 Journey, Funnel, Ladder &amp; Map</h1><p class="q">Was kann man bei uns kaufen, und auf welchem Weg kommt man dahin?</p></div>
   <div id="m-p2"></div>
+</section>
+<section class="tab" id="web">
+  <div class="bucket-head"><h1>2.2 Website</h1><p class="q">Wie wird aus dem Fundament eine Website, die Menschen zum Gratis-Check bringt?</p></div>
+  <div id="m-web"></div>
 </section>
 <section class="tab" id="p3">
   <div class="bucket-head"><h1>Part 3</h1><p class="q">Growth Engine &amp; Execution</p></div>
@@ -662,7 +667,28 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Legen wir zusammen los mit den neuen Sachen aus dem PDF.“ (Fragen Schritt für Schritt mit Auswahl)</p>`,
  wo:"Claude-Code-Sitzung vom 08.12.2026 · dieses Cockpit · capstone-website/kommerzialisierung.md · BRIEF.md Teil B",
- next:"Die ersten 10 Japan-Reisenden mit Namen eintragen, Japan-Gruppen 2 bis 4 Wochen lesen, Prüfrhythmus für die Länderangaben festlegen, dann Prototyp „Liste teilen“ und Story-Vorlage."}
+ next:"Die ersten 10 Japan-Reisenden mit Namen eintragen, Japan-Gruppen 2 bis 4 Wochen lesen, Prüfrhythmus für die Länderangaben festlegen, dann Prototyp „Liste teilen“ und Story-Vorlage."},
+
+{b:"web",id:"m-website",name:"Capstone-Website",status:"erste",
+ guide:"Die Website macht aus dem Fundament einen Weg: verstehen, vertrauen, Gratis-Check anfordern. Gebaut in Woche 2 und 3 nach dem Raster Briefing → Design → Build → Launch.",
+ ergebnis:`<p><b>Live seit 11.12.2026:</b> <a href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">Calmpass Website</a> (GitHub Pages, eigene Domain später). Alle Dokumente: <a href="https://martinicotra77-create.github.io/calmpass-website/miro/" target="_blank" rel="noopener">Übersicht für Miro</a>.</p>
+ <p><b>Website-Job:</b> Junge Berufstätige vor einer Fernreise sehen Calmpass als verlässliche Quelle und lesen den Länder-Check für ihr Ziel.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Bereich</th><th>Stand</th></tr></thead>
+  <tbody>
+   <tr><td><b>Seiten</b></td><td>Home, So funktioniert's, Welcher Typ bist du?, Länder-Check mit 15 Länderseiten (Angaben aus dem Auswärtigen Amt), Gratis-Check, FAQ, Über uns, Kontakt, 2 Sales-Pages (Mara, Tim), Danke, 404, Impressum, Datenschutz, AGB</td></tr>
+   <tr><td><b>Design</b></td><td>DESIGN.md 2.13, Look 2.0 (Off-White, Navy, Petrol, Instrument Serif + Lexend), 20+ Bausteine, Stil-Board /bausteine</td></tr>
+   <tr><td><b>Conversion</b></td><td>Gratis-Check und Kontakt → HubSpot (Formulare, CRM, Pipeline „Calmpass“), Terminbuchung Testwoche-Start, Danke-Seite in zwei Varianten</td></tr>
+   <tr><td><b>SEO und GEO</b></td><td>Keyword-Map (Home „Einreisebestimmungen“), Titles/Descriptions, Schema (Organization, WebSite, SoftwareApplication), llms.txt, GEO-Startwert 0 von 15</td></tr>
+   <tr><td><b>Launch</b></td><td>Consent (CookieConsent v3), GA4 G-LFTQ457GMS, Search Console, PageSpeed mobil 100 (LCP 1,1 s, CLS 0), Barrierefreiheit 100</td></tr>
+  </tbody></table></div>
+ <p><b>Checklisten W3:</b> Teil 1–3 ausgefüllt in <code>kursmaterial/W3 - Website/</code>.</p>`,
+ vorgehen:`<ol><li>Briefing: Website-Job, Sitemap (Variante B), BRIEF.md mit Storylines, Texten und Keyword-Map.</li><li>Design: Branding v4.1, DESIGN.md, Referenzen, Homepage als erstes Grid, dann alles aus Bausteinen.</li><li>Build: Astro, Seite für Seite mit Screenshot-Feedback („So nicht / So“), Prüfung mit axe und Lighthouse.</li><li>Conversion: HubSpot Free, eigene Formulare im Calmpass-Design, Testwoche als Door Opener.</li><li>SEO/GEO: Keyword-Detektiv, Sales-Pages, Schema, GEO-Testprotokoll.</li><li>Launch: Rechtliches (Variante B, noindex bis zur Anschrift), Consent, GA4, Search Console, Live-Abnahme.</li></ol>`,
+ quellen:`<ul><li>Leitfäden Woche 2 und Woche 3 (Tag 1–5), MVP-Checklisten Teil 1–3</li><li>Auswärtiges Amt (Länderangaben), Google Trends (Keywords)</li></ul>`,
+ tools:"Claude Code, Skills frontend-design, UI UX Pro Max, Taste, Copywriting, Brand Voice, Marketing (/seo-audit), Playwright, Firecrawl, HubSpot-Connector, Astro, GitHub Pages, Nano Banana, GA4, Search Console (vollständige Liste im Werkzeugkasten)",
+ prompts:`<p>Start-Prompt: „Lies BRIEF.md und DESIGN.md, bevor du etwas änderst.“ (README der Website) · Arbeiten in Phasen mit STOPP (Vorlage in WERKZEUGE.md).</p>`,
+ wo:"Calmpass/capstone-website (Repo calmpass-website) · BRIEF.md · DESIGN.md · WERKZEUGE.md · Second Brain: calmpass-website",
+ next:"HubSpot-Spam der Live-Formulare klären, Anschrift fürs Impressum → noindex weg → Indexierung beantragen, GA4-Einstellungen, Pricing (feste Preise), echte Stimmen nach der Testphase."}
 ];
 
 /* ---------- Render ---------- */
@@ -683,7 +709,7 @@ function card(m){
    <dt>Status</dt><dd><p style="display:flex;align-items:center;gap:8px">${disc(m.status)}${STATUS[m.status][1]}</p></dd>
   </dl></article>`;
 }
-["b11","b12","b13","p2"].forEach(b=>{document.getElementById("m-"+b).innerHTML=MODULES.filter(m=>m.b===b).map(card).join("")});
+["b11","b12","b13","p2","web"].forEach(b=>{document.getElementById("m-"+b).innerHTML=MODULES.filter(m=>m.b===b).map(card).join("")});
 
 const names={b11:"1.1 Market & Category",b12:"1.2 Target & Demand",b13:"1.3 Value & Message",p2:"2.1 Journey, Funnel, Ladder & Map"};
 document.getElementById("board").innerHTML=Object.keys(names).map(b=>`<div class="col"><h4>${names[b].replace(/&/g,"&amp;")}</h4>${MODULES.filter(m=>m.b===b).map(m=>`<a href="#${b}/${m.id}">${disc(m.status)}<span>${m.name}</span></a>`).join("")}</div>`).join("");
@@ -777,7 +803,7 @@ const TODOS = [
   ["HubSpot eingerichtet: Eigenschaften, Pipeline „Calmpass“, Formulare Gratis-Check und Kontakt, Terminseite „Testwoche-Start“ (auf /danke und /kontakt), Live-Test mit Test-Lead, Termin und Deal; MVP-Checkliste W3 ausgefüllt, dazu schema.org, llms.txt, Link-Check, Länder-Clips unter 3 MB","Erster Lead im CRM","Website, CRM",true],
     ["FAQ-Seite, Buttons „App herunterladen“, einheitliche Abstände, Miro mit Tabs Website Computer/Handy und klickbarem App-Prototyp","Website fertig zum Zeigen","Website",true],
   ["Kurs W3 Tag 4: Sales-Pages Last-Minute und Frühplaner (10 Sections, ohne Menü, CTA dreimal), Test-Anfrage und Deal in HubSpot; Titles/Descriptions für 4 Seiten, OnPage-Check; canonical, Vorschaubild beim Teilen, WebP und WOFF2 (Lighthouse mobil 97–98); Schema WebSite und App; GEO-Testprotokoll (0 von 15, Hauptkonkurrent App „Sicher Reisen“); Satz „Calmpass ist …“ oben auf Home und Angebot; online; auf beiden Sales-Pages führt das Logo oben und im Mini-Footer zur Startseite (Baustein LogoLink, blasser beim Drüberfahren wie im normalen Kopf)","Gefunden werden und verkaufen vorbereitet","Website",true],
-  ["Livegang 11.12.2026 ohne eigene Domain: Website live auf GitHub Pages (martinicotra77-create.github.io/calmpass-website/website/), echte Adresse in canonical, Vorschaubild, sitemap.xml, robots.txt, llms.txt und Schema, kein noindex mehr (außer Danke, Sales-Pages, 404); Lighthouse mobil Home Leistung und SEO 100, Angebot überall 100; Firecrawl-Bot liest Home und Angebot vollständig; ohne Portrait entschieden, Testwoche „endet von allein“ bestätigt; „Sicher Reisen“ hat laut Auswärtigem Amt wirklich eine Checkliste; Kontakt-Mail überall hallocalmpass@gmail.com; Miro-Seite, Cockpit, Core Architecture und AGB mit der Live-Adresse","Website live","Website",true]
+  ["Livegang 11.12.2026 ohne eigene Domain: Website live auf GitHub Pages (martinicotra77-create.github.io/calmpass-website/website/), echte Adresse in canonical, Vorschaubild, sitemap.xml, robots.txt, llms.txt und Schema, kein noindex mehr (außer Danke, Sales-Pages, 404); Lighthouse mobil Home Leistung und SEO 100, Angebot überall 100; Firecrawl-Bot liest Home und Angebot vollständig; ohne Portrait entschieden, Testwoche „endet von allein“ bestätigt; „Sicher Reisen“ hat laut Auswärtigem Amt wirklich eine Checkliste; Kontakt-Mail überall hallocalmpass@gmail.com; Miro-Seite, Cockpit, Core Architecture und AGB mit der Live-Adresse","Website live","Website",true],
   ["Launch 11.12.2026 (Kurs W3 Tag 5): Impressum und Datenschutz aus dem Generator, Footer mit Prototyp-Hinweis, noindex bis zur Anschrift (Variante B), Cookie-Banner mit Ablehnen gleichwertig, GA4 erst nach Einwilligung (live getestet), eigene 404-Seite auch live, Search Console bestätigt und Sitemap eingereicht, Live-Abnahme (29 Seiten, 65 Links, Schema, Bot ohne JavaScript), PageSpeed mobil 100 (LCP 1,1 s), Rich Results Test: Organization und SoftwareApplication gültig, Kampagne nach Coach Mia im BRIEF","Launch-Checkliste Teil 3 bis auf Martinas Reste","Website",true],
  ]]
 ];
