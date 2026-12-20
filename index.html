@@ -602,13 +602,35 @@ flowchart LR
   </tbody></table></div>
  <p><b>Qualifizieren passiert automatisch:</b> Reiseziel und Datum zeigen, ob es eine Fernreise ist, wie viel Zeit bleibt und ob die Person zu A oder B gehört.</p>
  <p><b>Übergabepunkt:</b> Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und E-Mail eingibt und ihre Liste per Mail bekommt.</p>
- <p><b>Engpass:</b> vom Gratis-Check zum bezahlten Pass. Die Gratis-Liste löst das Dringendste schon („Das reicht mir“), und Mara soll zahlen, bevor sie den Änderungs-Alarm erlebt hat. <b>Kennzahl:</b> Anteil der Testwochen, die mit einem Pass enden; davor Anteil Gratis-Check → Testwoche. Davor liegt ein Reichweitenproblem (noch kein Verkehr im Upper Funnel). Daran arbeitet Part 3: Google über die Länderseiten, Instagram seit 20.12.2026.</p>`,
+ <p><b>Engpass:</b> vom Gratis-Check zum bezahlten Pass. Die Gratis-Liste löst das Dringendste schon („Das reicht mir“), und Mara soll zahlen, bevor sie den Änderungs-Alarm erlebt hat. <b>Kennzahl:</b> Anteil der Testwochen, die mit einem Pass enden; davor Anteil Gratis-Check → Testwoche. Davor liegt ein Reichweitenproblem (noch kein Verkehr im Upper Funnel). Daran arbeitet Part 3: Google über die Länderseiten, Instagram seit 20.12.2026.</p>
+ <h4>Teil 2 · Umsatz und Kennzahlen (20.12.2026, Vorschlag, alle Zahlen sind Annahmen)</h4>
+ <p><b>Umsatz pro bezahlter Reise:</b> Mix 60 % Pass (11,99 €), 25 % Pass Plus (19,99 €), 15 % Gruppen-Pass Plus (49,99 €) = ≈ 19,70 €. Dazu Partner-Pass bei 30 % der Pass- und Plus-Käufe (+ ≈ 1,30 €) = <b>≈ 21 €</b>. Nach App-Store-Gebühr (15 % im Small-Business-Programm) ≈ 17,80 €. Dazu Provisionen der 5 Partner ≈ 8 € (Basiswert der Marktrecherche, Spanne 5–12 €). <b>Zusammen ≈ 29 € pro Reise, nach Store-Gebühr ≈ 25,80 €</b> (vorher 18 € mit 10-€-Pass).</p>
+ <p><b>SOM Jahr 3 neu:</b> rund 17.400 Reisen × ≈ 29 € = <b>≈ 0,50 Mio. €</b> (vorher 0,31 Mio. €), nach Store-Gebühr ≈ 0,45 Mio. €.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Funnel-Stufe</th><th>Kennzahl</th><th>Zielwert (Annahme)</th><th>Start (Monat 1–3)</th><th>Jahr 3 pro Monat</th><th>Gemessen mit</th></tr></thead>
+  <tbody>
+   <tr><td><b>Upper</b></td><td>Besuche Länderseiten und Landingpages</td><td>–</td><td>20.000</td><td>290.000</td><td>GA4</td></tr>
+   <tr><td><b>Mid</b></td><td>Besuch → Gratis-Check (Lead)</td><td>5 %</td><td>1.000</td><td>14.500</td><td>GA4 <code>generate_lead</code>, HubSpot</td></tr>
+   <tr><td><b>Lower</b></td><td>Lead → Testwoche oder 48-Stunden-Test gestartet</td><td>40 %</td><td>400</td><td>5.800</td><td>App</td></tr>
+   <tr><td><b>Lower (Engpass)</b></td><td>Test → Pass gekauft</td><td>25 %</td><td>100</td><td>1.450</td><td>App, HubSpot-Deal</td></tr>
+   <tr><td><b>Loyalty</b></td><td>Upgrade auf Pass Plus · Partner-Link geklickt · nächste Reise</td><td>10 % · 30 % · 20 %</td><td colspan="2">Umsatz Start ≈ 2.900 €/Monat · Jahr 3 ≈ 42.000 €/Monat</td><td>App</td></tr>
+  </tbody></table></div>
+ <p><b>Was das heißt:</b> Gesamt 0,5 % der Besuche kaufen. Der größte Hebel ist der Engpass Test → Pass: 30 % statt 25 % bringen 20 % mehr Umsatz ohne einen Besuch mehr.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Phase</th><th>Zweifel (Kaufhürde)</th><th>Unsere Antwort (Vertrauen)</th></tr></thead>
+  <tbody>
+   <tr><td><b>Awareness</b></td><td>„Wer seid ihr überhaupt?“</td><td>Offizielle Quelle und Prüfdatum bei jedem Punkt, Über uns, Instagram mit Quelle im Post</td></tr>
+   <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos?“ · „Googeln ist gratis.“</td><td>Link zum Auswärtigen Amt bei jedem Punkt · Liste in 2 Minuten statt 34 Tabs</td></tr>
+   <tr><td><b>Decision</b></td><td>„Noch ein Abo?“ · „Lohnen sich 12 €?“ · Partner blockiert</td><td>Einmal zahlen, kein Abo · weniger als ein Reiseführer (18–29 €) · Partner-Pass 4,99 €</td></tr>
+   <tr><td><b>Decision (Tim)</b></td><td>„Reicht die Zeit überhaupt noch?“</td><td>Express-Modus mit Ampel, 48-Stunden-Test sofort</td></tr>
+   <tr><td><b>Retention</b></td><td>„Was macht ihr mit meinen Dokumenten?“ · „Werdet ihr für Links bezahlt?“</td><td>Datenschutz verständlich erklären (vor dem Start belegen) · Partner-Links immer als „Werbung“, Pflicht-Infos unabhängig</td></tr>
+  </tbody></table></div>`,
  vorgehen:`<ol><li>Länge und Mitentscheider:innen vorgeschlagen und von Martina freigegeben.</li><li>Jede Journey-Phase einer Sales-Cycle-, Funnel- und CRM-Stufe zugeordnet.</li><li>Zwei Übergabepunkte verglichen, Gratis-Check gewählt.</li><li>Engpass aus den Zweifeln der Personas abgeleitet, keine Benchmarks erfunden.</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1</li><li>Second Brain: notizen/calmpass-cockpit/2-sales-cycle-und-funnel.md</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Customer Journey von eben. Ordne jeder Phase eine Sales-Cycle-Stufe und eine Funnel-Stufe zu. Frag mich zuerst nach der Länge meines Sales Cycle.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Zielwerte pro Funnel-Stufe (Besuche → Gratis-Check → Testwoche → Pass) mit begründeten Annahmen festlegen, kommt mit Teil 2 „Umsatz und Kennzahlen“."},
+ next:"Teil 2 Umsatz und Kennzahlen als Vorschlag ergänzt (20.12.2026). Nach dem Start die Annahmen mit GA4, HubSpot und App-Daten prüfen."},
 
 {b:"p2",id:"m-ladder",name:"Product Ladder",status:"erste",
  guide:"Auf welchem Weg wird gekauft, womit verdienen wir Geld, und welcher erste Schritt öffnet die Tür?",
@@ -634,7 +656,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Wir bauen jetzt meine Product Ladder. Nutze mein Strategisches Fundament, meine Customer Journey und meinen Sales Cycle aus diesem Chat. Arbeite die Phasen der Reihe nach ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md, Teil B Angebot",
- next:"Feste Preise (20.12.2026): Pass 11,99 €, Pass Plus 19,99 €, Partner-Pass 4,99 €, Gruppen-Pass Plus 49,99 €. Cross-Sell mit 5 Partnern entschieden (20.12.2026). Vor dem echten Start: Versicherungs-Link rechtlich prüfen (Tippgeber nach § 34d GewO). Umsatz pro Reise neu rechnen in Teil 2."},
+ next:"Feste Preise (20.12.2026): Pass 11,99 €, Pass Plus 19,99 €, Partner-Pass 4,99 €, Gruppen-Pass Plus 49,99 €. Cross-Sell mit 5 Partnern entschieden (20.12.2026). Vor dem echten Start: Versicherungs-Link rechtlich prüfen (Tippgeber nach § 34d GewO). Umsatz pro Reise neu gerechnet (≈ 29 €, Sales Cycle und Funnel, Teil 2)."},
 
 {b:"p2",id:"m-map",name:"Kommerz-Map",status:"erste",
  guide:"Journey, Funnel und Product Ladder auf einer Seite, fertig für die Website.",
