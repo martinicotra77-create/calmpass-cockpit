@@ -558,13 +558,15 @@ flowchart LR
   end
   subgraph T["Tim · Last-Minute"]
     direction LR
-    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Reel „Einreise in 30 Sekunden“ oder Google nachts"] --> T2["Consideration: Länderseite Kenia, Express-Check"] --> T3["Decision: Testwoche, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
+    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Reel „Einreise in 30 Sekunden“ oder Google nachts"] --> T2["Consideration: Länderseite Kenia, Express-Check"] --> T3["Decision: 48-Stunden-Test, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
   end
   T5 -. "Story löst die nächste Person aus" .-> T0
   classDef luecke fill:#fdecea,stroke:#b42318,color:#000
-  class T2 luecke
+  classDef neu fill:#e6f4f1,stroke:#0f766e,color:#000
+  class T2 neu
 </pre></div>
- <p class="muted">Rot = größte Lücke: bei Tim der Express-Modus (Abflug in weniger als 3 Wochen). Maras Lücke ist seit 08.12.2026 geschlossen: Alle 15 Länderseiten, auch Japan, zeigen echte Angaben aus dem Auswärtigen Amt mit Quelle und Datum.</p>
+ <p class="muted">Beide Lücken sind geschlossen. Tim: Express-Modus entschieden am 20.12.2026 (siehe unten). Maras Lücke ist seit 08.12.2026 geschlossen: Alle 15 Länderseiten, auch Japan, zeigen echte Angaben aus dem Auswärtigen Amt mit Quelle und Datum.</p>
+ <p><b>Express-Modus (entschieden 20.12.2026):</b> Gilt bei Abflug in 6 Wochen oder weniger. Der Gratis-Check zeigt die Liste in drei Blöcken „Heute“, „Diese Woche“, „Vor dem Abflug“, jeder Punkt mit Bearbeitungszeit laut offizieller Stelle und Ampel „Reicht die Zeit?“ (grün: reicht, gelb: knapp, sofort starten, rot: reicht regulär nicht, dann der offizielle schnelle Weg, z. B. Expressreisepass beim Bürgeramt). Bei Abflug in weniger als 3 Wochen gibt es statt der Testwoche sofort einen <b>48-Stunden-Test</b> mit allem, danach Pass 11,99 €. Die 14-Tage-Regel gilt für alle anderen. In der App: tägliche Erinnerung, Fortschritt „Reisebereit x von y“, Tresor offline am Gate.</p>
  <div class="tbl"><table>
   <thead><tr><th>Phase</th><th>Mara: Frage im Kopf · Touchpoint</th><th>Tim: Frage im Kopf · Touchpoint</th></tr></thead>
   <tbody>
@@ -581,7 +583,7 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Persona und ihre Schmerzen, Wünsche und Zweifel aus dem Strategischen Fundament. Finde mit mir zuerst ihren Auslöser, dann bau die Journey in fünf Phasen. Frag mich Phase für Phase.“ Danach: „Mach das auch so für Tim, aber über Insta.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Express-Modus für Tim entscheiden (was der Gratis-Check bei weniger als 3 Wochen bis zum Abflug zeigt). Bewusst keine Interviews (Capstone-Rahmen), die Annahmen sind markiert."},
+ next:"Express-Modus entschieden (20.12.2026), im Prototyp noch zu bauen. Bewusst keine Interviews (Capstone-Rahmen), die Annahmen sind markiert."},
 
 {b:"p2",id:"m-sales",name:"Sales Cycle und Funnel",status:"erste",
  guide:"Wie lang ist unser Weg, wo wird aus Besucher:in ein Kontakt, und wo verlieren wir die meisten?",
@@ -622,17 +624,17 @@ flowchart LR
    <tr><td><b>Order Bump</b></td><td>Partner-Pass für die Begleitung</td><td>4,99 €</td><td>Decision</td><td>Lower</td><td>jetzt</td></tr>
    <tr><td><b>Upsell</b></td><td>Pass Plus (z. B. 14 Tage vor Abflug)</td><td>19,99 €</td><td>Decision, Retention</td><td>Lower, Loyalty</td><td>jetzt</td></tr>
    <tr><td><b>Flagship</b></td><td>Gruppen-Pass Plus, bis 6 Personen</td><td>49,99 €</td><td>Decision</td><td>Lower</td><td>jetzt</td></tr>
-   <tr><td><b>Cross-Sell</b></td><td>eSIM, Reiseversicherung über Partner-Links (Provisionen, als „Werbung“ gekennzeichnet)</td><td>offen</td><td>Retention</td><td>Loyalty</td><td>jetzt</td></tr>
+   <tr><td><b>Cross-Sell</b></td><td>5 Partner-Links, jeweils am passenden To-do: eSIM (Airalo) 1 Woche vor Abflug · Auslandskrankenversicherung (HanseMerkur) beim To-do „Versicherung prüfen“, neutral, ohne „empfohlen“ · Unterkunft (Booking.com), wenn ein Einreiseformular eine Adresse verlangt (z. B. TDAC, Visit Japan Web) · Mietwagen (CHECK24) beim To-do „Internationaler Führerschein“ · Aktivitäten (GetYourGuide) im Countdown und unterwegs. Höchstens ein Partner-Link pro To-do, nie im Pflicht-Teil, immer als „Werbung“ markiert</td><td>Provision 4–12 % (Booking 4 %, CHECK24 5,5 %, GetYourGuide 8 %, Airalo 10 %, HanseMerkur 12 %)</td><td>Retention</td><td>Loyalty</td><td>jetzt</td></tr>
    <tr><td><b>später</b></td><td>Instagram-DM, Jahres-Pass (ca. 49–69 €/Jahr), Freunde werben, Empfehlungen durch Partner</td><td>–</td><td>Awareness, Advocacy</td><td>Upper, Loyalty</td><td>später</td></tr>
   </tbody></table></div>
- <p><b>Door Opener:</b> 7 Tage alles testen, direkt oder zum Wunschtermin (Vorschlag: 8 Wochen vor Abflug), endet spätestens 14 Tage vor Abflug. Geprüft: in 5 Sekunden verstanden, kleine Hürde, führt zum Pass, wirkt nicht billig. Auf <code>/danke</code> steht das seit 07.12.2026 als zwei Karten („Jetzt starten“, „Wunschtermin wählen“), die Mail nach dem Gratis-Check folgt mit dem CRM.</p>
+ <p><b>Door Opener:</b> 7 Tage alles testen, direkt oder zum Wunschtermin (Vorschlag: 8 Wochen vor Abflug), endet spätestens 14 Tage vor Abflug. Bei Abflug in weniger als 3 Wochen stattdessen sofort ein 48-Stunden-Test (Express-Modus). Geprüft: in 5 Sekunden verstanden, kleine Hürde, führt zum Pass, wirkt nicht billig. Auf <code>/danke</code> steht das seit 07.12.2026 als zwei Karten („Jetzt starten“, „Wunschtermin wählen“), die Mail nach dem Gratis-Check folgt mit dem CRM.</p>
  <p><b>Warum zwei Pass-Stufen:</b> Für 10 € alles wirkt billiger, als Calmpass ist (ein Reiseführer kostet 18–29 €), und dann gibt es keine nächste Stufe mehr.</p>`,
  vorgehen:`<ol><li>Commercial Motion gewählt: App zuerst, Partner später.</li><li>Signature Offer zuerst: Martina fand ca. 10 € für alles zu wenig, deshalb Pass und Pass Plus. Der Pass enthält die KI-Agenten, die man wirklich braucht.</li><li>Stufen mit „jetzt, später, nicht nötig“ entschieden.</li><li>Drei Door Opener mit vier Fragen geprüft.</li><li>Preise nur als Spanne, gerechnet wird am Mittwoch.</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1</li><li>Value Proposition (1.3), Wettbewerbsanalyse (1.1, Reiseführer 18–29 €), Marktrecherche (1.1, Provisionen)</li><li>Second Brain: notizen/calmpass-cockpit/2-product-ladder.md</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Wir bauen jetzt meine Product Ladder. Nutze mein Strategisches Fundament, meine Customer Journey und meinen Sales Cycle aus diesem Chat. Arbeite die Phasen der Reihe nach ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md, Teil B Angebot",
- next:"Feste Preise festlegen (Pass, Pass Plus, Partner-Pass, Gruppen-Pass Plus) und Cross-Sell klären. Danach überall nachziehen: preise.mjs, /angebot, BRIEF, Value Proposition, Pitch."},
+ next:"Feste Preise (20.12.2026): Pass 11,99 €, Pass Plus 19,99 €, Partner-Pass 4,99 €, Gruppen-Pass Plus 49,99 €. Cross-Sell mit 5 Partnern entschieden (20.12.2026). Vor dem echten Start: Versicherungs-Link rechtlich prüfen (Tippgeber nach § 34d GewO). Umsatz pro Reise neu rechnen in Teil 2."},
 
 {b:"p2",id:"m-map",name:"Kommerz-Map",status:"erste",
  guide:"Journey, Funnel und Product Ladder auf einer Seite, fertig für die Website.",
@@ -642,7 +644,7 @@ flowchart LR
    <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“</td><td>Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM</td><td>Google → <code>/reiseziele/[land]</code> (Hauptweg für beide), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner</td><td>Länder-Check lesen</td><td>Besuche der Länderseiten</td></tr>
    <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“</td><td>Gratis-Check</td><td><code>/gratis-check</code>, <code>/lp/fruehplaner</code>, <code>/lp/last-minute</code>, <code>/angebot</code>, FAQ, Über uns</td><td>Liste anfordern</td><td>Leads (Gratis-Checks)</td></tr>
    <tr><td><b>Decision</b></td><td>„Lohnen sich 12 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“</td><td>Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus</td><td><code>/danke</code>, Mail-Strecke A/B, Preise auf <code>/angebot</code>, Kasse in der App</td><td>Testwoche starten → Pass kaufen</td><td>Check → Testwoche · Testwoche → Pass (Engpass)</td></tr>
-   <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“</td><td>Pass im Einsatz · Upsell Pass Plus · Cross-Sell eSIM, Versicherung</td><td>Push und Mail aus der App, Dokumenten-Tresor</td><td>Erstes To-do erledigt, Upgrade</td><td>Aktivierung (erstes To-do in 7 Tagen), Anteil Upgrades</td></tr>
+   <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“</td><td>Pass im Einsatz · Upsell Pass Plus · Cross-Sell über 5 Partner (eSIM, Versicherung, Unterkunft, Mietwagen, Aktivitäten)</td><td>Push und Mail aus der App, Dokumenten-Tresor</td><td>Erstes To-do erledigt, Upgrade</td><td>Aktivierung (erstes To-do in 7 Tagen), Anteil Upgrades</td></tr>
    <tr><td><b>Advocacy</b></td><td>„Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“</td><td>später: Freunde werben, Story-Vorlage, Jahres-Pass, Partner</td><td>Rückblick-Mail, Story-Vorlage, Bewertung</td><td>Empfehlen, Pass für die nächste Reise</td><td>Empfehlungen, Wiederkäufe</td></tr>
   </tbody></table></div>
  <p><b>Point of Sale:</b> Die Website ist der Point of Sale für den Kontakt (Gratis-Check), die App ist die Kasse (Testwoche, dann Pass).</p>
