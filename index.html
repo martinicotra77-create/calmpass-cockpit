@@ -178,7 +178,7 @@ tr.me td{font-weight:700}
   <div class="later-row">
     <div>1.4 Branding: Version 4 fertig (02.12.2026), auch in Notion</div>
     <div>Part 2: Teil 1 als erste Version (07.12.2026): Journey, Sales Cycle, Product Ladder, Kommerz-Map, dazu Lauffeuer (08.12.2026). Teil 2 (Umsatz, Kennzahlen) nächsten Montag</div>
-    <div>Part 3: Woche 4 als erste Version (14.–16.12.2026): Netz und Kanäle, Instagram-Kanal, Content-System mit 30-Tage-Plan. Konto anlegen und Posten folgen (Fr 18.12.)</div>
+    <div>Part 3: Woche 4 komplett als erste Version (14.–20.12.2026): Netz und Kanäle, Instagram-Kanal, Content-System mit Januar-Plan, Social-CD und Vorlagen, Social-Logbuch „Instagram-Journey“. Erster Post Di 22.12.2026</div>
   </div>
   <div class="legend">
     <span><i class="disc s-offen"></i>Offen</span>
@@ -275,6 +275,9 @@ tr.me td{font-weight:700}
       <tr><td>Claude Code + Node-Skripte</td><td>Mindmap als SVG, Redaktionsplan als CSV mit automatischer Prüfung (Mix, Hook-Länge, Hashtags), Bio-Zeichen zählen</td><td>Part 3</td><td>Kostenlos. Eine Datenquelle für Markdown und CSV, nichts doppelt pflegen</td></tr>
       <tr><td>Firecrawl (Suche)</td><td>Vorbild-Accounts und Followerzahlen aus öffentlichen Suchtreffern</td><td>Part 3 · Vorbilder-Radar</td><td>Instagram selbst nicht automatisch auslesen (Nutzungsbedingungen), Reel-Aufrufe per Screenshot</td></tr>
       <tr><td>Edge headless</td><td>Profilbild 1080 × 1080 aus den Logo-SVGs, Kontrolle der Mindmap</td><td>Part 3 · Profil</td><td>Kostenlos, kein Canva nötig für das Profilbild</td></tr>
+      <tr><td>Chrome headless + eigene Vorlage</td><td>Carousels, Reel-Cover, Stories, Highlight-Cover als PNG aus <code>post.json</code> (<code>_vorlagen/carousel/render.mjs</code>)</td><td>Part 3 · Gesicht</td><td>Kostenlos, Texte wörtlich aus dem Plan, Design aus SOCIAL-CD.md, in Sekunden neu gerendert</td></tr>
+      <tr><td>FFmpeg (ffmpeg-static) · yt-dlp</td><td>Reel aus Carousel-Folien (Express A) · Referenz-Reels laden</td><td>Part 3 · Reel</td><td>Kostenlos, ohne winget über npm bzw. GitHub installiert in <code>tools/media</code></td></tr>
+      <tr><td>Playwright</td><td>Handy-Screens der Live-Website für Screen-Folien und Stories</td><td>Part 3 · Gesicht</td><td>Echte Screens statt KI-Bilder, kein KI-Label nötig</td></tr>
       <tr><td colspan="4"><b>Werkzeug-Stack Website (Woche 3, Stand 10.12.2026)</b></td></tr>
       <tr><td>Skills: frontend-design, UI UX Pro Max, Taste, Design-Plugin</td><td>DESIGN.md, Bausteine, Kontrast, gegen KI-Look</td><td>Website · Design</td><td>Kostenlos. Halten den Look 2.0 einheitlich</td></tr>
       <tr><td>Nano Banana, Pexels, Unsplash</td><td>KI-Bilder (Welle 1 und 2), Länder-Clips, Fotos</td><td>Website · Bild und Motion</td><td>Kostenlos. Leitbild-Prompt als Vorlage für alle Bilder</td></tr>
@@ -722,7 +725,7 @@ flowchart LR
   <tr><td><b>@-Name · Kontoart</b></td><td>@calmpass.app (vorher prüfen, ob @calmpass frei ist) · Business, Kategorie App-Seite</td></tr>
   <tr><td><b>Name-Feld</b></td><td>Calmpass | Einreise &amp; Visum</td></tr>
   <tr><td><b>Bio (128 Zeichen)</b></td><td>Einreisebestimmungen für deine Fernreise, nach Frist sortiert.<br>Mit offizieller Quelle · Prototyp (Bootcamp)<br>Deine Liste gratis ↓</td></tr>
-  <tr><td><b>Links mit UTM</b></td><td>/gratis-check · /reiseziele · /welcher-typ (utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=start) · Impressum</td></tr>
+  <tr><td><b>Links</b></td><td>/gratis-check · /reiseziele · /welcher-typ · Impressum als TinyURL-Kurzlinks (seit 20.12.2026: die langen UTM-Links passten nicht ins Linkfeld; GA4 zählt Instagram als Referral, UTM bleibt für Story und DM)</td></tr>
   <tr><td><b>Highlights</b></td><td>Start hier · Länder · So geht's · Quellen · FAQ</td></tr>
   <tr><td><b>Profilbild</b></td><td><img src="social-media/profilbild.png" alt="Profilbild: Bildmarke in Off-White auf Navy" style="width:72px;border-radius:50%;vertical-align:middle"> Bildmarke auf Navy</td></tr>
  </tbody></table></div>
@@ -733,8 +736,8 @@ flowchart LR
  quellen:`<ul><li>Leitfaden „Der Kanal“, Anleitung „Prototyp-Account“, Zutaten-Check, Folien Woche 4, Tag 2</li><li>Instagram-Profile in Suchtreffern, wunderstudios.com (Reise-Creator 2026)</li></ul>`,
  tools:"Claude Code, Firecrawl (Suche), Node (Zeichen zählen), Edge headless (Profilbild 1080 × 1080)",
  prompts:`<p>Kurs-Prompts Schritt 1–5 („W4 Instagram Kanal“), in einem Durchgang abgearbeitet</p>`,
- wo:"social-media/INSTAGRAM.md (Version 1.1, Abschnitte 0–4) · social-media/profilbild.png",
- next:"Martina: Konto anlegen und Profil eintragen (Anleitung Teil A–F), @-Name prüfen, 6 Vorbilder-Screenshots für View-Ratio und Outlier-Faktor, Hashtags prüfen, Fremden-Test. Noch nichts posten."},
+ wo:"social-media/INSTAGRAM.md (Version 1.3, Abschnitte 0–4) · social-media/profilbild.png",
+ next:"Martina: Konto fertig anlegen (seit 20.12. in Arbeit), @-Name an Claude, 6 Vorbilder-Screenshots für View-Ratio und Outlier-Faktor, Hashtags prüfen, Fremden-Test. Erster Post Di 22.12."},
 
 {b:"p3",id:"m-content",name:"Content-System",status:"erste",
  guide:"Säulen aus den Barrieren, eine Stimme, die nach uns klingt, Formate und Raster, ein Bogen über 30 Tage. Die erste Woche ist fertig getextet.",
@@ -747,13 +750,45 @@ flowchart LR
    <tr><td><b>Reisefieber</b></td><td>Ich kenne euch noch nicht</td><td>Mitmachen, Bleiben</td><td>frei</td><td>15 %</td></tr>
   </tbody></table></div>
  <p><b>Stimme:</b> Hybrid (Calmpass „wir“, Martina „ich“ für die Geschichte), entspannt, smart, verlässlich, Sichtbarkeits-Stufe 2 (Stimme über Bildern und Screens). VOICE.md 1.0 aus den Website-Texten, Sprachmemos folgen.</p>
- <p><b>Redaktionsplan 18.12.2026–16.01.2027:</b> 18 Feed-Posts (8 Reels), 4 pro Woche, Launch am 18.12. mit 3 fixierten Posts (Wer wir sind · Was wir anbieten · Warum wir). Bogen: Problem (PAS) → So geht es besser (AIDA) → Mach mit (Neujahr) → Dein Danach (BAB). <b>Woche 1 (6 Posts) fertig getextet</b>, mit Reel-Skripten, Folien, Captions, Alt-Texten und Story-Sequenz.</p>`,
+ <p><b>Redaktionsplan v2.0 (20.12.2026), 22.12.2026–29.01.2027:</b> 17 Feed-Posts, 4 pro Woche (So Serie, Di, Do, Fr). Erster Post Di 22.12. „Warum wir“, Heiligabend geplant, Januar 5.–29.1. mit 15 Posts (7 Reels). Bogen nach Kurs: Problem + Freebie (PAS) → Wissen (AIDA) → Mitmachen → Angebot (BAB), nur 2 von 15 Posts verkaufen. 3 Pins: Wer wir sind · Was wir anbieten · Warum wir. <b>Erste Posting-Woche fertig getextet</b>, 4 Carousels schon gestaltet.</p>`,
  vorgehen:`<ol><li>Säulen = Barriere + Botschaft + Job, Mix 40/30/15/15.</li><li>VOICE.md aus Martinas freigegebenen Texten (Über uns, Home, Sales-Pages) und den Text-Regeln aus BRIEF.md 4.</li><li>Format-Set, Serie, Wissens-Raster, erste Reihe.</li><li>Plan per Skript als Markdown und CSV, Mix, Formeln, Hook-Länge und Hashtags automatisch geprüft.</li><li>Woche 1 nach Stückliste, Stimm-Check, Fakten aus den Länderangaben (Auswärtiges Amt).</li></ol>`,
  quellen:`<ul><li>Leitfaden „Die Stimme“, Branchen-Guide, Spickzettel Hooks und Captions, Folien Woche 4, Tag 3</li><li>capstone-website/src/data/laender-angaben.mjs (Auswärtiges Amt, abgerufen 08.12.2026)</li></ul>`,
  tools:"Claude Code, Node (Plan als CSV mit Prüfung)",
  prompts:`<p>Kurs-Prompts Schritt 1–6 („W4 Instagram Stimme“), in einem Durchgang abgearbeitet</p>`,
- wo:"social-media/INSTAGRAM.md (Abschnitt 5) · VOICE.md · redaktionsplan.md / .csv · woche1-texte.md",
- next:"Martina: Woche 1 laut lesen, 2–3 Sprachmemos → VOICE.md 1.1, Peer Review. Do: Instagram-CD und Vorlagen in Canva, Voice Studio. Fr 18.12.: Reels drehen, erste 3 Posts live."}
+ wo:"social-media/INSTAGRAM.md (Abschnitt 5) · VOICE.md · redaktionsplan.md / .csv (v2.0) · woche1-texte.md (v1.1)",
+ next:"Martina: Texte laut lesen, 2–3 Sprachmemos → VOICE.md 1.1, Peer Review. Claude: Posts 12.–29.1. ausformulieren und gestalten (Werkstatt-Tag 5.1.)."},
+
+{b:"p3",id:"m-igjourney",name:"Instagram-Journey (Social-Logbuch)",status:"erste",
+ guide:"Gesicht und Live: Social-CD, Vorlagen, fertige Posts, erster Post. Das Logbuch zeigt, wo der Kanal gestartet ist und wo er steht. Im Januar kommt jeden Freitag ein Kapitel mit Zahlen dazu, in Woche 8 wird daraus die Case Study.",
+ ergebnis:`<p><b>0 · Roter Faden:</b> Fundament (Mara und Tim, Barrieren Brauche ich nicht · Glaube ich nicht · Verstehe ich nicht) › Netz (Instagram = Hauptkanal 2, Website = Point of Sale) › Kanal (@calmpass.app, Profil als Mini-Landingpage, Linkziel Gratis-Check) › Stimme (4 Säulen, VOICE.md, Januar-Plan) › Gesicht (SOCIAL-CD.md, Vorlagen) › Live (erster Post 22.12.). Kampagne je Leiterstufe: Einstieg „Was brauche ich für …?“ · Vertrauen „Quelle statt Forum“ · Kern „Abflug in X Wochen“ (offen) · Bindung „Ohne Panik am Gate“ (offen).</p>
+ <p><b>1 · Start:</b> Profil vom Dienstag (Name-Feld „Calmpass | Einreise &amp; Visum“, Bio 128 Zeichen, Kurzlinks), Vorbilder-Radar mit 6 Accounts, erster Gedanke: Keiner zeigt auf Deutsch, was bis wann für ein Land zu tun ist. Konto seit 20.12. in Arbeit.</p>
+ <p><b>2 · Stimme:</b> Säulen Einreise in 30 Sekunden · Quelle statt Forum · Was wann dran ist · Reisefieber. Kern aus VOICE.md: entspannt, smart, verlässlich, „Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.“ Die 3 besten Hooks: „Stimmt deine Einreise-Info noch?“ · „Der Personalausweis reicht nicht. Und dein Reisepass?“ · „Thailand im Winter? Seit September gilt etwas Neues.“</p>
+ <p><b>3 · Gesicht (SOCIAL-CD.md):</b> Navy <code>#0E2F4E</code> und Off-White <code>#F7F7F5</code> als Grund, Akzent Petrol <code>#1F6B70</code> bzw. Aqua <code>#85CED1</code> nur für ein kursives Wort · Hook Instrument Serif 108 px, Text Lexend 38 px · 4:5 · Covers: Serie „Quelle statt Forum“ hell, alles andere Navy. Referenzen: offen (3 Reels, 3 Carousels fehlen).</p>
+ <p><img src="social-media/logbuch/highlights.png" alt="Fünf Highlight-Cover: Bildmarke, Länder, So geht's, Quellen, FAQ" style="width:100%;max-width:520px"></p>
+ <p><b>4 · Versuche:</b> 4 Carousels als PNG (Warum wir, Flugticket unterm Baum, Reisepass, Gratis-Check), 1 Reel aus Carousel (Express A, FFmpeg), 2 Reel-Cover, 3 Stories, 5 Highlight-Cover. Erster Versuch: alle Covers Navy, das Raster wirkte wie eine Fläche.</p>
+ <p><img src="social-media/logbuch/carousel-warum-wir.png" alt="Die sieben Folien des Carousels Warum wir" style="width:100%;border-radius:8px"></p>
+ <p><b>5 · Ideen-Parkplatz:</b> Fotos aus dem Website-Bildset als Hintergrund (sind KI-Bilder, bräuchten KI-Label, darum erst eigene Fotos) · Launch mit 3 Posts am selben Tag (zu viel ohne Stimme und Fotos, jetzt verteilt auf 22.12., 5.1., 8.1.) · lange UTM-Links in der Bio (passten nicht ins Feld, jetzt Kurzlinks) · Avatar oder geklonte Stimme (erst eigene Stimme testen) · Indien als Serie Teil 4 (Februar).</p>
+ <p><b>6 · Vorher / Nachher:</b> vorher ein Raster nur in Navy, nachher wechseln Navy- und helle Covers (Serie „Quelle statt Forum“ hell), wie im Wissens-Raster geplant.</p>
+ <p><img src="social-media/logbuch/profilraster.png" alt="Profilraster-Vorschau mit sechs Covers im 3:4-Ausschnitt" style="width:100%;max-width:460px;border-radius:8px"></p>
+ <div class="tbl"><table>
+  <thead><tr><th>7 · Live</th><th>Post 1 · Di 22.12.2026</th><th>Post 2 · Do 24.12.2026</th></tr></thead>
+  <tbody>
+   <tr><td><b>Format · Pin</b></td><td>Carousel (7) · Pin „Warum wir“</td><td>Carousel (5) · geplant</td></tr>
+   <tr><td><b>Funnel · Job</b></td><td>Middle · Vertrauen</td><td>Upper · Gefunden werden</td></tr>
+   <tr><td><b>Säule · Formel</b></td><td>Quelle statt Forum · PAS</td><td>Was wann dran ist · frei</td></tr>
+   <tr><td><b>Neuro-Hebel</b></td><td>Neugier, offene Frage (offen: Name aus der Mittwochs-Liste)</td><td>Humor, Anlass (offen)</td></tr>
+   <tr><td><b>Hook</b></td><td>Stimmt deine Einreise-Info noch?</td><td>Flugticket unterm Baum? Erst mal den Reisepass.</td></tr>
+   <tr><td><b>Layout · CTA</b></td><td>helles Cover, Wissens-Carousel · „Speicher dir die drei Fragen.“</td><td>Navy-Cover · „Schick's der Person, die dir das Ticket geschenkt hat.“</td></tr>
+   <tr><td><b>Ziel-Signal · Linkziel</b></td><td>Saves · Profil</td><td>Sends · Gratis-Check (Bio-Link 1)</td></tr>
+   <tr><td><b>Nullmessung · Link · Learning</b></td><td>offen (nach dem Posten)</td><td>offen</td></tr>
+  </tbody></table></div>
+ <p><b>Prüfung:</b> Post 1 ist Middle Funnel, die Faustregel sagt für den ersten Post Upper. Bewusst so, weil er als Pin „Warum wir“ dauerhaft oben steht. Upper Funnel kommt mit Post 2 und der Serie ab 10.1. Formel und CTA passen zum Job.</p>`,
+ vorgehen:`<ol><li>Kurs-Material Tag 4 und 5 gelesen (Leitfäden, Zutatenlisten, Post-Pass, Anleitung Posten), Januar-Plan nach dem Handout „Content bis zum Pitch“ neu gebaut.</li><li>SOCIAL-CD.md aus DESIGN.md und Branding v4.1 abgeleitet, Farben und Schriften unverändert.</li><li>Produktionsordner mit CLAUDE.md, Carousel-Vorlage als HTML, per Chrome zu PNG gerendert (Pro-Weg), Screens der Live-Website mit Playwright.</li><li>Reel aus Carousel mit FFmpeg, Skripte, Shotlists und Teleprompter für die Reels mit Martinas Stimme, Post-Pass für Post 1.</li></ol>`,
+ quellen:`<ul><li>Leitfaden „Das Gesicht“, Zutatenlisten Carousel und Reel (17.12.2026), Leitfaden „Live“, Post-Pass, Anleitung „Posten auf Instagram“ (18.12.2026), Folien Woche 4, Tag 4 und 5</li><li>DESIGN.md v2.13, Branding v4.1, Länderangaben Auswärtiges Amt (abgerufen 08.12.2026)</li></ul>`,
+ tools:"Claude Code, Chrome headless (HTML → PNG), Playwright (Website-Screens), FFmpeg (ffmpeg-static), sharp (Vorschauen), yt-dlp (für Referenzen bereit), TinyURL (Kurzlinks), eigene Skills referenz-analyse und mein-reel",
+ prompts:`<p>„ok, mach alles was kannst du erledigen“ (Tag 4 und 5 in einem Durchgang, Martina legt parallel das Konto an)</p>`,
+ wo:"social-media/SOCIAL-CD.md · CLAUDE.md · _vorlagen/ (carousel/render.mjs, story, highlights) · woche-1/ (fertige Posts, Post-Pass) · logbuch/ · .claude/skills/",
+ next:"Martina: Konto fertig, Post 1 am 22.12. posten und pinnen, Stories, Nullmessung, Screenshot und Learning → Kapitel 7. Post 2 für 24.12. einplanen. Bis 5.1.: Referenzen, Sprachmemos, Reels sprechen."}
 ];
 
 /* ---------- Render ---------- */
