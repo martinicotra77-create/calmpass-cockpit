@@ -558,21 +558,21 @@ flowchart LR
   end
   subgraph T["Tim · Last-Minute"]
     direction LR
-    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Google „kenia einreise“ nachts"] --> T2["Consideration: Länderseite Kenia, Express-Check"] --> T3["Decision: Testwoche, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
+    T0(["Auslöser: Antwort auf seine Story"]) --> T1["Awareness: Reel „Einreise in 30 Sekunden“ oder Google nachts"] --> T2["Consideration: Länderseite Kenia, Express-Check"] --> T3["Decision: Testwoche, Pass"] --> T4["Retention: Express-Erinnerung, Tresor offline"] --> T5["Advocacy: Story-Vorlage"]
   end
   T5 -. "Story löst die nächste Person aus" .-> T0
   classDef luecke fill:#fdecea,stroke:#b42318,color:#000
-  class M2,T2 luecke
+  class T2 luecke
 </pre></div>
- <p class="muted">Rot = größte Lücke: bei Mara echte, geprüfte Japan-Angaben als Beweis, bei Tim der Express-Modus mit echten Kenia-Angaben.</p>
+ <p class="muted">Rot = größte Lücke: bei Tim der Express-Modus (Abflug in weniger als 3 Wochen). Maras Lücke ist seit 08.12.2026 geschlossen: Alle 15 Länderseiten, auch Japan, zeigen echte Angaben aus dem Auswärtigen Amt mit Quelle und Datum.</p>
  <div class="tbl"><table>
   <thead><tr><th>Phase</th><th>Mara: Frage im Kopf · Touchpoint</th><th>Tim: Frage im Kopf · Touchpoint</th></tr></thead>
   <tbody>
-   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · Google „einreise japan“ → Länderseite (später Instagram)</td><td>„Visum? Impfungen? Reicht die Zeit?“ · Google „kenia einreise“ um 23 Uhr → Länderseite (später Reel und DM)</td></tr>
+   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · Google „einreise japan“ → Länderseite · Instagram @hallocalmpass (Carousels „Quelle statt Forum“, seit 20.12.2026)</td><td>„Visum? Impfungen? Reicht die Zeit?“ · Reel „Einreise in 30 Sekunden“ → Bio-Link „Gratisliste“ · oder Google „kenia einreise“ um 23 Uhr → Länderseite</td></tr>
    <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · <code>/reiseziele/japan</code>, Gratis-Check, <code>/lp/fruehplaner</code>, Über uns, FAQ</td><td>„Googeln ist gratis.“ · <code>/reiseziele/kenia</code>, <code>/lp/last-minute</code>, Gratis-Check im Express-Modus</td></tr>
    <tr><td><b>Decision</b></td><td>„Lohnen sich 10 € für eine Reise in 9 Monaten?“ · Testwoche nach Wahl, Preise auf <code>/angebot</code></td><td>„Reicht nicht die Gratis-Liste?“ · 7 Tage testen, Erinnerung 14 Tage vor Abflug</td></tr>
    <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · Push und Mail, Dokumenten-Tresor</td><td>„Hab ich am Gate wirklich alles?“ · tägliche Express-Erinnerung, Tresor offline</td></tr>
-   <tr><td><b>Advocacy</b></td><td>„Die, die alles im Griff hat.“ · Rückblick-Mail mit Empfehlung</td><td>„Ohne Panik am Gate ✓“ · Story-Vorlage @calmpass</td></tr>
+   <tr><td><b>Advocacy</b></td><td>„Die, die alles im Griff hat.“ · Rückblick-Mail mit Empfehlung</td><td>„Ohne Panik am Gate ✓“ · Story-Vorlage, markiert @hallocalmpass</td></tr>
   </tbody></table></div>
  <h4>Challenge: Wo verkaufen wir zu früh?</h4>
  <ul><li><b>Mara:</b> Kaufmoment nach 7 Testtagen, obwohl die Reise erst in 9 Monaten ist. Gelöst durch den Door Opener „Testwoche nach Wahl“.</li><li><b>Tim:</b> Auf Länderseite und Landingpage steht nur der Gratis-Check, kein Pass.</li><li><b>Home-Hero und Landingpages:</b> nur Länder-Check und Gratis-Check, kein Preis.</li></ul>`,
@@ -581,13 +581,14 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Persona und ihre Schmerzen, Wünsche und Zweifel aus dem Strategischen Fundament. Finde mit mir zuerst ihren Auslöser, dann bau die Journey in fünf Phasen. Frag mich Phase für Phase.“ Danach: „Mach das auch so für Tim, aber über Insta.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Lücken schließen: Express-Modus, Instagram seit 16.12.2026 als Hauptkanal 2 in Part 3 (die Länderseiten haben seit 08.12.2026 echte Angaben). Vorher 5 Leute fragen, wo sie nach Einreise-Infos suchen."},
+ next:"Express-Modus für Tim entscheiden (was der Gratis-Check bei weniger als 3 Wochen bis zum Abflug zeigt). Bewusst keine Interviews (Capstone-Rahmen), die Annahmen sind markiert."},
 
 {b:"p2",id:"m-sales",name:"Sales Cycle und Funnel",status:"erste",
  guide:"Wie lang ist unser Weg, wo wird aus Besucher:in ein Kontakt, und wo verlieren wir die meisten?",
  ergebnis:`<p><b>Länge:</b> Mara überlegter Kauf (Tage bis Wochen) · Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen).</p>
  <p><b>Wer entscheidet mit:</b> Maras Partner reist mit, entscheidet mit und kann blockieren („Wir haben doch die Excel-Liste“), deshalb der Partner-Pass als Order Bump. Tim entscheidet und zahlt allein. Bei Gruppen zahlt eine Person den Gruppen-Pass Plus, die anderen müssen mitmachen.</p>
- <p><b>Kanäle (entschieden 07.12.2026):</b> Hauptweg für Mara und Tim ist Google → Länderseite (gesucht wird pro Land). Instagram war Zweitweg und ist seit Part 3 (16.12.2026) Hauptkanal 2, Partner später, der Sticker ist gestrichen. Vor Part 3: 5 Leute aus der Zielgruppe fragen, wo sie nach Einreise-Infos suchen.</p>
+ <p><b>Kanäle (entschieden 07.12.2026):</b> Hauptweg für Mara und Tim ist Google → Länderseite (gesucht wird pro Land). Instagram ist seit Part 3 Hauptkanal 2 und seit 20.12.2026 live (@hallocalmpass, Bio-Link zum Gratis-Check). Partner kommen später, der Sticker ist gestrichen.</p>
+ <p><b>Gemessen wird</b> seit 11.12.2026: GA4 zählt Besuche und <code>generate_lead</code> auf <code>/danke</code>, HubSpot zählt Kontakte aus dem Gratis-Check und legt einen Deal an, sobald eine Testwoche gebucht ist. Instagram kommt über Bio-Link (in GA4 als Referral) und Story-Links mit UTM dazu.</p>
  <div class="tbl"><table>
   <thead><tr><th>Journey</th><th>Sales Cycle</th><th>Funnel</th><th>CRM-Stufe</th></tr></thead>
   <tbody>
@@ -599,13 +600,13 @@ flowchart LR
   </tbody></table></div>
  <p><b>Qualifizieren passiert automatisch:</b> Reiseziel und Datum zeigen, ob es eine Fernreise ist, wie viel Zeit bleibt und ob die Person zu A oder B gehört.</p>
  <p><b>Übergabepunkt:</b> Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und E-Mail eingibt und ihre Liste per Mail bekommt.</p>
- <p><b>Engpass:</b> vom Gratis-Check zum bezahlten Pass. Die Gratis-Liste löst das Dringendste schon („Das reicht mir“), und Mara soll zahlen, bevor sie den Änderungs-Alarm erlebt hat. <b>Kennzahl:</b> Anteil der Testwochen, die mit einem Pass enden; davor Anteil Gratis-Check → Testwoche. Davor liegt ein Reichweitenproblem (noch kein Verkehr im Upper Funnel), das kommt in Part 3.</p>`,
+ <p><b>Engpass:</b> vom Gratis-Check zum bezahlten Pass. Die Gratis-Liste löst das Dringendste schon („Das reicht mir“), und Mara soll zahlen, bevor sie den Änderungs-Alarm erlebt hat. <b>Kennzahl:</b> Anteil der Testwochen, die mit einem Pass enden; davor Anteil Gratis-Check → Testwoche. Davor liegt ein Reichweitenproblem (noch kein Verkehr im Upper Funnel). Daran arbeitet Part 3: Google über die Länderseiten, Instagram seit 20.12.2026.</p>`,
  vorgehen:`<ol><li>Länge und Mitentscheider:innen vorgeschlagen und von Martina freigegeben.</li><li>Jede Journey-Phase einer Sales-Cycle-, Funnel- und CRM-Stufe zugeordnet.</li><li>Zwei Übergabepunkte verglichen, Gratis-Check gewählt.</li><li>Engpass aus den Zweifeln der Personas abgeleitet, keine Benchmarks erfunden.</li></ol>`,
  quellen:`<ul><li>Leitfaden und Deck Woche 3 Tag 1</li><li>Second Brain: notizen/calmpass-cockpit/2-sales-cycle-und-funnel.md</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Nimm meine Customer Journey von eben. Ordne jeder Phase eine Sales-Cycle-Stufe und eine Funnel-Stufe zu. Frag mich zuerst nach der Länge meines Sales Cycle.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit",
- next:"Seit 09.12.2026: Gratis-Check und Kontakt senden an HubSpot, Pipeline „Calmpass“ mit 5 Phasen, ein Deal entsteht erst mit der gebuchten Testwoche (BRIEF.md „Conversion“). Seit 10.12.2026 zwei Sales-Pages (Last-Minute, Frühplaner) mit Test-Deal „Sales-Page · Last-Minute“."},
+ next:"Zielwerte pro Funnel-Stufe (Besuche → Gratis-Check → Testwoche → Pass) mit begründeten Annahmen festlegen, kommt mit Teil 2 „Umsatz und Kennzahlen“."},
 
 {b:"p2",id:"m-ladder",name:"Product Ladder",status:"erste",
  guide:"Auf welchem Weg wird gekauft, womit verdienen wir Geld, und welcher erste Schritt öffnet die Tür?",
@@ -631,26 +632,27 @@ flowchart LR
  tools:"Claude Code",
  prompts:`<p>„Wir bauen jetzt meine Product Ladder. Nutze mein Strategisches Fundament, meine Customer Journey und meinen Sales Cycle aus diesem Chat. Arbeite die Phasen der Reihe nach ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md, Teil B Angebot",
- next:"Mittwoch: Preise rechnen, danach ca. 10 € und Gruppen-Pass ca. 20 € überall nachziehen (Website, Pitch, Value Proposition, Marktrecherche)."},
+ next:"Feste Preise festlegen (Pass, Pass Plus, Partner-Pass, Gruppen-Pass Plus) und Cross-Sell klären. Danach überall nachziehen: preise.mjs, /angebot, BRIEF, Value Proposition, Pitch."},
 
 {b:"p2",id:"m-map",name:"Kommerz-Map",status:"erste",
  guide:"Journey, Funnel und Product Ladder auf einer Seite, fertig für die Website.",
  ergebnis:`<div class="tbl"><table>
   <thead><tr><th>Phase</th><th>Frage im Kopf (Mara · Tim)</th><th>Angebot</th><th>Touchpoint / Seite</th><th>Nächster Schritt</th><th>Funnel-KPI</th></tr></thead>
   <tbody>
-   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“</td><td>Länder-Check (offen, gratis) · später Instagram-DM</td><td>Google → <code>/reiseziele/[land]</code> (Hauptweg für beide), Home-Hero · später Instagram, Partner</td><td>Länder-Check lesen</td><td>Besuche der Länderseiten</td></tr>
+   <tr><td><b>Awareness</b></td><td>„Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“</td><td>Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM</td><td>Google → <code>/reiseziele/[land]</code> (Hauptweg für beide), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner</td><td>Länder-Check lesen</td><td>Besuche der Länderseiten</td></tr>
    <tr><td><b>Consideration</b></td><td>„Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“</td><td>Gratis-Check</td><td><code>/gratis-check</code>, <code>/lp/fruehplaner</code>, <code>/lp/last-minute</code>, <code>/angebot</code>, FAQ, Über uns</td><td>Liste anfordern</td><td>Leads (Gratis-Checks)</td></tr>
    <tr><td><b>Decision</b></td><td>„Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“</td><td>Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus</td><td><code>/danke</code>, Mail-Strecke A/B, Preise auf <code>/angebot</code>, Kasse in der App</td><td>Testwoche starten → Pass kaufen</td><td>Check → Testwoche · Testwoche → Pass (Engpass)</td></tr>
    <tr><td><b>Retention</b></td><td>„Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“</td><td>Pass im Einsatz · Upsell Pass Plus · Cross-Sell eSIM, Versicherung</td><td>Push und Mail aus der App, Dokumenten-Tresor</td><td>Erstes To-do erledigt, Upgrade</td><td>Aktivierung (erstes To-do in 7 Tagen), Anteil Upgrades</td></tr>
    <tr><td><b>Advocacy</b></td><td>„Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“</td><td>später: Freunde werben, Story-Vorlage, Jahres-Pass, Partner</td><td>Rückblick-Mail, Story-Vorlage, Bewertung</td><td>Empfehlen, Pass für die nächste Reise</td><td>Empfehlungen, Wiederkäufe</td></tr>
   </tbody></table></div>
- <p><b>Fließt diese Woche in die Website:</b> Mittwoch Preise, Formular und CRM-Stufen · Donnerstag Sales-Page mit einem CTA (Gratis-Check) · Freitag Analytics misst den Funnel.</p>`,
+ <p><b>Point of Sale:</b> Die Website ist der Point of Sale für den Kontakt (Gratis-Check), die App ist die Kasse (Testwoche, dann Pass).</p>
+ <p><b>Auf der Website umgesetzt (07.–11.12.2026):</b> Preiskarten mit „ca.“ auf <code>/angebot</code>, Gratis-Check und Kontakt senden an HubSpot, Testwoche-Termin auf <code>/danke</code>, Sales-Pages <code>/lp/last-minute</code> und <code>/lp/fruehplaner</code> mit einem CTA, GA4 misst <code>generate_lead</code>.</p>`,
  vorgehen:`<ol><li>Aus Journey, Sales Cycle und Ladder eine Tabelle gebaut, mit der Sitemap aus dem BRIEF.md (inkl. Danke-Seite und Landingpages).</li><li>Pro Phase ein nächster Schritt, der zur Frage im Kopf passt.</li><li>In BRIEF.md als „Teil B · Angebot und Kommerz-Map“ angehängt, sonst nichts geändert.</li></ol>`,
  quellen:`<ul><li>Leitfaden Woche 3 Tag 1, Schritt 4</li><li>capstone-website/BRIEF.md (Sitemap)</li></ul>`,
  tools:"Claude Code",
  prompts:`<p>„Fasse alles aus diesem Chat in meiner Kommerz-Map zusammen. Anbei mein BRIEF.md. Arbeite die Phasen ab und halte an jedem STOPP an.“</p>`,
  wo:"Claude-Code-Sitzung vom 07.12.2026 · dieses Cockpit · capstone-website/BRIEF.md",
- next:"Mittwoch: Preise, Formular und CRM-Stufen. Nächster Montag: Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden."},
+ next:"Feste Preise einsetzen, dann Teil 2 „Umsatz und Kennzahlen“: Zielwert pro Funnel-KPI, Kaufhürden und Vertrauen pro Phase."},
 
 {b:"p2",id:"m-lauffeuer",name:"Lauffeuer",status:"erste",
  guide:"Wie aus den ersten 10 Menschen eine Bewegung wird, bei der jede Nutzung die nächste Einladung erzeugt.",
@@ -662,7 +664,7 @@ flowchart LR
   <thead><tr><th>Auslöser</th><th>Bei Calmpass</th><th>Status</th></tr></thead>
   <tbody>
    <tr><td><b>Gemeinsam besser</b></td><td>Begleitung einladen über Partner- und Gruppen-Pass: dieselbe Liste, wer noch was erledigen muss</td><td>jetzt</td></tr>
-   <tr><td><b>Teilbares Ergebnis</b></td><td>Story „Ohne Panik am Gate ✓ @calmpass“</td><td>jetzt (Prototyp)</td></tr>
+   <tr><td><b>Teilbares Ergebnis</b></td><td>Story „Ohne Panik am Gate ✓ @hallocalmpass“</td><td>jetzt (Prototyp)</td></tr>
    <tr><td><b>Fortschritt</b></td><td>„Reisebereit 7 von 9“ und Abzeichen</td><td>neu</td></tr>
    <tr><td><b>Nutzer-Inhalte</b></td><td>Meldung vom Gate auf der Länderseite</td><td>neu</td></tr>
   </tbody></table></div>
@@ -716,7 +718,7 @@ flowchart LR
  tools:"Claude Code, Node (Mindmap als SVG), Edge headless (Kontrolle)",
  prompts:`<p>„ich soll von montag bis heute alles erledigen“ (Leitfaden Schritt 1–5 mit Phasen, Ergebnis zum Prüfen)</p>`,
  wo:"Claude-Code-Sitzung vom 16.12.2026 · capstone-website/BRIEF.md „Netz und Kanäle“ (Version 1.12) · social-media/oekosystem-map.svg",
- next:"Martina prüft Mix und Barrieren. 5 Leute fragen, wo sie nach Einreise-Infos suchen (belegt Hauptkanal 1). W5: Startkampagne als Hypothese mit Funnel."},
+ next:"Martina prüft Mix und Barrieren. W5: Startkampagne als Hypothese mit Funnel."},
 
 {b:"p3",id:"m-instagram",name:"Instagram-Kanal",status:"erste",
  guide:"Instagram verstehen und aufsetzen: zehn Zutaten, Spielregeln, Keywords, Vorbilder, Profil als Mini-Landingpage. INSTAGRAM.md läuft durch den Block wie BRIEF.md durch den Website-Block.",
@@ -884,8 +886,7 @@ const TODOS = [
   ["Länderangaben vor einem echten Start neu abrufen","","Website"]
  ]],
  ["Strategie und Cockpit (nicht Website)", [
-  ["5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“ (prüft den Hauptweg Google vor Part 3)","Kanäle belegt statt angenommen","Part 2, Part 3"],
-  ["Danach feste Preise überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
+  ["Feste Preise festlegen (Pricing) und überall nachziehen: Website (nur src/data/preise.mjs, Stufen stehen schon mit „ca.“), Elevator Pitch, Value Proposition, Marktrecherche (18 € pro Reise), Notion","Überall dieselben Preise","Part 1, Website"],
   ["Part 2, Teil 2 (nächster Montag): Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden","Part 2 vollständig","Part 2"],
   ["C Erst-Fernreisende und D Organisator:innen ausbauen","Eigene Persona und Value Proposition","Cluster, Persona, Value Prop."],
   ["Pro Modul die 1–2 besten Prompts wörtlich eintragen (später, auf Ansage)","Feld „Prompts“ gefüllt","Alle Module"],
